@@ -1,0 +1,18 @@
+test_bad_hold (test_report80.Evaluation) ... ok
+test_dense_samples_and_switches (test_report80.Evaluation) ... ok
+test_early_stop_no_comparison (test_report80.Evaluation) ... ok
+test_failed_hold (test_report80.Evaluation) ... ok
+test_mismatched_cases (test_report80.Evaluation) ... ok
+test_pair_requires_same_sampling (test_report80.Evaluation) ... ok
+test_paired_reductions_failures_zero_baseline (test_report80.Evaluation) ... ok
+test_population_sigma_and_area (test_report80.Evaluation) ... ok
+test_transient_balance_and_hold (test_report80.Evaluation) ... ok
+test_prefix_mask_terminal_alias (test_learner80.TestLearner) ... ok
+test_sign_and_detach (test_learner80.TestLearner) ... ok
+test_two_gpu (test_learner80.TestLearner) ... ok
+test_update_and_load (test_learner80.TestLearner) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 3.243s
+
+OK
