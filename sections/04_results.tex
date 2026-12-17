@@ -225,16 +225,16 @@ Change & \multicolumn{2}{c}{\textbf{-24.25\%} (SD -83.19\%)} & \multicolumn{2}{c
 \end{tabular*}
 \end{table}
 
-The component study in Fig.~\ref{fig:component_ablation} uses Base QMIX at the 90\% SOC target. We removed the mixer, parameter sharing or the balancing reward one at a time. Independent IQL omits both the mixer and parameter sharing.
+To isolate the effects of the mixing network, parameter sharing, and balancing reward, we compare Base QMIX with three variants trained for the same 90\% SOC target, each omitting one component. We rescore their archived current sequences at the first 90~s decision point satisfying the 80\% SOC and balancing criteria. When this advances the stopping time, we replay the executed currents in the SPMe simulator and apply a new 270~s zero-current hold. Fig.~\ref{fig:component_ablation} also shows the full MBA-RL policy as a performance reference.
 
 \begin{figure}[pos=tbp]
 \centering
-\includegraphics[width=0.95\columnwidth]{component_ablation.pdf}
-\caption{Base QMIX ablations at 90\% SOC. The top row and dashed line give the Base QMIX reference. Circles show individual runs and diamonds the five-run mean. Blue indicates completion in all 60 episodes and red indicates fewer completions.}
+\includegraphics[width=\columnwidth]{component_ablation.pdf}
+\caption{SOC balancing and task completion at the 80\% target. \textbf{a}, Bars show mean accumulated SOC imbalance across five runs. The dashed line marks Base QMIX, the baseline for the three variants. \textbf{b}, Each row shows the completion rate across 60 test episodes. Each square represents one episode, with blue for completion and hatched orange for timeout.}
 \label{fig:component_ablation}
 \end{figure}
 
-Removing either parameter sharing or the balancing reward reduced completion to 80\% and increased accumulated imbalance. Without the mixer, the agents completed every episode but accumulated about 14\% more imbalance. Independent IQL also accumulated more imbalance than Base QMIX. The effect of removing the mixer is therefore clearer in the SOC trajectories than in the completion rate alone.
+Without the mixer, all 60 episodes still meet the task criteria and the mean stopping time score falls from $2653.5$ to $2605.5$~s, but accumulated imbalance rises by 14.62\% relative to Base QMIX. The executed currents in this variant match those of Shared IQL in Table~\ref{tab:modern_baselines}. Removing parameter sharing or the balancing reward increases mean imbalance by 79.02\% and 59.25\%, respectively, and reduces completion to 49/60 and 48/60 episodes. In each of these two variants, all failures occur in a single training run.
 
 \subsubsection{Robustness and Pack Size in Base QMIX}
 
