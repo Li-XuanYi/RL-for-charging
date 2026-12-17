@@ -1,0 +1,20 @@
+{
+  "protocol_version": "E1-1.1-frozen-parameter-grid-revalidation",
+  "seeds": [
+    7,
+    17,
+    27,
+    37,
+    47
+  ],
+  "particles": 20,
+  "iterations": 50,
+  "train_fraction": 0.8,
+  "currents": [
+    4.0,
+    5.0
+  ],
+  "current_for_control": 5.0,
+  "scope": "numerical_model_audit_with_unconfirmed_physical_metadata",
+  "reuse_optimizer_result": "run_20260920_092446_348273"
+}

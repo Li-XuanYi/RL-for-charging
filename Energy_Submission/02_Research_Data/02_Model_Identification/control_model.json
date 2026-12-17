@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "model_family": "SPMe",
+  "current_A_assumption": 5.0,
+  "parameter_vectors": [
+    [
+      5.944848776965584,
+      4.277216619348511,
+      3.98,
+      4.18,
+      6.197805586981084,
+      5.453561579810551,
+      7.107123731704847,
+      1.2576934800643227
+    ],
+    [
+      6.0,
+      4.336837725028014,
+      3.98,
+      4.18,
+      5.840497269676596,
+      5.447862671882639,
+      8.425465929959808,
+      1.4576650467942196
+    ],
+    [
+      6.0,
+      4.291521548650796,
+      3.98,
+      4.18,
+      5.575522453100932,
+      5.279808559475787,
+      5.0,
+      1.7029273918024315
+    ]
+  ],
+  "assumptions": [
+    "Control calibration current was specified before fitting; physical measurement current is unconfirmed unless metadata supplied.",
+    "SPMe/lumped-thermal model and modified Chen2020 source parameters are reconstruction assumptions.",
+    "Initial discharge concentrations follow original source defaults; control SOC uses consistent electrode stoichiometries.",
+    "No independent experimental cycles, charging measurements, sensor uncertainty or hardware validation are supplied.",
+    "Heat-capacity multiplier and heat-transfer coefficient may compensate for model mismatch; fitted parameters are not uniquely identified."
+  ],
+  "numerical_settings": {
+    "mode": "safe",
+    "rtol": 1e-06,
+    "atol": 1e-08,
+    "mesh": {
+      "x_n": 120,
+      "x_s": 120,
+      "x_p": 120,
+      "r_n": 40,
+      "r_p": 40
+    }
+  },
+  "initialization": "Source/Chen2020 initial electrode concentrations; first measured temperature; no initial_soc override",
+  "ambient_temperature_K": [
+    298.15,
+    298.15,
+    298.15
+  ]
+}

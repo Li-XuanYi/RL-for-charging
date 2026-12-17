@@ -1,0 +1,23 @@
+manuscript_item,pdf_page,item_description,evidence_status,primary_source,interpretation
+Figure 1,4,Agent observations and shared goal,schematic,manuscript,marl_control_framework.png in the LaTeX archive
+Figure 2,5,MBA-RL architecture,schematic,manuscript,MBA_RL_Fig2.png in the LaTeX archive
+Figure 3,7,Cell measurement platform,photograph,manuscript,experimental_platform.png in the LaTeX archive
+Figure 4,7,Three discharge measurements,archived measurements,01_Measurements/cell_index.csv,Cell_1.csv through Cell_3.csv use an assumed one-second interval
+Figure 5,7,SPMe and measured trajectories,version unresolved,02_Model_Identification/Cell_1_fit.csv,See the three Cell_*_fit.csv files for the control-model fit. Historical figure inputs are unconfirmed.
+Figure 6,8,Original Set A and Set B traces,endpoints only,09_Figures_Tables/Table_4_as_reported.csv,The six original panel images are in the manuscript source. Their full historical time series are missing.
+Figure 7,8,Discrete comparison,charge-phase reconstruction,09_Figures_Tables/Figure_7_series.csv,Case E3_test_000 and seed 7. See 03_Trajectories/trace_index.csv for three controller traces and additional comparisons.
+Figure 8,9,Ablation open circles,recomputed,09_Figures_Tables/Figure_8_seed_points.csv,Each circle averages 12 test conditions. The figure uses five of eight archived variants.
+Figure 8,9,Ablation diamonds and counts,recomputed,09_Figures_Tables/Figure_8_means.csv,Across the five seed means. Counts include failed cases.
+Table 1,5,Operating and evaluation limits,settings,09_Figures_Tables/Tables_1_2.md,See 08_Protocols/E3/effective_config.json and test cases.
+Table 2,6,Training hyperparameters,settings,08_Protocols/E3/effective_config.json,See 09_Figures_Tables/Tables_1_2.md for keys. The learning rates of individual arms are in selected_hyperparameters.json.
+Table 3,7,Reported identification RMSE,manuscript transcription,09_Figures_Tables/Table_3_as_reported.csv,Unresolved discrepancy with the available fit. Do not attribute these values to the current E1 run.
+Table 3,7,Control model fit RMSE,recomputed alternative,02_Model_Identification/fit_summary.csv,Using covered samples of the E1 full-record fit for the 5 A hypothesis
+Table 4,7,Initial and final SOC,manuscript transcription,09_Figures_Tables/Table_4_as_reported.csv,SOC in percent. No interpolation or synthetic traces.
+Table 5,8,Six learned methods,recomputed,09_Figures_Tables/Table_5.csv,E3 random_nominal only. See 04_Baselines/seed_means.csv and 04_Baselines/episodes.csv.
+Abstract and Highlights,1,IQL and DQN comparison,recomputed,09_Figures_Tables/headline_effects.csv,"Relative reduction in the mean integral, using the comparator as denominator"
+Section 4.2.1,8,Safety mechanism,recomputed,05_Safety/summary.csv,Two seeds with 26 cases each per learned arm. The archived rule has one evaluation per case.
+Section 4.2.2,8,Additional rule baselines,supplementary,04_Baselines/summary.csv,Fixed rule rows have seed -1 and 12 unseen conditions each
+Section 4.2.3,8-9,Retrained ablations,recomputed,06_Ablation/summary.csv,Full archived ablation set
+Section 4.2.3,9,Reward and exploration sensitivity,supplementary,07_Robustness_Scaling/E5_sensitivity_summary.csv,Fifteen settings over 12 cases per seed
+Section 4.2.3,9,Operating variation tests,recomputed,07_Robustness_Scaling/E5_transfer_summary.csv,Use method_id qmix for the nominal frozen MBA-RL model
+Section 4.2.3,9,Pack-size comparison,incomplete archive,07_Robustness_Scaling/E6_summary.csv,Report complete-seed and all-observed denominators separately. See E6_coverage.csv for missing case IDs.

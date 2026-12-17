@@ -1,0 +1,4 @@
+cell,archive_label,samples,cycles_reported_in_paper,time_axis,voltage_unit,temperature_unit,metadata_status,measured_current_A,assumed_fit_current_A
+1,begin,2982,baseline,sample index x 1 s (assumed),V,degC,unconfirmed instrument metadata,,5
+2,middle,2808,140,sample index x 1 s (assumed),V,degC,unconfirmed instrument metadata,,5
+3,age,2677,260,sample index x 1 s (assumed),V,degC,unconfirmed instrument metadata,,5

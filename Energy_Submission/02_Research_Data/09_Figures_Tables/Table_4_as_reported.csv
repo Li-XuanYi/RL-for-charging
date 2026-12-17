@@ -1,0 +1,7 @@
+method,case_id,initial_SOC_pct,terminal_SOC_pct,source
+MBA-RL,A,"[10,20,30]","[91.66,94.18,92.15]",manuscript transcription
+MBA-RL,B,"[30,50,70]","[91.23,93.62,91.41]",manuscript transcription
+DQL,A,"[10,20,30]","[24.72,26.81,28.05]",manuscript transcription
+DQL,B,"[30,50,70]","[66.50,69.18,70.00]",manuscript transcription
+CC-CV,A,"[10,20,30]","[52.41,55.42,56.97]",manuscript transcription
+CC-CV,B,"[30,50,70]","[76.74,79.21,81.38]",manuscript transcription

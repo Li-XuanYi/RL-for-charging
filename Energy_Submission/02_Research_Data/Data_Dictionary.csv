@@ -1,0 +1,202 @@
+field,unit_or_type,definition,section_numbers
+T_RMSE,degC,Temperature root mean square error over covered samples for the indicated evaluation.,02
+T_bias,degC,Signed temperature residual bias.,02
+V_RMSE,V,Voltage root mean square error over covered samples for the indicated evaluation.,02
+V_bias,V,Signed voltage residual bias.,02
+action_kind,text,Discrete or continuous action space.,04 / 06 / 07 / 08
+agent_decisions,count,Number of individual agent actions in the log.,08
+alternative_5400_s,s,Mean training-seed score with failures assigned 5400 s for sensitivity.,04 / 06 / 07 / 09
+archive_label,ID,Label used in the original measurement files.,01
+assumed_fit_current_A,A,Assumed discharge rate for identification. Independent confirmation is pending.,01
+balance_maintained_for_270s_during_charge,boolean,"Balance persisted for 270 s while charging, distinct from the final hold.",04 / 05 / 06 / 07
+base_case_id,ID,Base scenario before applying an operating shift.,07
+case_id,ID,Test scenario key within the experiment and pack size.,03 / 04 / 05 / 06 / 07 / 09
+cell,ID,Cell index starting at one.,01 / 02 / 03 / 09
+cell1_charge_Ah,Ah,Charge delivered to cell 1.,04 / 05 / 06 / 07
+cell2_charge_Ah,Ah,Charge delivered to cell 2.,04 / 05 / 06 / 07
+cell3_charge_Ah,Ah,Charge delivered to cell 3.,04 / 05 / 06 / 07
+charging_target_reached,boolean,Charge and balance targets reached before the terminal hold.,04 / 05 / 06 / 07
+charging_time_s,s,Archived time when the joint charge target was reached. May be empty for failures.,03 / 04 / 05 / 06 / 07
+checkpoint_sha256,ID,"Digest of the selected weights, where archived.",08
+comparator,text,Method used as denominator in the relative change.,09
+comparator_SOC_s,SOC s,Mean integrated dispersion of the specified arm.,09
+completion_pct,percent,Percentage of attempted tests that passed the completion criterion.,04 / 05 / 06 / 07 / 09
+constraint_audit_complete,boolean,Archive records sufficient checks for the constraint audit.,04 / 06 / 07
+constraint_rate,fraction,Validation proportion for the corresponding endpoint.,08
+constraints_met,count,Number of episodes that satisfy the archived constraint criterion.,04 / 05 / 06 / 07 / 09
+constraints_pct,percent,Percentage of attempted tests meeting the constraint criterion.,04 / 05 / 06 / 07 / 09
+constraints_satisfied,boolean,Constraint indicator in the corresponding protocol.,04 / 05 / 06 / 07 / 08
+coverage_fraction,fraction,Share of samples with a prediction in the specified window.,02
+covered,boolean,Model prediction available for this measurement.,02
+covered_samples,count,Number of measurement samples with model output.,02
+current_A,A,Applied cell current in the simulated trajectory.,03
+current_A_assumption,A,Assumed discharge rate for identification. Independent confirmation is pending.,02
+cycles_reported_in_paper,text,Cycling history from Section 4.1. Baseline denotes the reference cell.,01
+decision_count,count,Number of charging decisions.,04 / 05 / 06 / 07
+decision_index,count,Controller decision index. Minus one marks initial conditions.,03
+decision_s,s,Pack decision period.,04 / 05 / 06 / 07
+environment_steps,count,Number of training environment steps at the recorded checkpoint or log entry.,08
+episode,count,Training episode index.,08
+episodes,count,Number of training episodes.,08
+epsilon_for_value_agents,fraction,Exploration probability logged for value-based agents.,08
+expected,count,Number of test records planned for this run.,07
+experiment,ID,Experiment identifier E1 to E6.,03 / 08 / 09
+failure_reason,text,Archived event or diagnostic. Empty does not establish success.,04 / 05 / 06 / 07 / 08
+feasibility_negative_control,boolean,E5 negative control for initial feasibility.,07
+final_charge_soc_1,fraction,Cell 1 SOC before the hold. Use the vector field for packs above three cells.,04 / 05 / 06 / 07
+final_charge_soc_2,fraction,Cell 2 SOC before the hold. Use the vector field for packs above three cells.,04 / 05 / 06 / 07
+final_charge_soc_3,fraction,Cell 3 SOC before the hold. Use the vector field for packs above three cells.,04 / 05 / 06 / 07
+final_charge_soc_std,fraction,Population SOC standard deviation at the end of charging.,04 / 05 / 06 / 07
+final_charge_soc_vector,fraction,"Vector of cell SOC values at the end of charging, before the hold.",04 / 06 / 07
+final_observed_time_s,s,"Last recorded elapsed time, including any hold.",04 / 05 / 06 / 07
+first_balance_sample_s,s,First sample within the SOC dispersion threshold.,04 / 05 / 06 / 07
+fit_kind,text,Training window of the parameter fit.,02
+fixed,boolean,Parameter held constant during fitting.,02
+fraction_at_bound,fraction,Proportion of runs where this parameter reached a search boundary.,02
+full_T_RMSE,degC,Temperature root mean square error over covered samples for the indicated evaluation.,02
+full_V_RMSE,V,Voltage root mean square error over covered samples for the indicated evaluation.,02
+full_coverage,boolean,All requested samples have predictions.,02
+imbalance_SOC_s,SOC s,"Mean cumulative SOC imbalance, including failed runs up to termination.",04 / 06 / 07 / 09
+imbalance_after_first_area_soc_s,SOC s,Integral of positive excess above 0.02 after the first balance event during charging.,04 / 05 / 06 / 07
+initial_SOC_pct,percent,Three-cell SOC vector transcribed from Table 4 in percent.,09
+initial_condition_family,text,Family from which the initial state was sampled.,07
+initial_temperature_margin_feasible,boolean,Initial temperature compatible with the screening margin.,07
+interpretation,text,Scope of the parameter spread.,02
+learning_kind,text,Training paradigm or fixed rule.,08
+loss,JSON,Recorded learning diagnostics and update counts where available.,08
+max_episode_mean_safety_s,s,Largest episode ratio of safety wall time to decision count. This is an average within each episode.,07
+max_soc_excess,fraction,Largest recorded SOC upper limit excess.,04 / 05 / 06 / 07
+max_temperature_K,K,Highest recorded temperature across cells.,04 / 05 / 06 / 07
+max_temperature_excess_K,K,Largest recorded excess above the temperature limit.,04 / 05 / 06 / 07
+max_voltage_V,V,Peak recorded cell voltage.,04 / 05 / 06 / 07
+max_voltage_excess_V,V,Maximum recorded excess above the voltage limit.,04 / 05 / 06 / 07
+maximum_soc_deviation_from_pack_mean,fraction,Largest recorded absolute deviation of one cell from the pack mean.,04 / 05 / 06 / 07
+mean_SOC,fraction,Mean of the three cell SOC values at a sample.,09
+mean_alternative_5400_s,s,Average across run means for alternative_5400_s. Fixed controllers have one test set and no training-seed SD.,04 / 06 / 07 / 09
+mean_imbalance_SOC_s,SOC s,Average across run means for imbalance_SOC_s. Fixed controllers have one test set and no training-seed SD.,04 / 05 / 06 / 07 / 09
+mean_time_score_s,s,Average across run means for time_score_s. Fixed controllers have one test set and no training-seed SD.,04 / 06 / 07 / 09
+measured_current_A,A,"Measured discharge current, blank where unavailable.",01
+measured_temperature_C,degC,Cell temperature measurement or lumped model temperature as indicated.,02
+measured_voltage_V,V,"Terminal voltage from the indicated measurement, model or simulation.",02
+metadata_status,text,Confirmation status of the laboratory metadata.,01
+method,ID,Algorithm family or E2 controller variant.,04 / 05 / 06 / 07 / 08 / 09
+method_SOC_s,SOC s,Mean integrated dispersion of the specified arm.,09
+method_id,ID,Evaluation arm. Use this field to separate ablations of the same algorithm.,03 / 04 / 06 / 07 / 08 / 09
+missing_case_ids,text,Pipe-separated test keys without an available record.,07
+model_evaluation,text,Model and validation setting used for this score.,02
+n,count,Number of evaluated episodes in this row.,04 / 05 / 06 / 07 / 09
+n_agents,count,Number of independently controlled cells.,04 / 06 / 07 / 08
+negative_capped_time,s,Negative failure-capped validation time used to rank checkpoints.,08
+normalized_value,model units,Parameter vector entry before scaling to physical units.,02
+numerical_failure_count,count,Number of numerical failures.,04 / 05 / 06 / 07
+objective,model units,PSO training objective.,02
+objective_mesh,JSON,Spatial mesh used when optimizing the parameters.,02
+operational_failure,boolean,Controller or plant operation failed.,04 / 06 / 07
+optimized,boolean,Parameter adjusted by the optimizer.,02
+optimizer_reused,boolean,Whether an existing parameter search was reused.,02
+optimizer_runs,count,Number of particle swarm runs.,02
+panel,text,"Registry group. In E5, nominal denotes the retraining registry and transfer denotes frozen evaluation.",08
+parameter,text,Parameter label and physical unit if applicable.,02
+parameter_0,model units,Optimizer coordinate 0 on a zero-based scale. See parameters.csv.,02
+parameter_1,model units,Optimizer coordinate 1 on a zero-based scale. See parameters.csv.,02
+parameter_2,model units,Optimizer coordinate 2 on a zero-based scale. See parameters.csv.,02
+parameter_3,model units,Optimizer coordinate 3 on a zero-based scale. See parameters.csv.,02
+parameter_4,model units,Optimizer coordinate 4 on a zero-based scale. See parameters.csv.,02
+parameter_5,model units,Optimizer coordinate 5 on a zero-based scale. See parameters.csv.,02
+parameter_6,model units,Optimizer coordinate 6 on a zero-based scale. See parameters.csv.,02
+parameter_7,model units,Optimizer coordinate 7 on a zero-based scale. See parameters.csv.,02
+parameter_count,count,Number of network parameters recorded for the run.,08
+parameter_index,ID,"Position in the model vector, indexed from zero.",02
+parameter_name,text,Parameter label and physical unit if applicable.,02
+path,text,Location relative to the data package root.,03
+phase,text,Charging or zero-current hold.,03
+physical_mean,model units,"Value, mean or spread in the parameter unit indicated by the parameter label.",02
+physical_std,model units,"Value, mean or spread in the parameter unit indicated by the parameter label.",02
+physical_value,model units,"Value, mean or spread in the parameter unit indicated by the parameter label.",02
+post_switch_peak_unknown,boolean,Peak immediately after a switch could not be determined.,04 / 05 / 06 / 07
+predicted_temperature_C,degC,Cell temperature measurement or lumped model temperature as indicated.,02
+predicted_voltage_V,V,"Terminal voltage from the indicated measurement, model or simulation.",02
+prediction_kind,text,Protocol generating each prediction.,02
+prediction_solver_failure,boolean,Simulation solver reported a failure.,02
+prefix_fit_T_RMSE,degC,Temperature root mean square error over covered samples for the indicated evaluation.,02
+prefix_fit_V_RMSE,V,Voltage root mean square error over covered samples for the indicated evaluation.,02
+prefix_fit_coverage,fraction,Share of samples with a prediction in the specified window.,02
+present,count,Number of distinct available test records in this run.,07
+protective_stop_count,count,Number of protective stops.,04 / 05 / 06 / 07
+rebalance_loss_count,count,Number of returns from balanced to unbalanced.,04 / 05 / 06 / 07
+recorded_maxima_complete,boolean,Peak recording considered complete by the simulation.,04 / 05 / 06 / 07
+reduction_pct,percent,"Relative reduction of the method versus its comparator, with comparator in the denominator.",09
+reported_temperature_rmse_C,degC,Manuscript Table 3 value transcribed without recomputation.,09
+reported_voltage_rmse_V,V,Manuscript Table 3 value transcribed without recomputation.,09
+reward,model units,Total reward in the training log.,08
+reward_penalty_activation_steps,JSON,Number of steps activating each penalty in the episode.,04 / 06 / 07 / 08
+rmse_temperature_C,degC,Temperature root mean square error over covered samples for the indicated evaluation.,02
+rmse_voltage_V,V,Voltage root mean square error over covered samples for the indicated evaluation.,02
+safety_intervention_fraction,fraction,Fraction of charging steps with safety intervention.,04 / 05 / 06 / 07
+safety_intervention_steps,count,Number of decisions changed by the safety screen.,04 / 05 / 06 / 07
+sample_finite,boolean,Recorded samples are finite.,04 / 05 / 06 / 07
+sampled_physical_limits_respected,boolean,Sampled measurements meet the physical limits.,04 / 06 / 07
+samples,count,Number of measurement samples requested.,01
+scale,model units,Factor multiplying the stored parameter to give its physical value.,02
+scaled_max,model units,Optimizer-coordinate statistic named by the suffix.,02
+scaled_mean,model units,Optimizer-coordinate statistic named by the suffix.,02
+scaled_min,model units,Optimizer-coordinate statistic named by the suffix.,02
+scaled_std,model units,Optimizer-coordinate statistic named by the suffix.,02
+scope,text,Inclusion policy for complete runs or all observed cases.,07
+sd_SOC,fraction,Population standard deviation across three cells at a sample.,09
+sd_alternative_5400_s,s,Sample standard deviation across run means for alternative_5400_s. Fixed controllers have one test set and no training-seed SD.,04 / 06 / 07 / 09
+sd_imbalance_SOC_s,SOC s,Sample standard deviation across run means for imbalance_SOC_s. Fixed controllers have one test set and no training-seed SD.,04 / 06 / 07 / 09
+sd_time_score_s,s,Sample standard deviation across run means for time_score_s. Fixed controllers have one test set and no training-seed SD.,04 / 06 / 07 / 09
+seed,ID,Training or optimizer seed. Minus one denotes a fixed controller.,02 / 03 / 04 / 05 / 06 / 07 / 08 / 09
+segment,text,Scoring window within the recorded curve.,02
+selected,boolean,Run chosen among optimizer starts for its specific fit setting.,02
+selected_optimizer_seed,ID,Particle swarm optimizer seed for the selected full-record fit.,02
+soc,fraction,Cell state of charge on a zero to one scale.,03
+soc_std_integral_soc_s,SOC s,Integral of the population SOC standard deviation over the observed charging segment.,04 / 05 / 06 / 07
+solver_failures,count,Number of failed solver calls in the optimization.,02
+source,text,Origin of the reported numbers.,09
+spec,JSON,Training choices for this algorithm and variant.,08
+split,text,Calibration time segment. Prefix and suffix identify earlier and later samples within one cycle.,02
+status,text,Coverage classification of the requested seed.,07
+steps,count,Number of training environment steps at the recorded checkpoint or log entry.,08
+study_panel,text,E5 sensitivity or generalization series.,07
+success,boolean,Optimizer run completed according to the archived criterion.,02
+success_rate,fraction,Validation proportion for the corresponding endpoint.,08
+successes,count,Number of successful episodes.,04 / 05 / 06 / 07 / 09
+suffix_forecast_T_RMSE,degC,Temperature root mean square error over covered samples for the indicated evaluation.,02
+suffix_forecast_V_RMSE,V,Voltage root mean square error over covered samples for the indicated evaluation.,02
+suffix_forecast_coverage,fraction,Share of samples with a prediction in the specified window.,02
+sum_cell_charge_Ah,Ah,Sum of charge delivered to the cells.,04 / 05 / 06 / 07
+sum_cell_terminal_input_Wh,Wh,Sum of electrical energy entering cell terminals.,04 / 05 / 06 / 07
+sustained_balance_charging_duration_s,s,Length of that segment within the charging period.,04 / 05 / 06 / 07
+sustained_balance_start_s,s,Start of the final uninterrupted balanced segment during charging.,04 / 05 / 06 / 07
+target_reached,boolean,Target flag recorded in a training episode.,08
+task_success,boolean,Archived completion flag including the terminal checks.,04 / 05 / 06 / 07
+temperature_C,degC,Cell temperature measurement or lumped model temperature as indicated.,01
+temperature_K,K,Simulated cell temperature.,03
+temperature_excess_integral_Ks,K s,Time integral of temperature exceedance.,04 / 05 / 06 / 07
+temperature_unit,text,Assumed unit of the source temperature array.,01
+temperature_violation_cell_seconds_sample_estimate,cell s,Approximate duration of sampled limit violations summed over cells.,04 / 05 / 06 / 07
+terminal_SOC_pct,percent,Three-cell SOC vector transcribed from Table 4 in percent.,09
+terminal_hold_observed_s,s,Observed zero-current hold duration.,04 / 05 / 06 / 07
+terminal_hold_soc_satisfied,boolean,Charge and balance criterion held during the terminal period.,04 / 05 / 06 / 07
+terminal_hold_step_count,count,Number of steps in the zero-current hold.,04 / 05 / 06 / 07
+test_family,text,"Scenario group for nominal, diagnostic or perturbed tests.",04 / 05 / 06 / 07
+time_axis,text,Construction of the measurement time column.,01
+time_s,s,"Measurement index times the assumed step in E1, elapsed simulation time in trajectories.",01 / 02 / 03 / 09
+time_score_s,s,Mean training-seed score with failures assigned 5670 s.,04 / 06 / 07 / 09
+timing_plant_s,s,"Measured wall-clock cost of the named phase or total, per episode.",04 / 06 / 07
+timing_policy_s,s,"Measured wall-clock cost of the named phase or total, per episode.",04 / 06 / 07
+timing_safety_s,s,"Measured wall-clock cost of the named phase or total, per episode.",04 / 06 / 07
+timing_setup_s,s,"Measured wall-clock cost of the named phase or total, per episode.",04 / 06 / 07
+timing_total_s,s,"Measured wall-clock cost of the named phase or total, per episode.",04 / 06 / 07
+total_samples,count,Number of measurement samples requested.,02
+trained_seeds,count,Number of independent training runs. Zero for fixed rules.,04 / 06 / 07 / 09
+training_wall_s,s,Wall time recorded by the training registry or training log.,08
+validation_rank,JSON,Checkpoint selection scores in priority order.,08
+violation_measurement,text,Temporal sampling convention and limits of constraint evaluation.,04 / 05 / 06 / 07
+voltage_V,V,"Terminal voltage from the indicated measurement, model or simulation.",01 / 03
+voltage_excess_integral_Vs,V s,Time integral of voltage exceedance.,04 / 05 / 06 / 07
+voltage_unit,text,Assumed unit of the source voltage array.,01
+voltage_violation_cell_seconds_sample_estimate,cell s,Approximate duration of sampled limit violations summed over cells.,04 / 05 / 06 / 07
+wall_s,s,Wall time recorded by the training registry or training log.,08

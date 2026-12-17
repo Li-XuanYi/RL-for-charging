@@ -1,0 +1,4 @@
+cell,reported_voltage_rmse_V,reported_temperature_rmse_C,source
+1,0.026,0.068,manuscript transcription
+2,0.035,0.091,manuscript transcription
+3,0.029,0.093,manuscript transcription

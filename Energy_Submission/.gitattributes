@@ -1,0 +1,2 @@
+# Preserve the exact bytes covered by both SHA-256 manifests when checking out on Windows.
+* -text

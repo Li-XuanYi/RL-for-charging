@@ -1,0 +1,25 @@
+method,field,printed,recomputed,at_paper_precision,check
+MBA-RL,mean_time_score_s,2701.50,2701.5,2701.50,match
+MBA-RL,sd_time_score_s,919.80,919.8039872712012,919.80,match
+MBA-RL,mean_imbalance_SOC_s,205.42,205.42040051687277,205.42,match
+MBA-RL,sd_imbalance_SOC_s,57.03,57.033686919618056,57.03,match
+Shared IQL,mean_time_score_s,2641.50,2641.5,2641.50,match
+Shared IQL,sd_time_score_s,439.42,439.4193612029402,439.42,match
+Shared IQL,mean_imbalance_SOC_s,235.17,235.17292757410857,235.17,match
+Shared IQL,sd_imbalance_SOC_s,69.76,69.76383797645782,69.76,match
+Centralized DQN,mean_time_score_s,2673.00,2673.0,2673.00,match
+Centralized DQN,sd_time_score_s,73.98,73.98057177394617,73.98,match
+Centralized DQN,mean_imbalance_SOC_s,230.35,230.35153217030722,230.35,match
+Centralized DQN,sd_imbalance_SOC_s,24.20,24.200371610479035,24.20,match
+Discrete MAPPO,mean_time_score_s,2340.00,2340.0,2340.00,match
+Discrete MAPPO,sd_time_score_s,347.96,347.9628212898614,347.96,match
+Discrete MAPPO,mean_imbalance_SOC_s,200.83,200.83002998282134,200.83,match
+Discrete MAPPO,sd_imbalance_SOC_s,60.75,60.74471598807752,60.74,review
+Continuous MAPPO,mean_time_score_s,2698.50,2698.5,2698.50,match
+Continuous MAPPO,sd_time_score_s,154.65,154.65283702538406,154.65,match
+Continuous MAPPO,mean_imbalance_SOC_s,240.36,240.35907224904525,240.36,match
+Continuous MAPPO,sd_imbalance_SOC_s,27.58,27.575358804228376,27.58,match
+SAC,mean_time_score_s,2173.50,2173.5,2173.50,match
+SAC,sd_time_score_s,157.09,157.0887488014339,157.09,match
+SAC,mean_imbalance_SOC_s,156.04,156.03505272260932,156.04,match
+SAC,sd_imbalance_SOC_s,30.74,30.73530563079829,30.74,match

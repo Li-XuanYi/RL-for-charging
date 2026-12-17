@@ -1,0 +1,5 @@
+method,n,successes,completion_pct,constraints_met,constraints_pct,mean_imbalance_SOC_s
+qmix_frozen_shield,52,35,67.3076923076923,52,100.0,469.9674032118067
+qmix_raw,52,1,1.9230769230769231,3,5.769230769230769,478.3657844685753
+qmix_trained_shield,52,52,100.0,52,100.0,197.34080138662287
+rule_shield,26,26,100.0,26,100.0,103.18022534477564

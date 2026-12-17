@@ -1,0 +1,17 @@
+Energy manuscript snapshot dccb33c
+
+Independent verification after ZIP extraction
+PASS 103 SHA-256 entries and 17 recomputed tables or series.
+E3 qmix vs iql_shared 12.65% lower accumulated imbalance
+E3 qmix vs dqn 10.82% lower accumulated imbalance
+E2 qmix_trained_shield vs qmix_frozen_shield 58.01% lower accumulated imbalance
+E6 12 cells complete_seeds 29/36
+E6 12 cells all_observed 34/47
+This checks archived statistics only. See README.md for the unresolved Table 3 and Figure 6 provenance.
+
+Manuscript sources checked after extraction and compilation with pdfLaTeX and BibTeX. Flat source files 30.
+All 10 preview pages match the original text and the Poppler raster comparison at a 795 px long edge.
+Table 5 matches 23 of 24 displayed numbers. The discrete MAPPO imbalance SD is 60.744716, reported as 60.75. See Table_5_check.csv. All 5 Figure 8 counts match.
+Validated 201 distinct column names in logged, calculated, measured and transcribed data files.
+Compared 651 source links to their recorded file hashes. Original workspace files checked 75.
+These tests cover archived statistics, file integrity and the preview. They do not constitute retraining, physical validation or approval to release the results.

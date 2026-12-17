@@ -1,0 +1,25 @@
+cell,parameter_index,parameter,optimized,selected_optimizer_seed,normalized_value,scale,physical_value
+1,0,Positive electrode diffusivity [m2.s-1],True,27,5.944848776965584,1e-15,5.944848776965584e-15
+1,1,Negative electrode diffusivity [m2.s-1],True,27,4.277216619348511,1e-14,4.277216619348511e-14
+1,2,Positive particle radius [m],False,27,3.98,1e-06,3.98e-06
+1,3,Negative particle radius [m],False,27,4.18,1e-06,4.18e-06
+1,4,Negative electrode active material volume fraction,True,27,6.197805586981084,0.1,0.6197805586981084
+1,5,Positive electrode active material volume fraction,True,27,5.453561579810551,0.1,0.5453561579810552
+1,6,Total heat transfer coefficient [W.m-2.K-1],True,27,7.107123731704847,1.0,7.107123731704847
+1,7,Heat capacity multiplier,True,27,1.2576934800643227,1.0,1.2576934800643227
+2,0,Positive electrode diffusivity [m2.s-1],True,27,6.0,1e-15,6.0000000000000005e-15
+2,1,Negative electrode diffusivity [m2.s-1],True,27,4.336837725028014,1e-14,4.3368377250280137e-14
+2,2,Positive particle radius [m],False,27,3.98,1e-06,3.98e-06
+2,3,Negative particle radius [m],False,27,4.18,1e-06,4.18e-06
+2,4,Negative electrode active material volume fraction,True,27,5.840497269676596,0.1,0.5840497269676596
+2,5,Positive electrode active material volume fraction,True,27,5.447862671882639,0.1,0.544786267188264
+2,6,Total heat transfer coefficient [W.m-2.K-1],True,27,8.425465929959808,1.0,8.425465929959808
+2,7,Heat capacity multiplier,True,27,1.4576650467942196,1.0,1.4576650467942196
+3,0,Positive electrode diffusivity [m2.s-1],True,27,6.0,1e-15,6.0000000000000005e-15
+3,1,Negative electrode diffusivity [m2.s-1],True,27,4.291521548650796,1e-14,4.291521548650796e-14
+3,2,Positive particle radius [m],False,27,3.98,1e-06,3.98e-06
+3,3,Negative particle radius [m],False,27,4.18,1e-06,4.18e-06
+3,4,Negative electrode active material volume fraction,True,27,5.575522453100932,0.1,0.5575522453100933
+3,5,Positive electrode active material volume fraction,True,27,5.279808559475787,0.1,0.5279808559475787
+3,6,Total heat transfer coefficient [W.m-2.K-1],True,27,5.0,1.0,5.0
+3,7,Heat capacity multiplier,True,27,1.7029273918024315,1.0,1.7029273918024315
