@@ -1,12 +1,12 @@
 \section{Problem Formulation}\label{sec:problem}
 
-This section introduces the electrochemical-thermal model used to describe the cell dynamics and then formulates the charging control problem as a constrained optimization problem.
+We model each cell separately to predict how a candidate current affects its voltage, temperature and SOC. The charging objective links the cells through a common stopping time and a limit on the spread of their SOCs.
 
 \subsection{Electrochemical-Thermal Model}
 
 \subsubsection{Electrochemical Model}
 
-The cell dynamics are modeled using the single particle model with electrolyte (SPMe) implemented in PyBaMM \cite{23,25}. SPMe represents each electrode with a representative particle while accounting for electrolyte dynamics. The equilibrium potential difference between the positive and negative electrodes is expressed as
+We use the single particle model with electrolyte (SPMe) implemented in PyBaMM \cite{23,25}. The model represents each electrode by one particle and accounts for lithium transport in the electrolyte. The equilibrium potential difference between the electrodes is
 
 \begin{equation}\label{eq:voltage}
     V_{\mathrm{eq}}(t)
@@ -39,7 +39,7 @@ where $\bar{c}_{s,n}(t)$ is the volume-averaged lithium concentration in the neg
 
 \subsubsection{Thermal Model}
 
-The cell temperature is modeled using the lumped thermal model in PyBaMM, where the temperature is represented by a spatially averaged state. The corresponding heat balance is given by
+The lumped thermal model in PyBaMM assigns each cell a spatially averaged temperature. Heat generation within the cell and heat transfer to the surroundings determine its rate of change according to
 
 \begin{equation}\label{eq:thermal}
     m c_p \frac{\mathrm{d}T}{\mathrm{d}t}
@@ -53,7 +53,7 @@ $\dot{Q}_{\mathrm{gen}}$ is the heat-generation rate obtained from the electroch
 
 \subsection{Charging Control Problem}
 
-The control objective is to minimize the time required for the battery pack to reach the target SOC while satisfying the SOC balancing condition. The optimization problem is written as
+We seek the shortest time in which all cells can reach the target SOC and satisfy the balancing condition. The objective is
 
 \begin{equation}\label{eq:balancing_objective}
     \min_{\mathbf{I}(t)} \quad \left(t_b-t_0\right),
@@ -88,7 +88,7 @@ $   \mathbf{I}(t)
     \in \mathbb{R}^{n}$
 is the charging-current vector for the $n$ cells. A positive value of $I_i(t)$ denotes charging current in the control formulation.
 $t_0$ and $t_b$ denote the initial and terminal times, respectively.
-$\overline{SOC}(t_b)$ is the mean SOC of the battery pack at $t_b$, $\sigma$ is the standard deviation of the cell SOCs, $\beta$ is the balancing threshold, and $SOC_{\mathrm{ref}}$ is the minimum terminal SOC. Thus, all cells must reach at least $SOC_{\mathrm{ref}}$, while the SOC standard deviation remains below $\beta$.
+$\overline{SOC}(t_b)$ denotes the mean SOC at the end of charging. The threshold $\beta$ limits the standard deviation $\sigma$ across cells, and $SOC_{\mathrm{ref}}$ sets the minimum acceptable SOC for each cell. The two conditions distinguish a pack with uniformly low SOC from one that has reached the charging target.
 
 During charging, each cell must also satisfy the operating constraints
 
@@ -109,6 +109,4 @@ During charging, each cell must also satisfy the operating constraints
 where $I_{\min}=0$ and $I_{\max}=7.5$ A define the allowable charging-current range.
 $T_{\max}$, $V_{\max}$, and $SOC_{\max}=0.95$ denote the upper limits on cell temperature, voltage, and SOC, respectively. In the main fast-charging benchmark evaluated in Section~\ref{sec:results}, the minimum terminal SOC threshold and balancing threshold are set to $SOC_{\mathrm{ref}}=0.80$ and $\beta=0.02$, respectively.
 
-The formulation above treats the charging-current range as continuous. In the MBA-RL controller introduced in Section~\ref{sec:method}, this range is discretized into a finite set of candidate currents.
-
-The charging control problem therefore requires the currents of individual cells to be coordinated so that the battery pack reaches the target SOC rapidly while maintaining SOC balance and satisfying the operating constraints in \eqref{eq:safety_constraints}.
+The formulation permits any current within the bounds in \eqref{eq:safety_constraints}. The controller in Section~\ref{sec:method} selects from a discrete set of currents within this range.

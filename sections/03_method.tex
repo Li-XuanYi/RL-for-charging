@@ -1,17 +1,17 @@
 \section{Proposed MBA-RL for Charging Control}\label{sec:method}
 
-Each cell is treated as an agent that observes its local voltage, temperature, SOC, and relative charging progress, and regulates its own charging current. All agents share the objectives of fast charging and SOC balancing across the battery pack. \newrev{This cooperative charging formulation is illustrated in Fig.~\ref{fig:MARL_Schematic}.} Because each agent acts from local observations during execution while the cell currents must be coordinated toward a pack-level objective, MBA-RL builds upon QMIX \cite{26} under the centralized training with decentralized execution (CTDE) paradigm and integrates two physics-informed multi-agent mechanisms: a progress-guided local observation derived from the safety layer and a counterfactual single-cell value-ranking loss computed from branched electrochemical transitions.
+In Fig.~\ref{fig:MARL_Schematic}, each agent regulates the current of one cell. The agents share a charging objective but observe different voltages, temperatures and SOCs. We use QMIX \cite{26} for centralized training with decentralized execution (CTDE). MBA-RL extends this architecture in two ways. At each decision, the safety layer gives all cells a common reference for charging progress. During training, a second simulation of one cell helps distinguish the effect of its current from the effects of the other agents' decisions.
 
 \begin{figure}[pos=tbp]
     \centering
     \includegraphics[width=1\linewidth]{marl_control_framework.png}
-    \caption{MARL formulation of the battery charging control problem. Each agent regulates the charging current of one cell while sharing the objectives of fast charging and SOC balancing.}
+    \caption{Cell-level charging control. Each agent adjusts one current to bring all cells to the target SOC while limiting the SOC spread.}
     \label{fig:MARL_Schematic}
 \end{figure}
 
 \subsection{MBA-RL Framework}
 
-Fig.~\ref{fig:schematic_method} shows the CTDE backbone of MBA-RL. All agents share a recurrent Q-network with a linear layer followed by ReLU, a gated recurrent unit (GRU), and a linear action-value head. Before each decision, the safety layer broadcasts the reachable SOC reference $p_t$. Each agent appends $SOC_i(t)-p_t$ to its three normalized local measurements to form the four-dimensional observation $o_t^i$. The network combines $o_t^i$ with one-hot encodings of the previous executed action $\tilde{a}_{t-1}^i$ and the agent identifier to estimate $Q_i$. The agents request currents $\mathbf{a}_t$, and the safety layer screens these requests to obtain the executed currents $\tilde{\mathbf{a}}_t$.
+Fig.~\ref{fig:schematic_method} shows the shared agent network and the mixing network. Each agent uses the same recurrent Q-network, consisting of a linear layer with a ReLU activation, a gated recurrent unit (GRU) and a linear output layer. Before each decision, the safety layer broadcasts the reachable SOC reference $p_t$. Agent $i$ appends the difference $SOC_i(t)-p_t$ to its three normalized measurements to form the four-dimensional observation $o_t^i$. The network takes this observation and one-hot encodings of the previous executed action $\tilde{a}_{t-1}^i$ and the agent identifier as inputs. Its outputs are the local action values $Q_i$ for the candidate currents. The safety layer screens the agents' requests $\mathbf{a}_t$ to determine the currents $\tilde{\mathbf{a}}_t$ applied to the cells.
 
 During centralized training, the monotonic mixing network combines the local action values into $Q_{\mathrm{tot}}$. Its hypernetworks generate nonnegative mixing weights from the $3n$-dimensional physical state $\mathbf{s}_t$. The target networks supply the team Bellman targets for temporal-difference (TD) learning and counterfactual single-cell ranking.
 
@@ -22,7 +22,7 @@ During centralized training, the monotonic mixing network combines the local act
     \label{fig:schematic_method}
 \end{figure*}
 
-The charging control problem is formulated as a Dec-POMDP \cite{27}:
+We describe this control problem as a decentralized partially observable Markov decision process (Dec-POMDP) \cite{27} given by
 
 \begin{equation}\label{eq:dec_pomdp}
 G=
@@ -42,7 +42,7 @@ In \eqref{eq:dec_pomdp}, $\mathcal{N}=\{1,\ldots,n\}$ is the set of agents, $\ma
 
 \subsubsection{State and Progress-Guided Observation Spaces}
 
-Let $\mathbf{x}_t^i=[2\,SOC_i(t)-1,\;V_i(t)-3.5,\;(T_i(t)-308)/11]^{\mathrm{T}}$ denote the normalized local physical measurement vector of cell $i$ at decision step $t$. The global physical state supplied to the mixing hypernetworks during centralized training concatenates the physical vectors of all cells:
+At decision step $t$, cell $i$ provides the normalized measurement vector $\mathbf{x}_t^i=[2\,SOC_i(t)-1,\;V_i(t)-3.5,\;(T_i(t)-308)/11]^{\mathrm{T}}$. During training, the hypernetworks that set the mixing weights receive the physical state of all $n$ cells,
 
 \begin{equation}
 \label{eq:global_state}
@@ -57,7 +57,7 @@ Let $\mathbf{x}_t^i=[2\,SOC_i(t)-1,\;V_i(t)-3.5,\;(T_i(t)-308)/11]^{\mathrm{T}}$
 \in \mathbb{R}^{3n}.
 \end{equation}
 
-In Base QMIX, each agent observes only $\mathbf{x}_t^i$ and has no indication of how fast the most constrained cell in the pack can safely advance during the next decision interval. Consequently, leading cells cannot reliably distinguish whether they should throttle to let lagging cells catch up or continue charging near full speed. To enable pace coordination while keeping communication minimal, MBA-RL leverages the model-based safety screen to compute a single scalar common progress reference $p_t$:
+In Base QMIX, agent $i$ observes $\mathbf{x}_t^i$ alone. Two packs can give this agent identical readings even when another cell in one pack is close to its voltage limit. In that pack, maintaining a high current in the leading cell can widen the SOC gap. To distinguish these situations, MBA-RL uses the safety model to predict the SOC that each cell can reach in the next interval. The smallest of these predictions, capped at the target SOC, gives a shared reference
 
 \begin{equation}
 \label{eq:progress_reference}
@@ -69,7 +69,7 @@ SOC_{\mathrm{ref}},\;
 \widehat{SOC}_{i,t+1}\!\left(u_{i,t}^{\max}\right)
 \right),
 \end{equation}
-where $u_{i,t}^{\max}=\max\mathcal{F}_{i,t}^{\mathrm{all}}$ is the maximum candidate current for cell $i$ that passes the two-interval safety screen in \eqref{eq:safety_candidates} over the full candidate set $\mathcal{A}_{\mathrm{cand}}$, and $\widehat{SOC}_{i,t+1}(u_{i,t}^{\max})$ is the corresponding predicted next-step SOC. Because charging currents are nonnegative, any cell whose current SOC already exceeds $p_t$ cannot lower $p_t$ and therefore does not constrain the bottleneck progress bound. The safety layer broadcasts only the scalar $p_t$ to all agents, and each agent forms its four-dimensional progress-guided local observation:
+where $u_{i,t}^{\max}=\max\mathcal{F}_{i,t}^{\mathrm{all}}$ is the largest current in $\mathcal{A}_{\mathrm{cand}}$ that passes the two-interval safety screen in \eqref{eq:safety_candidates}. The corresponding prediction is $\widehat{SOC}_{i,t+1}(u_{i,t}^{\max})$. Since the currents are nonnegative, a cell already above $p_t$ cannot lower this reference. The safety layer broadcasts one scalar, $p_t$, and each agent constructs its local observation as
 
 \begin{equation}
 \label{eq:local_obs}
@@ -82,7 +82,7 @@ SOC_i(t) - p_t
 \in \mathbb{R}^{4}.
 \end{equation}
 
-The relative progress term $SOC_i(t)-p_t$ indicates whether cell $i$ leads or lags the pack's next-step safely reachable floor, whereas the mixing network uses the $3n$-dimensional physical state $\mathbf{s}_t$ in \eqref{eq:global_state}.
+A positive value of $SOC_i(t)-p_t$ means that cell $i$ is already ahead of the common reference. A negative value measures how far the cell has to advance to reach it. The extra observation changes the agent input but leaves the $3n$ physical variables supplied to the mixer in \eqref{eq:global_state} unchanged.
 
 \subsubsection{Action Space}
 
@@ -104,11 +104,11 @@ a_t^1,a_t^2,\ldots,a_t^n
 =
 \prod_{i=1}^{n}\mathcal{A}_i(\mathbf{s}_t),
 \end{equation}
-where $\mathcal{A}_i(\mathbf{s}_t)\subseteq\mathcal{A}_{\mathrm{cand}}$. Let $\mathbf{m}_t$ denote the corresponding availability masks. Because the mask depends only on the instantaneous state, the requested current is subsequently checked over the full prediction interval by the model-based safety mechanism before execution.
+where $\mathcal{A}_i(\mathbf{s}_t)\subseteq\mathcal{A}_{\mathrm{cand}}$. The masks $\mathbf{m}_t$ use only the current measurements. Before applying a requested current, the safety layer also checks the predicted trajectory over the next two intervals.
 
 \subsubsection{Reward Function}
 
-All agents share a pack-level reward combining a time penalty, an SOC balancing penalty, and penalties for voltage and temperature violations:
+All agents receive the same reward. It penalizes elapsed time, SOC dispersion and violations of voltage and temperature limits according to
 
 \begin{equation}
 \label{eq:reward}
@@ -159,15 +159,15 @@ and $\psi_{\mathrm{safety}}(\tau)=\sum_{i=1}^{n}\bigl(\delta_{v,i}(\tau)+\delta_
 \end{aligned}
 \end{equation}
 
-This shared pack-level reward couples all cells, while individual credit assignment is refined by the counterfactual ranking loss introduced in Section~\ref{sec:ranking}.
+A change in any cell's current can affect the SOC spread and hence the reward for every agent. Section~\ref{sec:ranking} describes how we use an alternative current for one cell to estimate its contribution to the team outcome.
 
 \subsubsection{Transition and Termination}
 
-The current selected by the policy is referred to as the requested current $\mathbf{a}_t$, while the current applied after safety screening is referred to as the executed current $\tilde{\mathbf{a}}_t$. The transition to the next state is governed by the executed currents and the SPMe dynamics, and $d_t\in\{0,1\}$ indicates whether the terminal charging-and-balancing condition ($SOC_i\geq SOC_{\mathrm{ref}}$ for all $i$ and $\sigma\leq\beta$) is satisfied. Both requested and executed actions are stored during training so that safety interventions are represented explicitly in the recurrent history.
+The SPMe advances the cell states under the executed currents $\tilde{\mathbf{a}}_t$. The terminal flag $d_t$ equals one when every cell satisfies $SOC_i\geq SOC_{\mathrm{ref}}$ and the pack satisfies $\sigma\leq\beta$. We store both the requested and executed currents. This distinction lets the network learn the value of a request while tracking the current that actually changed the cell state.
 
 \subsection{Cooperative Value Learning and Counterfactual Credit Assignment}
 
-MBA-RL uses centralized training to coordinate cell-level charging policies. Agent $i$ estimates its local action value $Q_i(\tau_t^i,a_t^i|\theta)$ from its action-observation history $\tau_t^i$. During data collection, each agent selects a requested action using an $\epsilon$-greedy policy over available actions:
+Agent $i$ estimates $Q_i(\tau_t^i,a_t^i|\theta)$ from its local action-observation history $\tau_t^i$. During data collection it explores the available currents using an $\epsilon$-greedy policy,
 
 \begin{equation}
 \label{epsilon-greedy}
@@ -243,11 +243,11 @@ y_t^{\mathrm{tot}}
 
 \subsubsection{Counterfactual Single-Cell Value-Ranking Loss}\label{sec:ranking}
 
-Training solely with $\mathcal{L}_{\mathrm{TD}}$ couples all $n$ agents through a single scalar team return, which can leave the relative ordering of candidate currents inside an individual $Q_i$ head poorly resolved. Because the electrochemical cell dynamics in Section~\ref{sec:problem} are independent conditional on the applied currents and can be branched from the exact ODE state without mutating the plant trajectory, MBA-RL constructs single-cell counterfactual comparisons during training to supervise local action-value ordering directly.
+The team TD target reflects all $n$ current choices. A low team return alone does not identify which agent could have improved the outcome by choosing a different current. To obtain a direct comparison, we save the electrochemical state at the start of the interval and simulate one cell again with a different current. Conditional on the currents, the cell dynamics in Section~\ref{sec:problem} are independent. We can therefore reuse the other cells' trajectories and leave the recorded transition intact.
 
-After an initial warm-up phase ($t_{\mathrm{step}}\geq 250$), at each decision step with probability $\rho_{\mathrm{cf}}=0.10$, one cell $i\in\mathcal{N}$ is randomly selected. Holding the executed currents $\tilde{\mathbf{a}}_t^{-i}$ of all other cells fixed, we search over cell $i$'s safety-feasible candidate currents $k\in\mathcal{A}_i(\mathbf{s}_t)\setminus\{\tilde{a}_t^i\}$ and select the counterfactual current $a_t^{i,\mathrm{cf}}$ whose predicted next-step SOC $\hat{z}_i(k)$ minimizes the distance to the coordination band $[p_t, p_t+2\beta]$ (breaking ties by $|\hat{z}_i(k)-p_t|$). This reference band guides counterfactual action selection during training and is not used during inference.
+From step 250 onward, we sample a counterfactual transition with probability $\rho_{\mathrm{cf}}=0.10$ at each decision. We randomly select a cell $i$ and keep the other executed currents $\tilde{\mathbf{a}}_t^{-i}$ fixed. Among the safety-feasible currents $k\in\mathcal{A}_i(\mathbf{s}_t)\setminus\{\tilde{a}_t^i\}$, we choose the alternative $a_t^{i,\mathrm{cf}}$ whose predicted next SOC $\hat{z}_i(k)$ lies closest to the band $[p_t,p_t+2\beta]$. Ties favor the smaller value of $|\hat{z}_i(k)-p_t|$. This band guides the choice of training examples only.
 
-Evaluating the branched joint transition with executed vector $\tilde{\mathbf{a}}_t^{\mathrm{cf}}=(\tilde{\mathbf{a}}_t^{-i}, a_t^{i,\mathrm{cf}})$ yields the counterfactual team reward $r_t^{\mathrm{cf}}$, terminal flag $d_t^{\mathrm{cf}}$, next progress reference $p_{t+1}^{\mathrm{cf}}$, next observations $\mathbf{o}_{t+1}^{\mathrm{cf}}$, and availability masks $\mathcal{A}(\mathbf{s}_{t+1}^{\mathrm{cf}})$. Passing the counterfactual next state through the target network from the identical pre-transition recurrent hidden state produces the counterfactual team Bellman target $y_{t,\mathrm{alt}}^{\mathrm{tot}}$ via \eqref{target Q}. The stop-gradient team advantage difference between the actual and counterfactual branches is
+For the alternative current vector $\tilde{\mathbf{a}}_t^{\mathrm{cf}}=(\tilde{\mathbf{a}}_t^{-i},a_t^{i,\mathrm{cf}})$, we recompute the team reward $r_t^{\mathrm{cf}}$, terminal flag $d_t^{\mathrm{cf}}$, next reference $p_{t+1}^{\mathrm{cf}}$, observations $\mathbf{o}_{t+1}^{\mathrm{cf}}$ and masks $\mathcal{A}(\mathbf{s}_{t+1}^{\mathrm{cf}})$. Both simulations start from the same recurrent hidden state. Applying \eqref{target Q} to the alternative transition gives the team target $y_{t,\mathrm{alt}}^{\mathrm{tot}}$. We detach the difference between the two targets from the gradient calculation,
 
 \begin{equation}
 \label{eq:cf_delta}
@@ -292,7 +292,7 @@ At each decision step, MBA-RL first generates a requested current for each cell.
 
 \begin{table}[pos=tbp]
 \centering
-\caption{Control and evaluation settings}
+\caption{Cell limits and evaluation criteria for the 80\% SOC benchmark.}
 \label{tab:experimental_settings}
 \scriptsize
 \setlength{\tabcolsep}{3pt}
@@ -330,15 +330,15 @@ If no feasible current is found for any cell, the episode terminates without adv
 
 \subsection{Training Procedure}
 
-Complete episodes are stored in the replay buffer $\mathcal{D}$. Each transition records the progress-augmented observations, availability masks, previous executed actions, requested actions, executed actions, shared reward, next observations, next availability masks, terminal flag, and (when sampled) the single-cell counterfactual branch. During training, batches of complete episodes are sampled from $\mathcal{D}$ every 50 environment steps once at least five episodes have been collected, yielding 50 sequence-batch updates over the 2500-step training budget.
+The replay buffer $\mathcal{D}$ stores complete episodes. Each transition records the current and next observations and masks, the previous executed action, the new request and executed action, the team reward and the terminal flag. If the simulator evaluated an alternative current, we store that transition alongside the observed one. After collecting at least five episodes, we sample batches of complete episodes every 50 environment steps. The 2500-step training schedule provides 50 batch updates.
 
-The online Q-function is evaluated at the requested action $\mathbf{a}_t$, while the executed action $\tilde{\mathbf{a}}_t$ enters the next recurrent step so that agents account explicitly for safety-layer modifications. Candidate checkpoints saved at episode ends crossing 1000 and 2000 steps and at step 2500 are evaluated on four independent validation cases, selecting the checkpoint lexicographically by task completions, constraint satisfaction, and lowest average stopping time score. After selection, the learned weights are held fixed and evaluated greedily on unseen test cases with the safety mechanism active.
+The network evaluates the requested action $\mathbf{a}_t$ and takes the executed action $\tilde{\mathbf{a}}_t$ as input at the next step. We save checkpoints at the first episode ends that reach 1000 and 2000 steps and at the end of training. We evaluate each checkpoint on four validation cases, first ranking checkpoints by task completions, then by constraint satisfaction and finally by the lowest mean stopping time score. We freeze the selected weights and use greedy action selection with safety screening on the test cases.
 
 The training hyperparameters are summarized in Table~\ref{tab:training_settings}, and the overall procedure is outlined in Algorithm~\ref{alg:QMIX}.
 
 \begin{table}[pos=tbp]
 \centering
-\caption{Training implementation settings}
+\caption{MBA-RL training and checkpoint selection.}
 \label{tab:training_settings}
 \scriptsize
 \setlength{\tabcolsep}{3pt}
@@ -361,7 +361,7 @@ Network widths & Agent/mixer/hypernetwork: 128/256/64 \\
 \end{table}
 
 \begin{algorithm}[t]
-    \caption{MBA-RL charging control framework}
+    \caption{Training and evaluation of MBA-RL for cell-level charging}
     \label{alg:QMIX}
 
     \begin{algorithmic}[1]
