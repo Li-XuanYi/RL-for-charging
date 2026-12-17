@@ -17,8 +17,8 @@ During centralized training, the monotonic mixing network combines the local act
 
 \begin{figure*}[pos=t]
     \centering
-    \includegraphics[width=0.9\textwidth,height=0.72\textheight,keepaspectratio]{MBA_RL_Fig2.png}
-    \caption{Cooperative CTDE backbone of the proposed MBA-RL framework. Shared recurrent agents generate cell-level charging currents from local histories augmented with the locally computed progress gap $SOC_i(t)-p_t$, while QMIX with counterfactual single-cell value ranking enables centralized cooperative value learning. An SPMe-based safety mechanism screens requested currents before execution, and executed currents are fed back for subsequent decisions.}
+    \includegraphics[width=0.96\textwidth,height=0.72\textheight,keepaspectratio]{MBA_RL_Fig2.pdf}
+    \caption{Architecture of the proposed MBA-RL framework. Shared recurrent agents generate cell-level charging currents from local histories augmented with the progress-reference gap $SOC_i(t)-p_t$, while monotonic value factorization and counterfactual single-cell value ranking jointly guide cooperative credit assignment during centralized training. An SPMe safety screen filters requested currents into executed currents applied to the battery pack.}
     \label{fig:schematic_method}
 \end{figure*}
 
