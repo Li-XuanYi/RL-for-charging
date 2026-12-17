@@ -1,0 +1,5 @@
+- Cell-level agents jointly coordinate fast charging and SOC balancing.
+- MBA-RL charges without a dedicated equalization topology.
+- SOC imbalance decreases by 12.65% versus shared independent Q-learning.
+- SOC imbalance decreases by 10.82% versus centralized deep Q-learning.
+- Model-based safety screening meets constraints in all 52 safety tests.

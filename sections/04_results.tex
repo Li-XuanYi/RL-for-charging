@@ -2,7 +2,7 @@
 
 The performance of MBA-RL was evaluated using cell-specific models identified from three Samsung 40T 21700 cells, denoted as Cell 1, Cell 2, and Cell 3. Each cell has a nominal capacity of 4000 mAh and a maximum discharge current of 35 A. Voltage and temperature measurements were collected using the NEWARE CT-4008-5V20A-A platform shown in Fig.~\ref{fig:experiment_Schematic}. These measurements were used for parameter identification, after which the identified SPMe models were used for simulation-based policy training and evaluation with independently controlled charging currents.
 
-\begin{figure}[!t]
+\begin{figure}[pos=tbp]
 \centering
 \includegraphics[width=0.95\columnwidth]{experimental_platform.png}
 \caption{Experimental platform}
@@ -13,7 +13,7 @@ The performance of MBA-RL was evaluated using cell-specific models identified fr
 
 To introduce differences in cycling history, Cells 2 and 3 were subjected to 140 and 260 charge-discharge cycles, respectively. The voltage and temperature measurements in Fig.~\ref{fig:three_aging} were used to identify the SPMe parameters of each cell using PSO \cite{28}.
 
-\begin{figure}[!t]
+\begin{figure}[pos=tbp]
 \centering
 \begin{minipage}[t]{0.48\columnwidth}
 \centering
@@ -29,7 +29,7 @@ To introduce differences in cycling history, Cells 2 and 3 were subjected to 140
 
 Fig.~\ref{fig:cell_validation} compares the identified-model outputs with the corresponding measurements. The RMSE values in Table~\ref{tab:cell_rmse} indicate that the models reproduce the measured voltage and temperature profiles under the identification conditions.
 
-\begin{figure}[!t]
+\begin{figure}[pos=tbp]
 \centering
 \subfloat[Cell 1 voltage]{%
 \begin{minipage}[t]{0.48\columnwidth}
@@ -71,7 +71,7 @@ Fig.~\ref{fig:cell_validation} compares the identified-model outputs with the co
 \label{fig:cell_validation}
 \end{figure}
 
-\begin{table}[!t]
+\begin{table}[pos=tbp]
 \centering
 \caption{RMSE values for the three identified cells}
 \label{tab:cell_rmse}
@@ -90,7 +90,7 @@ Cell 3 & 0.029 & 0.093 \\
 
 The identified cell models were implemented in PyBaMM \cite{29} for the charging-control evaluations. Unless otherwise stated, the operating limits and training settings follow Tables~\ref{tab:experimental_settings} and \ref{tab:training_settings}. Two initial SOC vectors, $Set\;A=[10,20,30]^{\mathrm{T}}$ and $Set\;B=[30,50,70]^{\mathrm{T}}$ (in percent), are used as representative cases in Fig.~\ref{fig:overall_figure} and Table~\ref{tab:soc_vectors}. MBA-RL regulates the charging current of each cell directly, whereas DQL additionally controls a cell-to-cell energy-transfer topology and the CC-CV baseline activates the equalization topology during the CV phase.
 
-\begin{figure}[!t]
+\begin{figure}[pos=tbp]
 \centering
 \subfloat[MBA-RL, Set A]{%
 \begin{minipage}[t]{0.48\columnwidth}
@@ -126,7 +126,7 @@ The identified cell models were implemented in PyBaMM \cite{29} for the charging
 \label{fig:overall_figure}
 \end{figure}
 
-\begin{table}[!t]
+\begin{table}[pos=tbp]
 \centering
 \caption{Initial and terminal SOC vectors for the representative trajectories in Fig.~\ref{fig:overall_figure}}
 \label{tab:soc_vectors}
@@ -158,14 +158,14 @@ Applying the safety mechanism only during execution increases the constraint-sat
 
 MBA-RL is compared with shared independent Q-learning (IQL), centralized DQN \cite{mnih2015dqn}, discrete and continuous MAPPO \cite{yu2022mappo}, and SAC \cite{haarnoja2018sac}. The learned methods are evaluated using the same battery models, operating limits, and training budget. Results are obtained from five independent training runs evaluated on 12 unseen initial SOC conditions. Failed runs are assigned the full evaluation horizon in the time score, while accumulated SOC imbalance is computed over the recorded charging phase; the zero-current hold is excluded from both metrics.
 
-\begin{figure}[!t]
+\begin{figure}[pos=tbp]
 \centering
 \includegraphics[width=0.95\columnwidth]{comparative_charging_discrete.pdf}
 \caption{Representative charging trajectories for the discrete-action methods.}
 \label{fig:discrete_trajectories}
 \end{figure}
 
-\begin{table}[!t]
+\begin{table}[pos=tbp]
 \centering
 \caption{Learned-method performance over unseen initial-SOC conditions. Values are mean $\pm$ standard deviation across five training runs.}
 \label{tab:modern_baselines}
@@ -195,7 +195,7 @@ All methods achieve a 100\% task-completion rate except continuous MAPPO, which 
 
 The ablation study removes the mixing network, parameter sharing, and balancing reward from MBA-RL, with all variants retrained under the same protocol. Independent IQL, which removes both mixing and parameter sharing, is included as an additional reference. The results are summarized in Fig.~\ref{fig:component_ablation}.
 
-\begin{figure}[!t]
+\begin{figure}[pos=tbp]
 \centering
 \includegraphics[width=0.95\columnwidth]{component_ablation.pdf}
 \caption{Ablation results. Open circles denote training-run means and diamonds overall means; blue diamonds indicate 100\% task completion and red diamonds lower completion rates. The dashed line marks the MBA-RL mean.}

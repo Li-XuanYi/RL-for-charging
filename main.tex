@@ -1,88 +1,71 @@
-% IEEE T-ASE regular-paper format: 10 pt, US Letter, two columns.
-\documentclass[10pt,journal,letterpaper]{IEEEtran}
+% Elsevier CAS double-column manuscript format for Energy.
+\documentclass[a4paper,fleqn]{cas-dc}
 
-% The default build is anonymous for T-ASE review. Author information is
-% retained below; main-authors.tex enables the version with author names.
-\newif\ifTASEanonymous
-\ifdefined\TASEwithauthors
-  \TASEanonymousfalse
-\else
-  \TASEanonymoustrue
-\fi
-\newif\ifTASEshowrevisions
-\TASEshowrevisionsfalse
-
-\hyphenation{op-tical net-works semi-conduc-tor}
-\usepackage{graphicx}
+\usepackage[numbers,sort&compress]{natbib}
 \graphicspath{{figures/}}
 \usepackage{algorithm}
 \usepackage{algorithmic}
-\usepackage{amsmath}
-\usepackage{booktabs}
-\usepackage{cite}
 \usepackage{bm}
-\usepackage{amsfonts}
-\usepackage{xcolor}
-% Keep IEEEtran's figure/table captions; caption=false is essential here.
-\usepackage[caption=false,font=footnotesize]{subfig}
-\usepackage{float}
-\usepackage{multirow}
-\usepackage[hidelinks]{hyperref}
-\usepackage{orcidlink}
-\newcommand{\rev}[1]{\ifTASEshowrevisions\textcolor{blue}{#1}\else#1\fi}
+\usepackage{subfig}
+\usepackage{flushend}
+\emergencystretch=1em
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\abovedisplayshortskip}{5pt plus 2pt minus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}
 \newcommand{\newrev}[1]{#1}
-\renewcommand{\thesubfigure}{\alph{subfigure}}
-% Reuse IEEEtran's abstract typography for the required practitioner note.
-\newenvironment{IEEEpractitioners}
-  {\renewcommand{\abstractname}{Note to Practitioners}\begin{abstract}}
-  {\end{abstract}}
-\hypersetup{
-  pdftitle={Multi-Balancing-Agent Reinforcement Learning for Charging Control of Lithium-ion Batteries},
-  pdfauthor={},
-  pdfsubject={IEEE Transactions on Automation Science and Engineering manuscript},
-  pdfkeywords={Charging control, lithium-ion batteries, multi-agent reinforcement learning, state-of-charge balancing}
-}
 
 \begin{document}
+\let\WriteBookmarks\relax
 
-\title{Multi-Balancing-Agent Reinforcement Learning for Charging Control of Lithium-ion Batteries}
+\shorttitle{MBA-RL for Battery Charging}
+\shortauthors{Li et al.}
 
+\title[mode=title]{Multi-Balancing-Agent Reinforcement Learning for Charging Control of Lithium-ion Batteries}
 
-\ifTASEanonymous
-\author{}
-\else
-\author{%
-        Xuanyi~Li\,\orcidlink{0009-0009-9775-1612},
-        Zihao~Zheng,
-        Tao Kuang\,\orcidlink{0009-0000-5283-032X},
-        Bing-Chuan~Wang\,\orcidlink{0000-0002-0234-2843},~\IEEEmembership{Senior Member,~IEEE,}
-        Biao Luo,~\IEEEmembership{Senior Member,~IEEE}
-        and Zhongmei Li,~\IEEEmembership{Member,~IEEE}%
-\thanks{{\emph{(Xuanyi Li and Zihao Zheng are co-first authors.)}}
-        {\emph{(Corresponding authors: Bing-Chuan Wang and Biao Luo.)}}
-        Xuanyi Li, Zihao Zheng, Tao Kuang, Bing-Chuan Wang, and Biao Luo are with the School of Automation, Central South University, Changsha 410083, China (e-mail: 8207240609@csu.edu.cn; 8207242010@csu.edu.cn; 8207241908@csu.edu.cn; bingcwang@csu.edu.cn; biao.luo@csu.edu.cn).
+\author[1]{Xuanyi Li}[orcid=0009-0009-9775-1612]
+\fnmark[1]
 
-Zhongmei Li is with the Key Laboratory of Smart Manufacturing in Energy Chemical Process, Ministry of Education, East China University of Science and Technology, Shanghai 200237, China (e-mail: zhongmeili@ecust.edu.cn).
-}
-}
-\fi
+\author[1]{Zihao Zheng}
+\fnmark[1]
+
+\author[1]{Tao Kuang}[orcid=0009-0000-5283-032X]
+
+\author[1]{Bing-Chuan Wang}[orcid=0000-0002-0234-2843]
+\cormark[1]
+\ead{bingcwang@csu.edu.cn}
+
+\author[1]{Biao Luo}
+
+\author[2]{Zhongmei Li}
+
+\affiliation[1]{organization={School of Automation, Central South University},
+            city={Changsha},
+            postcode={410083},
+            country={China}}
+
+\affiliation[2]{organization={Key Laboratory of Smart Manufacturing in Energy Chemical Process, Ministry of Education, East China University of Science and Technology},
+            city={Shanghai},
+            postcode={200237},
+            country={China}}
+
+\cortext[1]{Corresponding author: Bing-Chuan Wang.}
+\fntext[1]{Xuanyi Li and Zihao Zheng contributed equally to this work.}
+
+\begin{abstract}
+Lithium-ion batteries are widely used in electric vehicles and energy storage systems because of their high energy density, long cycle life, and low self-discharge rate. However, cell-to-cell differences can reduce usable capacity, charging efficiency, and safety, making fast charging with state-of-charge (SOC) balancing a challenging control problem. This paper proposes a multi-balancing-agent reinforcement learning (MBA-RL) framework for coordinated battery-pack charging without a dedicated equalization topology. MBA-RL formulates cell-level charging as a cooperative multi-agent control problem, allowing independently regulated cell currents to jointly optimize charging progress and pack-level SOC balance. Extensive experiments show that MBA-RL reduces accumulated SOC imbalance by 12.65\% and 10.82\% compared with shared independent Q-learning and centralized deep Q-learning, respectively. The safety mechanism satisfies the prescribed constraints in all tested cases, while incorporating it during training further improves task completion and SOC balancing.
+\end{abstract}
+
+\begin{keywords}
+Charging control \sep Lithium-ion batteries \sep Multi-agent reinforcement learning \sep SOC balancing
+\end{keywords}
 
 \maketitle
-\begin{abstract}
-Lithium-ion batteries are widely used in electric vehicles and energy storage systems because of their high energy density, long cycle life, 
-and low self-discharge rate. However, cell-to-cell differences can reduce usable capacity, charging efficiency, and safety, making fast charging with state-of-charge (SOC) balancing a challenging control problem. 
-This paper proposes a multi-balancing-agent reinforcement learning (MBA-RL) framework for coordinated battery-pack charging without a dedicated equalization topology. 
-MBA-RL formulates cell-level charging as a cooperative multi-agent control problem, allowing independently regulated cell currents to jointly optimize charging progress and pack-level SOC balance. 
-% A model-based safety mechanism further screens requested currents against predicted voltage, temperature, and SOC limits before execution. 
-Extensive experiments show that MBA-RL reduces accumulated SOC imbalance by 12.65\% and 10.82\% compared with shared independent Q-learning and centralized deep Q-learning, respectively. 
-The safety mechanism satisfies the prescribed constraints in all tested cases, while incorporating it during training further improves task completion and SOC balancing.
-\end{abstract}
-\begin{IEEEpractitioners}
-This work aims to support the practical development of intelligent charging strategies for lithium-ion battery packs with independently controllable cell currents. In real applications, cell-to-cell differences in aging and operating conditions can cause uneven charging progress, making it difficult to achieve fast charging and SOC balance simultaneously. Conventional balancing approaches typically rely on dedicated equalization circuits to redistribute or dissipate energy among cells. The proposed MBA-RL framework provides an alternative by coordinating the charging current of each cell directly through multi-agent reinforcement learning. Engineers can use the learned controller to adjust cell-level charging currents according to local voltage, temperature, and SOC information, while a model-based safety mechanism screens the requested currents before execution. The controller is trained offline and can then be deployed without online parameter updates. This framework is suitable for intelligent battery management and fast-charging systems that support independent cell-current regulation, particularly when cell inconsistency becomes significant during operation. In future work, we will further validate the proposed approach on hardware platforms and extend the framework to larger battery packs with coupled electrical, power, and thermal constraints.
-\end{IEEEpractitioners}
-\begin{IEEEkeywords}
-Charging control, lithium-ion batteries, multi-agent reinforcement learning, SOC balancing.
-\end{IEEEkeywords}
+\hypersetup{
+  pdfauthor={Xuanyi Li, Zihao Zheng, Tao Kuang, Bing-Chuan Wang, Biao Luo, Zhongmei Li},
+  pdfsubject={Manuscript submitted to Energy},
+  pdfkeywords={Charging control, lithium-ion batteries, multi-agent reinforcement learning, SOC balancing}
+}
 
 \input{sections/01_introduction}
 \input{sections/02_problem_formulation}
@@ -90,7 +73,10 @@ Charging control, lithium-ion batteries, multi-agent reinforcement learning, SOC
 \input{sections/04_results}
 \input{sections/05_conclusion}
 
-\bibliographystyle{IEEEtran}
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+During the preparation of this manuscript, OpenAI Codex was used to assist with language editing and manuscript formatting. The authors are responsible for verifying the manuscript and its content.
+
+\bibliographystyle{elsarticle-num}
 \bibliography{references}
 
 \end{document}
