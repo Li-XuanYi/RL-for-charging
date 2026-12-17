@@ -1,0 +1,11 @@
+metric,n,total,MBA-RL
+time_score_s,12,12,2205.0
+imbalance_soc_s,12,12,180.9909577892538
+success_pct,12,12,100.0
+safety_pct,12,12,100.0
+balance_s,12,12,2167.25
+stable_balance_s,12,12,2167.25
+t80_s,12,12,1529.0
+first_joint_s,12,12,2167.25
+joint_s,12,12,2205.0
+mean_decision_ms,0,12,

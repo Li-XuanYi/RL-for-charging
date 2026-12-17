@@ -1,0 +1,17 @@
+{
+  "seed": 47,
+  "folder": "multi/rg47",
+  "started": "2026-12-16T22:15:43.080575+08:00",
+  "pid": 2496929,
+  "cpus": [
+    8
+  ],
+  "budget": 2500,
+  "sources": {
+    "run80.py": "953fac758867d7dcf273b25e1458f40891047a6d6c564a950033aba75beb964d",
+    "physics80.py": "25c7eba0c878b4f6a0b166525811f2550758542ef535e8f1ce821bf540dde11f",
+    "learner80.py": "c1fbb69bc648946c18effb3ee3300e437b75b13f5e5a4405fbd56a3ed0d4e0eb"
+  },
+  "online": 0,
+  "target": 1
+}

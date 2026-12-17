@@ -1,0 +1,7 @@
+# Preserve the byte hashes of the archived code, inputs and results on every OS.
+* -text whitespace=cr-at-eol
+*.pt binary
+*.xlsx binary
+*.png binary
+*.gz binary
+*.sh text eol=lf
