@@ -1,4 +1,4 @@
-\section{Problem Formulation}
+\section{Problem Formulation}\label{sec:problem}
 
 This section introduces the electrochemical-thermal model used to describe the cell dynamics and then formulates the charging control problem as a constrained optimization problem.
 
@@ -107,8 +107,8 @@ During charging, each cell must also satisfy the operating constraints
     \end{gathered}
 \end{equation}
 where $I_{\min}=0$ and $I_{\max}=7.5$ A define the allowable charging-current range.
-$T_{\max}$, $V_{\max}$, and $SOC_{\max}=0.95$ denote the upper limits on cell temperature, voltage, and SOC, respectively. In the main fast-charging benchmark evaluated in Section IV, the minimum terminal SOC threshold and balancing threshold are set to $SOC_{\mathrm{ref}}=0.80$ and $\beta=0.02$, respectively.
+$T_{\max}$, $V_{\max}$, and $SOC_{\max}=0.95$ denote the upper limits on cell temperature, voltage, and SOC, respectively. In the main fast-charging benchmark evaluated in Section~\ref{sec:results}, the minimum terminal SOC threshold and balancing threshold are set to $SOC_{\mathrm{ref}}=0.80$ and $\beta=0.02$, respectively.
 
-The formulation above treats the charging-current range as continuous. In the MBA-RL controller introduced in Section III, this range is discretized into a finite set of candidate currents.
+The formulation above treats the charging-current range as continuous. In the MBA-RL controller introduced in Section~\ref{sec:method}, this range is discretized into a finite set of candidate currents.
 
 The charging control problem therefore requires the currents of individual cells to be coordinated so that the battery pack reaches the target SOC rapidly while maintaining SOC balance and satisfying the operating constraints in \eqref{eq:safety_constraints}.

@@ -1,4 +1,4 @@
-\section{Results and Discussion}
+\section{Results and Discussion}\label{sec:results}
 
 The performance of MBA-RL was evaluated using cell-specific models identified from three Samsung 40T 21700 cells, denoted as Cell 1, Cell 2, and Cell 3. Each cell has a nominal capacity of 4000 mAh and a maximum discharge current of 35 A. Voltage and temperature measurements were collected using the NEWARE CT-4008-5V20A-A platform shown in Fig.~\ref{fig:experiment_Schematic}. These measurements were used for parameter identification, after which the identified SPMe models were used for simulation-based policy training and evaluation with independently controlled charging currents.
 
@@ -152,7 +152,7 @@ CC-CV & $[10,20,30]^{\mathrm T}$ & $[52.41,55.42,56.97]^{\mathrm T}$ \\
 \end{tabular}
 \end{table}
 
-Fig.~\ref{fig:overall_figure} shows that cooperative MARL and DQL reach the balancing condition earlier than CC-CV in both representative cases. The green dashed line marks the first attainment of $\sigma\leq\beta$, whereas Table~\ref{tab:soc_vectors} reports the SOC vectors at the end of the displayed trajectories. For Base QMIX, the trajectories continue beyond the first balancing point while keeping all cells closely aligned above 90\% SOC. By comparison, DQL and CC-CV reach balance at lower SOC levels in these representative runs, illustrating the importance of coordinating balancing with sustained charging progress.
+Fig.~\ref{fig:overall_figure} shows that Base QMIX and DQL reach the balancing condition earlier than CC-CV in both representative cases. The green dashed line marks the first attainment of $\sigma\leq\beta$, whereas Table~\ref{tab:soc_vectors} reports the SOC vectors at the end of the displayed trajectories. For Base QMIX, the trajectories continue beyond the first balancing point while keeping all cells closely aligned above 90\% SOC. By comparison, DQL and CC-CV reach balance at lower SOC levels in these representative runs, illustrating the importance of coordinating balancing with sustained charging progress.
 
 For the main quantitative benchmark below, a task is considered complete when all cells reach $SOC_{\mathrm{ref}}=0.80$ with $\sigma\leq\beta=0.02$ within the 5400~s evaluation horizon and remain within both conditions and all operating limits during the subsequent 270~s zero-current hold.
 
@@ -221,12 +221,12 @@ Gain & \multicolumn{2}{c}{\textbf{-24.25\%} (SD -83.19\%)} & \multicolumn{2}{c}{
 \end{tabular*}
 \end{table}
 
-We further examine the foundational architectural components of the cooperative QMIX backbone by removing the mixing network, parameter sharing, and balancing reward individually under the 90\% SOC evaluation protocol, with Independent IQL (removing both mixing and parameter sharing) included as a reference. The results are summarized in Fig.~\ref{fig:component_ablation}.
+We further examine the components of Base QMIX by removing the mixing network, parameter sharing, and balancing reward individually under the 90\% SOC evaluation protocol, with Independent IQL (removing both mixing and parameter sharing) included as a reference. The results are summarized in Fig.~\ref{fig:component_ablation}.
 
 \begin{figure}[pos=tbp]
 \centering
 \includegraphics[width=0.95\columnwidth]{component_ablation.pdf}
-\caption{Core component ablation of the base QMIX backbone (top row and dashed reference line). Open circles denote per-run means and diamonds overall means across five independent runs; blue diamonds indicate 100\% task completion and red diamonds lower completion rates.}
+\caption{Core component ablation of Base QMIX (top row and dashed reference line). Open circles denote per-run means and diamonds overall means across five independent runs; blue diamonds indicate 100\% task completion and red diamonds lower completion rates.}
 \label{fig:component_ablation}
 \end{figure}
 
@@ -234,4 +234,4 @@ Removing parameter sharing or the balancing reward reduces the task-completion r
 
 To examine operating robustness, trained Base QMIX policies are evaluated with fixed weights under parameter, observation, ambient-temperature, and actuation variations. The task-completion rate remains 100\% under the tested $\pm10\%$ parameter variations, fixed sensor bias, a 15~$^\circ$C ambient condition, and a 30\% reduction in available current. Performance decreases under observation noise, a one-decision delay, and ambient temperatures of 34--35~$^\circ$C, indicating higher sensitivity to observation errors, communication delay, and elevated ambient temperature than to parameter or actuation variations.
 
-The cooperative multi-agent architecture was also trained for packs with 3, 6, and 12 independently controlled cells. The task-completion rate decreases from 98.3\% in the three-cell setting to 80.6\% in the 12-cell setting as pack size increases, while safety-screen computation remains within the 90~s decision interval across all tested scales.
+Base QMIX was also trained for packs with 3, 6, and 12 independently controlled cells. The task-completion rate decreases from 98.3\% in the three-cell setting to 80.6\% in the 12-cell setting as pack size increases, while safety-screen computation remains within the 90~s decision interval across all tested scales.

@@ -1,5 +1,5 @@
 - Progress-guided MBA-RL coordinates cell currents without an equalization topology.
 - Counterfactual single-cell ranking strengthens multi-agent credit assignment.
-- At 80% SOC, MBA-RL cuts time by 24.25% and imbalance by 28.67% vs base QMIX.
+- At 80% SOC, MBA-RL cuts time by 24.25% and imbalance by 28.67% vs Base QMIX.
 - Accumulated SOC imbalance drops by 37.77% vs shared IQL and 36.39% vs DQN.
 - Model-based safety screening satisfies voltage, thermal, and SOC limits.
