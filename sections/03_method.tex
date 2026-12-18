@@ -18,7 +18,7 @@ During centralized training, the monotonic mixing network combines the local act
 \begin{figure*}[pos=t]
     \centering
     \includegraphics[width=0.96\textwidth,height=0.72\textheight,keepaspectratio]{MBA_RL_Fig2.pdf}
-    \caption{Architecture of the proposed MBA-RL framework. Shared recurrent agents generate cell-level charging currents from local histories augmented with the progress-reference gap $SOC_i(t)-p_t$, while monotonic value factorization and counterfactual single-cell value ranking jointly guide cooperative credit assignment during centralized training. An SPMe safety screen filters requested currents into executed currents applied to the battery pack.}
+    \caption{MBA-RL architecture for cell-level charging. Each agent uses the SOC gap $SOC_i(t)-p_t$ and local measurements to request a current. The SPMe safety screen determines the current applied to each cell. During centralized training, the mixer combines local action values, and the counterfactual branch compares team targets to rank two current choices for one cell.}
     \label{fig:schematic_method}
 \end{figure*}
 

@@ -225,12 +225,12 @@ Change & \multicolumn{2}{c}{\textbf{-24.25\%} (SD -83.19\%)} & \multicolumn{2}{c
 \end{tabular*}
 \end{table}
 
-To isolate the effects of the mixing network, parameter sharing, and balancing reward, we compare Base QMIX with three variants trained for the same 90\% SOC target, each omitting one component. We rescore their archived current sequences at the first 90~s decision point satisfying the 80\% SOC and balancing criteria. When this advances the stopping time, we replay the executed currents in the SPMe simulator and apply a new 270~s zero-current hold. Fig.~\ref{fig:component_ablation} also shows the full MBA-RL policy as a performance reference.
+To isolate the effects of the mixing network, parameter sharing, and balancing reward, we compare Base QMIX with three variants trained for the same 90\% SOC target, each omitting one component. We rescore their archived current sequences at the first 90~s decision point satisfying the 80\% SOC and balancing criteria. When this advances the stopping time, we replay the executed currents in the SPMe simulator and apply a new 270~s zero-current hold. In Fig.~\ref{fig:component_ablation}, Base QMIX provides the reference for the three ablations. We include MBA-RL to show how the full policy performs on the same test cases.
 
 \begin{figure}[pos=tbp]
 \centering
 \includegraphics[width=\columnwidth]{component_ablation.pdf}
-\caption{SOC balancing and task completion at the 80\% target. \textbf{a}, Bars show mean accumulated SOC imbalance across five runs. The dashed line marks Base QMIX, the baseline for the three variants. \textbf{b}, Each row shows the completion rate across 60 test episodes. Each square represents one episode, with blue for completion and hatched orange for timeout.}
+\caption{Base QMIX component ablations at the 80\% SOC target. The green bar shows MBA-RL for comparison. \textbf{a}, Mean accumulated SOC imbalance across five seeds. The dashed line marks the Base QMIX mean. \textbf{b}, Task completion over 60 test episodes per method. Each square represents one episode, with blue for completion and hatched orange for timeout.}
 \label{fig:component_ablation}
 \end{figure}
 
