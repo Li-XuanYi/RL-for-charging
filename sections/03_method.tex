@@ -1,6 +1,6 @@
 \section{Proposed MBA-RL for Charging Control}\label{sec:method}
 
-In Fig.~\ref{fig:MARL_Schematic}, each agent regulates the current of one cell. The agents share a charging objective but observe different voltages, temperatures and SOCs. We use QMIX \cite{26} for centralized training with decentralized execution (CTDE). MBA-RL extends this architecture in two ways. At each decision, the safety layer gives all cells a common reference for charging progress. During training, a second simulation of one cell helps distinguish the effect of its current from the effects of the other agents' decisions.
+In Fig.~\ref{fig:MARL_Schematic}, each agent regulates the current of one cell. The agents share a charging objective but observe different voltages, temperatures and SOCs. We use QMIX \cite{26} for centralized training with decentralized execution (CTDE). MBA-RL extends this architecture in two ways. At each decision, the safety layer gives all cells a shared progress reference. During training, a second simulation of one cell helps distinguish the effect of its current from the effects of the other agents' decisions.
 
 \begin{figure}[pos=tbp]
     \centering
@@ -11,9 +11,9 @@ In Fig.~\ref{fig:MARL_Schematic}, each agent regulates the current of one cell. 
 
 \subsection{MBA-RL Framework}
 
-Fig.~\ref{fig:schematic_method} shows the shared agent network and the mixing network. Each agent uses the same recurrent Q-network, consisting of a linear layer with a ReLU activation, a gated recurrent unit (GRU) and a linear output layer. Before each decision, the safety layer broadcasts the reachable SOC reference $p_t$. Agent $i$ appends the difference $SOC_i(t)-p_t$ to its three normalized measurements to form the four-dimensional observation $o_t^i$. The network takes this observation and one-hot encodings of the previous executed action $\tilde{a}_{t-1}^i$ and the agent identifier as inputs. Its outputs are the local action values $Q_i$ for the candidate currents. The safety layer screens the agents' requests $\mathbf{a}_t$ to determine the currents $\tilde{\mathbf{a}}_t$ applied to the cells.
+Fig.~\ref{fig:schematic_method} shows the shared agent network and the mixing network. Each agent uses the same recurrent Q-network, consisting of a linear layer with a ReLU activation, a gated recurrent unit (GRU) and a linear output layer. Before each decision, the safety layer broadcasts the shared progress reference $p_t$. Agent $i$ appends the difference $SOC_i(t)-p_t$ to its three normalized measurements to form the four-dimensional observation $o_t^i$. The network takes this observation and one-hot encodings of the previous executed action $\tilde{a}_{t-1}^i$ and the agent identifier as inputs. Its outputs are the local action values $Q_i$ for the candidate currents. The safety layer screens the agents' requests $\mathbf{a}_t$ to determine the currents $\tilde{\mathbf{a}}_t$ applied to the cells.
 
-During centralized training, the monotonic mixing network combines the local action values into $Q_{\mathrm{tot}}$. Its hypernetworks generate nonnegative mixing weights from the $3n$-dimensional physical state $\mathbf{s}_t$. The target networks supply the team Bellman targets for temporal-difference (TD) learning and counterfactual single-cell ranking.
+During centralized training, the monotonic mixing network combines the local action values into $Q_{\mathrm{tot}}$. Its hypernetworks generate nonnegative mixing weights from the $3n$-dimensional physical state $\mathbf{s}_t$. The target networks supply the team Bellman targets for temporal-difference (TD) learning and counterfactual single-cell value ranking.
 
 \begin{figure*}[pos=t]
     \centering
@@ -57,7 +57,7 @@ At decision step $t$, cell $i$ provides the normalized measurement vector $\math
 \in \mathbb{R}^{3n}.
 \end{equation}
 
-In Base QMIX, agent $i$ observes $\mathbf{x}_t^i$ alone. Two packs can give this agent identical readings even when another cell in one pack is close to its voltage limit. In that pack, maintaining a high current in the leading cell can widen the SOC gap. To distinguish these situations, MBA-RL uses the safety model to predict the SOC that each cell can reach in the next interval. The smallest of these predictions, capped at the target SOC, gives a shared reference
+In Base QMIX, agent $i$ observes $\mathbf{x}_t^i$ alone. Two packs can give this agent identical readings even when another cell in one pack is close to its voltage limit. In that pack, maintaining a high current in the leading cell can widen the SOC gap. To distinguish these situations, MBA-RL uses the safety model to predict the SOC that each cell can reach in the next interval. The smallest of these predictions, capped at the target SOC, gives the shared progress reference
 
 \begin{equation}
 \label{eq:progress_reference}
@@ -82,7 +82,7 @@ SOC_i(t) - p_t
 \in \mathbb{R}^{4}.
 \end{equation}
 
-A positive value of $SOC_i(t)-p_t$ means that cell $i$ is already ahead of the common reference. A negative value measures how far the cell has to advance to reach it. The extra observation changes the agent input but leaves the $3n$ physical variables supplied to the mixer in \eqref{eq:global_state} unchanged.
+A positive value of $SOC_i(t)-p_t$ means that cell $i$ is above the shared progress reference. A negative value measures how far the cell has to advance to reach it. The extra observation changes the agent input but leaves the $3n$ physical variables supplied to the mixer in \eqref{eq:global_state} unchanged.
 
 \subsubsection{Action Space}
 

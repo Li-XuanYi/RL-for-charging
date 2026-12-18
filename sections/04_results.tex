@@ -152,19 +152,19 @@ CC-CV & $[10,20,30]^{\mathrm T}$ & $[52.41,55.42,56.97]^{\mathrm T}$ \\
 \end{tabular}
 \end{table}
 
-In both cases, Base QMIX and DQL first reach the balance threshold earlier than CC--CV. Table~\ref{tab:soc_vectors} gives the SOCs at the end of each displayed trajectory. With DQL and CC--CV, the cells are close in SOC at that point but remain below the target. Under Base QMIX, charging continues after the cells first reach balance and all three cells finish above 90\% SOC. The time to first balance therefore answers a different question from the time needed to charge the pack.
+In both cases, Base QMIX and DQL first reach the balance threshold earlier than CC--CV. Table~\ref{tab:soc_vectors} gives the SOCs at the end of each displayed trajectory. With DQL and CC--CV, the cells are close in SOC at that point but remain below the target. Under Base QMIX, charging continues after the cells first reach balance and all three cells finish above 90\% SOC. The cells can therefore meet the balancing criterion well before they reach the target SOC.
 
 The main comparison uses an 80\% SOC target. At a decision point within 5400~s, each cell must have reached at least 80\% SOC and the standard deviation across cells must be at most 0.02. We then set all currents to zero for 270~s and check that both conditions and the operating limits continue to hold.
 
 \subsubsection{Safety Screening in Base QMIX}
 
-We examined when to apply the safety screen using Base QMIX at the 90\% target. With screening at execution alone, constraint satisfaction rose from 5.8\% to 100\%, yet the controller completed only 67.3\% of the tasks, up from 1.9\% without screening. Training with the screen active raised completion to 100\% and reduced accumulated SOC imbalance by 58.0\% relative to execution-only screening. The distinction matters because a controller can stay within the operating limits and still run out of time to charge and balance the cells.
+We examined when to apply the safety screen using Base QMIX at the 90\% target. With screening at execution alone, constraint satisfaction rose from 5.8\% to 100\%, yet the controller completed only 67.3\% of the tasks, up from 1.9\% without screening. Training with the screen active raised completion to 100\% and reduced accumulated SOC imbalance by 58.0\% relative to execution-only screening. Compliance with operating limits alone did not ensure that the pack reached the target SOC and met the balancing criterion within the allotted time.
 
 \subsubsection{Comparison of Learning Methods at 80\% SOC}
 
 We compared MBA-RL with Base QMIX, shared independent Q-learning (IQL), a centralized deep Q-network (DQN) \cite{mnih2015dqn}, discrete and continuous multi-agent proximal policy optimization (MAPPO) \cite{yu2022mappo} and soft actor-critic (SAC) \cite{haarnoja2018sac}. Base QMIX uses the shared recurrent agents and mixer without the progress reference or the counterfactual ranking loss. All seven methods used the same three cell models, operating limits, 90~s decision interval and 2500-step training budget.
 
-We trained MBA-RL at the 80\% target. For the six baselines, we replayed the executed currents recorded for the 90\% task, truncating each trajectory at the 80\% stopping criterion and applying the same zero-current check. Each of five training seeds was evaluated on the same 12 unseen initial SOC vectors, giving 60 test episodes per method. The Supplementary Material lists the initial conditions and results by seed.
+We trained MBA-RL at the 80\% target. For the six baselines, we replayed the executed currents recorded for the 90\% task, truncating each trajectory at the 80\% stopping criterion and applying the same zero-current check. For each method, we evaluated policies from five training seeds on the same 12 previously unseen initial SOC vectors, yielding 60 test episodes. The Supplementary Material lists the initial conditions and results by seed.
 
 The stopping time score assigns the full 5400~s horizon to an unsuccessful episode. For a successful episode, it records the time at which charging stops. We also record the first time all cells reach 80\% SOC ($t_{80}$) and the first time the SOC spread satisfies $\sigma\leq\beta$. To measure imbalance throughout the charge, we integrate $\sigma$ over time using 1~Hz samples. We express SOC as a fraction and exclude the zero-current hold from both the time score and the integral.
 
@@ -194,7 +194,7 @@ SAC & $\mathbf{2010.00}\pm222.61$ & $153.58\pm31.70$ & $1403.6\pm137.9$ & $1958.
 
 Six methods completed all 60 episodes within the operating limits (Table~\ref{tab:modern_baselines}). Continuous MAPPO completed 98.3\%. Among the seven learning methods, MBA-RL had the lowest mean accumulated SOC imbalance. The reduction was 37.77\% relative to shared IQL and 36.39\% relative to centralized DQN. Both MAPPO variants also took longer to stop charging and accumulated more imbalance than MBA-RL.
 
-MBA-RL and SAC shared the shortest mean stopping time (2010~s), with less variation across seeds for MBA-RL. With MBA-RL, all three cells reached 80\% SOC an average of 67~s earlier than with SAC, and accumulated SOC imbalance was 4.94\% lower. The two methods first reached balance at nearly the same time. The gap between $t_{80}$ and the stopping time reflects the additional requirement that all cells meet the balance criterion at a decision point.
+MBA-RL and SAC shared the shortest mean stopping time (2010~s), with less variation across seeds for MBA-RL. With MBA-RL, all three cells reached 80\% SOC an average of 67~s earlier than with SAC, and accumulated SOC imbalance was 4.94\% lower. The two methods first reached balance at nearly the same time. Charging stopped only at a decision point when the minimum cell SOC and the pack-level SOC standard deviation both satisfied their respective thresholds.
 
 \subsubsection{Run-to-Run Variation and Base QMIX Ablations}
 
