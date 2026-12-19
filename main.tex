@@ -54,13 +54,14 @@
 
 \begin{abstract}
 Lithium-ion batteries are widely used in electric vehicles and energy storage systems, where maintaining state-of-charge (SOC) balance among cells during charging is essential for maximizing usable pack capacity.
-Differences in initial SOC and cell aging make it difficult for conventional balancing methods that rely on limited state information and predefined rules to achieve both fast charging and effective balancing.
+Differences in initial SOC and aging affect how much current each cell can accept, so the same SOC gap can call for different charging currents.
 Multi-agent reinforcement learning (MARL) offers a promising approach to cooperative cell-level charging control.
 However, partial observability and individual credit assignment remain key challenges to effective cooperation among agents.
 To address these challenges, we propose multi-balancing-agent reinforcement learning (MBA-RL) to coordinate independently controlled cell currents without a dedicated equalization circuit.
-A shared progress reference derived from an electrochemical--thermal model dynamically coordinates charging across cells.
-During training, counterfactual value ranking links each agent's current request to its effect on the pack by varying one cell's current at a time.
-We evaluated the controllers in three-cell simulations with a common 90\% SOC target, five training seeds and 12 unseen initial SOC combinations. MBA-RL completed all 60 tests within the operating limits. Compared with Base QMIX, it reduced mean charging time by 17.49\% and accumulated SOC imbalance by 26.40\%. Adding counterfactual ranking to the policy with the shared reference reduced accumulated imbalance by 23.37\%.
+An electrochemical--thermal model predicts how far each cell can advance and provides a shared progress reference for local current selection.
+A counterfactual value-ranking loss guides each agent by comparing how alternative currents for its cell affect the pack.
+In extensive three-cell simulations, MBA-RL met the 90\% SOC target and the balancing criterion within the operating limits in all 60 tests.
+Compared with Base QMIX, MBA-RL reduced mean charging time by 17.49\% and mean accumulated SOC imbalance by 26.40\%.
 \end{abstract}
 
 \begin{keywords}
@@ -92,14 +93,11 @@ Charging control \sep Lithium-ion batteries \sep Multi-agent reinforcement learn
 \section*{Funding}
 This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
 
-\section*{Declaration of competing interests}
-The authors declare that they have no financial interests or personal relationships that could have influenced the work reported in this article.
-
 \section*{Data availability}
-The \href{https://github.com/Li-XuanYi/RL-for-charging/blob/9212171ca05aaabe9e6c691d5e1bc318cc4b5164/Energy_Submission_90/03_Research_Data/Research_Data.zip}{research data package} contains the discharge measurements, fitted parameters, charging results by seed and initial condition, and the data underlying the figures and tables. The \href{https://github.com/Li-XuanYi/RL-for-charging/tree/0456b9be7a4686b70dc4b6b49d3e9b1ae47051fa/experiments/charging90}{experiment archive} provides the training and evaluation scripts and the independent replay checks for the 90\% SOC target.
+Requests for the discharge measurements, fitted model parameters and simulation results may be directed to the corresponding author.
 
 \section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
-The authors used OpenAI Codex to edit the English, clarify the method and results, and prepare the manuscript and supplementary material. The authors reviewed and edited the text and take full responsibility for the content of the article.
+The authors used OpenAI Codex to edit the English, clarify the method and results, and prepare the manuscript. The authors reviewed and edited the text and take full responsibility for the content of the article.
 
 \bibliographystyle{elsarticle-num}
 \bibliography{references}

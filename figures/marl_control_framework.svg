@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="650" viewBox="0 0 620 325">
+<defs><marker id="black" markerWidth="6" markerHeight="6" orient="auto" refX="5.8" refY="3"><path d="M0 0L6 3 0 6 1.5 3Z" fill="#161616"/></marker>
+<marker id="blue" markerWidth="6" markerHeight="6" orient="auto" refX="5.8" refY="3"><path d="M0 0L6 3 0 6 1.5 3Z" fill="#315495"/></marker></defs>
+<rect width="620" height="325" fill="white"/>
+<g font-family="Times New Roman" text-anchor="middle" fill="#111111">
+<text x="149" y="20" font-size="17.6" font-weight="bold">Initial pack with unequal SOCs</text>
+<rect x="6" y="200" width="286" height="62" rx="12" fill="none" stroke="#5573b6" stroke-width="1.4" stroke-dasharray="1.8 2"/>
+<rect x="7" y="286" width="284" height="32" rx="6" fill="#f6f9ff" stroke="#5573b6" stroke-width="1"/>
+<text x="149" y="307" font-size="16" fill="#244882">Controller broadcasts <tspan font-style="italic">p</tspan><tspan dy="4" font-size="12" font-style="italic">k</tspan></text>
+<rect x="46" y="34" width="12" height="6" rx="1" fill="#dae2f4" stroke="#6585c6" stroke-width="1"/>
+<path d="M24.5 99h55V116q0 9-9 9h-37q-9 0-9-9Z" fill="#c8d5ef"/>
+<rect x="24.5" y="38" width="55" height="87" rx="9" fill="none" stroke="#6585c6" stroke-width="1"/>
+<path d="M44 125V213" stroke="#161616" stroke-width="1.35" marker-end="url(#black)"/>
+<path d="M60 213V125" stroke="#161616" stroke-width="1.35" marker-end="url(#black)"/>
+<text x="31" y="169" font-size="14" transform="rotate(90 31 169)">Cell state</text>
+<text x="74" y="169" font-size="14" transform="rotate(-90 74 169)">Current</text>
+<rect x="16" y="214" width="72" height="34" rx="6" fill="#ffebac" stroke="#cda64a" stroke-width="1"/>
+<text x="52" y="236" font-size="15.5" >Agent 1</text>
+<path d="M52 286V248" stroke="#315495" stroke-width="1.35" marker-end="url(#blue)"/>
+<rect x="143" y="34" width="12" height="6" rx="1" fill="#dae2f4" stroke="#6585c6" stroke-width="1"/>
+<path d="M121.5 73h55V116q0 9-9 9h-37q-9 0-9-9Z" fill="#546db6"/>
+<rect x="121.5" y="38" width="55" height="87" rx="9" fill="none" stroke="#6585c6" stroke-width="1"/>
+<path d="M141 125V213" stroke="#161616" stroke-width="1.35" marker-end="url(#black)"/>
+<path d="M157 213V125" stroke="#161616" stroke-width="1.35" marker-end="url(#black)"/>
+<text x="128" y="169" font-size="14" transform="rotate(90 128 169)">Cell state</text>
+<text x="171" y="169" font-size="14" transform="rotate(-90 171 169)">Current</text>
+<rect x="113" y="214" width="72" height="34" rx="6" fill="#ffebac" stroke="#cda64a" stroke-width="1"/>
+<text x="149" y="236" font-size="15.5" >Agent 2</text>
+<path d="M149 286V248" stroke="#315495" stroke-width="1.35" marker-end="url(#blue)"/>
+<rect x="240" y="34" width="12" height="6" rx="1" fill="#dae2f4" stroke="#6585c6" stroke-width="1"/>
+<path d="M218.5 87h55V116q0 9-9 9h-37q-9 0-9-9Z" fill="#90a9dd"/>
+<rect x="218.5" y="38" width="55" height="87" rx="9" fill="none" stroke="#6585c6" stroke-width="1"/>
+<path d="M238 125V213" stroke="#161616" stroke-width="1.35" marker-end="url(#black)"/>
+<path d="M254 213V125" stroke="#161616" stroke-width="1.35" marker-end="url(#black)"/>
+<text x="225" y="169" font-size="14" transform="rotate(90 225 169)">Cell state</text>
+<text x="268" y="169" font-size="14" transform="rotate(-90 268 169)">Current</text>
+<rect x="210" y="214" width="72" height="34" rx="6" fill="#ffebac" stroke="#cda64a" stroke-width="1"/>
+<text x="246" y="236" font-size="15.5" >Agent <tspan font-style="italic">N</tspan></text>
+<path d="M246 286V248" stroke="#315495" stroke-width="1.35" marker-end="url(#blue)"/>
+<text x="197" y="88" font-size="21" font-family="Cambria Math">⋯</text>
+<text x="197" y="234" font-size="21" font-family="Cambria Math">⋯</text>
+<text x="471" y="20" font-size="17.6" font-weight="bold">Final pack with balanced SOCs</text>
+<rect x="328" y="200" width="286" height="62" rx="12" fill="none" stroke="#5573b6" stroke-width="1.4" stroke-dasharray="1.8 2"/>
+<rect x="329" y="286" width="284" height="32" rx="6" fill="#f6f9ff" stroke="#5573b6" stroke-width="1"/>
+<text x="471" y="307" font-size="16" fill="#244882">Controller broadcasts <tspan font-style="italic">p</tspan><tspan dy="4" font-size="12" font-style="italic">k</tspan></text>
+<rect x="368" y="34" width="12" height="6" rx="1" fill="#dae2f4" stroke="#6585c6" stroke-width="1"/>
+<path d="M346.5 65h55V116q0 9-9 9h-37q-9 0-9-9Z" fill="#3f5494"/>
+<rect x="346.5" y="38" width="55" height="87" rx="9" fill="none" stroke="#6585c6" stroke-width="1"/>
+<path d="M366 125V213" stroke="#161616" stroke-width="1.35" marker-end="url(#black)"/>
+<path d="M382 213V125" stroke="#161616" stroke-width="1.35" marker-end="url(#black)"/>
+<text x="353" y="169" font-size="14" transform="rotate(90 353 169)">Cell state</text>
+<text x="396" y="169" font-size="14" transform="rotate(-90 396 169)">Current</text>
+<rect x="338" y="214" width="72" height="34" rx="6" fill="#ffebac" stroke="#cda64a" stroke-width="1"/>
+<text x="374" y="236" font-size="15.5" >Agent 1</text>
+<path d="M374 286V248" stroke="#315495" stroke-width="1.35" marker-end="url(#blue)"/>
+<rect x="465" y="34" width="12" height="6" rx="1" fill="#dae2f4" stroke="#6585c6" stroke-width="1"/>
+<path d="M443.5 65h55V116q0 9-9 9h-37q-9 0-9-9Z" fill="#3f5494"/>
+<rect x="443.5" y="38" width="55" height="87" rx="9" fill="none" stroke="#6585c6" stroke-width="1"/>
+<path d="M463 125V213" stroke="#161616" stroke-width="1.35" marker-end="url(#black)"/>
+<path d="M479 213V125" stroke="#161616" stroke-width="1.35" marker-end="url(#black)"/>
+<text x="450" y="169" font-size="14" transform="rotate(90 450 169)">Cell state</text>
+<text x="493" y="169" font-size="14" transform="rotate(-90 493 169)">Current</text>
+<rect x="435" y="214" width="72" height="34" rx="6" fill="#ffebac" stroke="#cda64a" stroke-width="1"/>
+<text x="471" y="236" font-size="15.5" >Agent 2</text>
+<path d="M471 286V248" stroke="#315495" stroke-width="1.35" marker-end="url(#blue)"/>
+<rect x="562" y="34" width="12" height="6" rx="1" fill="#dae2f4" stroke="#6585c6" stroke-width="1"/>
+<path d="M540.5 65h55V116q0 9-9 9h-37q-9 0-9-9Z" fill="#3f5494"/>
+<rect x="540.5" y="38" width="55" height="87" rx="9" fill="none" stroke="#6585c6" stroke-width="1"/>
+<path d="M560 125V213" stroke="#161616" stroke-width="1.35" marker-end="url(#black)"/>
+<path d="M576 213V125" stroke="#161616" stroke-width="1.35" marker-end="url(#black)"/>
+<text x="547" y="169" font-size="14" transform="rotate(90 547 169)">Cell state</text>
+<text x="590" y="169" font-size="14" transform="rotate(-90 590 169)">Current</text>
+<rect x="532" y="214" width="72" height="34" rx="6" fill="#ffebac" stroke="#cda64a" stroke-width="1"/>
+<text x="568" y="236" font-size="15.5" >Agent <tspan font-style="italic">N</tspan></text>
+<path d="M568 286V248" stroke="#315495" stroke-width="1.35" marker-end="url(#blue)"/>
+<text x="519" y="88" font-size="21" font-family="Cambria Math">⋯</text>
+<text x="519" y="234" font-size="21" font-family="Cambria Math">⋯</text>
+<path d="M286 85h48m-12-7 12 7-12 7" stroke="#315495" stroke-width="3" fill="none"/></g></svg>
