@@ -1,0 +1,7 @@
+﻿reference,method,metric,reference_mean,method_mean,reduction_pct,lower_pairs,tied_pairs,higher_pairs
+Base QMIX,MBA-RL without ranking,time_s,2701.5,2761.5,-2.220988339811214,3,0,2
+Base QMIX,MBA-RL without ranking,imbalance_soc_s,205.42040051687277,197.30104839765374,3.9525539327103565,4,0,1
+MBA-RL without ranking,MBA-RL,time_s,2761.5,2229.0,19.282998370450844,4,0,1
+MBA-RL without ranking,MBA-RL,imbalance_soc_s,197.30104839765374,151.18752371153218,23.372164041004627,4,0,1
+Base QMIX,MBA-RL,time_s,2701.5,2229.0,17.49028317601332,5,0,0
+Base QMIX,MBA-RL,imbalance_soc_s,205.42040051687277,151.18752371153218,26.40092058475274,5,0,0

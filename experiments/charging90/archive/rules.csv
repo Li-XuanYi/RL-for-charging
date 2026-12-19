@@ -1,0 +1,4 @@
+﻿method,n_runs,n_tests,time_s,time_s_sd,imbalance_soc_s,imbalance_soc_s_sd,completion_pct,completion_pct_sd,safe_pct,safe_pct_sd,completed,safe
+CC-CV (discrete),1,12,1912.5,,126.64792709076056,,100,,100,,12,12
+CC-CV (continuous),1,12,1927.5,,127.71778631524126,,100,,100,,12,12
+SOC rule,1,12,2070.0,,104.36212457945773,,100,,100,,12,12

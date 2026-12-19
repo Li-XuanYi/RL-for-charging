@@ -1,0 +1,14 @@
+{
+  "target_soc": 0.9,
+  "new_training_runs": 10,
+  "new_test_replays": 120,
+  "original_cases": 60,
+  "solver_errors": 0,
+  "sha256": {
+    "cases.csv": "f88947a30b14a868707c025a544a342f81030cd898f584beb9e362cb8a47ae08",
+    "comparisons.csv": "5fe7f211db2c4045a7694e8594f947463990ba9d1752384d8274768d62b5ceda",
+    "runs.csv": "dd1b827b67d425e64d1d3fa6caad84c1bcdc0b1c0466a65fa7b6a94af3a3a19e",
+    "summary.csv": "4d904f6006ea161e8a7ad2378b3027088607f28b46334ee4a7bfd4fec2791998",
+    "training.csv": "991e0f4ad4d889ca32f88bd9840051ef36ba88a3db181fd595354c92c8974f39"
+  }
+}

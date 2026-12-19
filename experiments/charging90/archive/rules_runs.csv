@@ -1,0 +1,4 @@
+﻿method,seed,time_s,imbalance_soc_s,completion_pct,safe_pct
+CC-CV (discrete),-1,1912.5,126.64792709076056,100,100
+CC-CV (continuous),-1,1927.5,127.71778631524126,100,100
+SOC rule,-1,2070.0,104.36212457945773,100,100
