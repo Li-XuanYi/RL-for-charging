@@ -1,24 +1,13 @@
-# Energy 投稿格式核对
+# Energy 投稿核对 · 90% SOC
 
-## 已按期刊模板处理
+请从 [投稿材料目录](Energy_Submission_90/README.md) 分项取用主稿、源码、投稿信、Highlights、补充材料和研究数据。稿件类型为 Full Length Article。
 
-- 主文稿改用 Elsevier CAS 双栏 `cas-dc` 模板，页面采用 A4 版式。
-- 作者、单位、邮箱、ORCID、共同第一作者和通讯作者信息按 CAS 前置信息格式排版；暂按 Energy 单一通讯作者要求标注 Bing-Chuan Wang。
-- 保留原摘要正文，不超过 250 词；关键词采用独立 `keywords` 环境。
-- 移除 T-ASE 专用的 Note to Practitioners。
-- 引用改为方括号数字样式，按正文首次引用顺序编号。
-- 新增 `highlights.txt` 独立文件，5 条，每条不超过 85 个字符。
-- 未改写实验、方法、结果或结论内容。
+## 已整理
 
-## 投稿前需作者确认
+- 主稿及平铺 LaTeX 源码，包含 7 幅图和 6 张表。摘要不超过 250 词，投稿信标明估算篇幅约 5,900 词。
+- 5 条可编辑 Highlights、11 张补充表及研究数据复核脚本。
+- 无专项资助、作者贡献、利益冲突、数据可用性和生成式 AI 使用说明。
 
-- Energy 当前 Full Length Article 指南要求 5,000-7,000 词，且正文、表格、图和附录计入字数，参考文献、致谢和补充材料不计。本次 `texcount` 估算约 3,954 个正文词；其 4,389 的总数包含章节标题、图表标题和公式计数，并不等同于期刊的文章字数。投稿前需核实期刊计数口径，并决定是否补充有实质内容的文字；本轮没有为凑字数扩写。
-- Energy 要求指定一位通讯作者。本稿暂按现有顺序将 Bing-Chuan Wang 设为唯一通讯作者，投稿前请作者确认；如应由他人担任，需同步更改源码和投稿系统信息。
-- 确认 Generative AI 声明中的工具名称和用途。正文披露 OpenAI Codex 用于语言编辑和格式整理；投稿前由作者审阅/编辑 AI 协助内容，并确认声明。
-- Energy 要求研究数据存入相关数据仓库并提供链接；如无法分享，需在投稿时解释原因。请根据实际数据和仓库补充 Data availability 声明。
-- 补充 CRediT 作者贡献、Funding 和 competing interests 声明。没有替作者猜填“无”或虚构资助信息。
-- 期刊要求上传源文件时不得把源文件放入子目录。因此应使用本次提供的平铺源码压缩包，而不是直接上传此开发工作区目录。
+## 提交前确认
 
-## 本轮范围
-
-只转换投稿版式和前置信息结构。论文内容、实验数字、图形文件和正文逻辑均未作实质性改动。原 T-ASE 文件保留在 `TASE_submission/`。
+请按 [作者清单](Energy_Submission_90/04_Author_Review/Author_Checks_zh.md) 完成出版方声明工具、数据仓库登记和最终署名核对。具体要求见 [Energy 作者指南](https://www.sciencedirect.com/journal/energy/publish/guide-for-authors)。本页和作者清单均仅供内部使用。

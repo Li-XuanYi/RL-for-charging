@@ -2,6 +2,8 @@
 
 The top-level manuscript is formatted with Elsevier's CAS double-column LaTeX template. The previous T-ASE worktree is kept separately at `RL-for-charging-paper-upload` and is not modified by this Energy-format branch.
 
+The [90% SOC submission package](Energy_Submission_90/README.md) contains the manuscript, editable attachments and research data. See the [author checklist](Energy_submission_checklist_zh.md) before submitting.
+
 ## Structure
 
 ```text
@@ -29,4 +31,4 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 
 `highlights.txt` is kept separate from the manuscript source for upload as an editable Highlights file. The Chinese checklist records remaining author confirmations, including the current word-count estimate and declarations. Do not treat it as manuscript text.
 
-The compiled manuscript PDF and auxiliary files are generated locally and are not intended to be committed. PDF files under `figures/` are source figures required for compilation.
+The root build outputs remain local. The reviewed PDF and flat LaTeX archive are versioned under `Energy_Submission_90/01_Manuscript/`. PDF files in `figures/` are source figures required for compilation.
