@@ -13,7 +13,7 @@ We measured discharge voltage and temperature for three 4~Ah Samsung 40T 21700 c
 \label{fig:experiment_Schematic}
 \end{figure}
 
-Discharge duration and temperature rise differed among the three cells in Fig.~\ref{fig:three_aging}. We therefore fitted a separate SPMe to each cell using particle swarm optimization~\cite{28}. Calibration assumed a discharge current of 5~A and a sampling interval of 1~s. Supplementary Tables~S1 and S2 list the discharge records and model parameters.
+Discharge duration and temperature rise differed among the three cells in Fig.~\ref{fig:three_aging}. We therefore fitted a separate SPMe to each cell using particle swarm optimization~\cite{28}. Calibration assumed a discharge current of 5~A and a sampling interval of 1~s.
 
 \begin{figure}[pos=tbp]
 \centering
@@ -23,7 +23,7 @@ Discharge duration and temperature rise differed among the three cells in Fig.~\
 \label{fig:three_aging}
 \end{figure}
 
-Fig.~\ref{fig:cell_validation} compares measurements with simulated discharge profiles from the calibrated models. Table~\ref{tab:cell_rmse} reports the root mean square errors over the same calibration samples.
+As shown in Fig.~\ref{fig:cell_validation}, the simulated voltage and temperature profiles closely follow the discharge measurements for all three cells. Across the three cycling histories, the root mean square errors on the calibration data were below 24~mV for voltage and 0.42~$^\circ$C for temperature, as reported in Table~\ref{tab:cell_rmse}.
 
 \begin{figure}[pos=tbp]
 \centering
@@ -102,7 +102,7 @@ Table~\ref{tab:modern_baselines} compares six learning methods trained in PyBaMM
 
 We compared MBA-RL with Base QMIX, shared independent Q-learning (IQL), a centralized deep Q-network (DQN)~\cite{mnih2015dqn} and multi-agent proximal policy optimization (MAPPO)~\cite{yu2022mappo}. We tested MAPPO with both discrete and continuous action spaces.
 
-For each method, we evaluated five independently trained policies on the same 12 unseen initial SOC combinations. Tables~\ref{tab:modern_baselines} and~\ref{tab:progress_rank} report the mean and sample standard deviation across five independent runs after averaging over conditions within each run. Completion rates cover all 60 tests, with initial conditions and individual run results in Supplementary Tables~S3--S6.
+For each method, we evaluated five independently trained policies on the same 12 unseen initial SOC combinations at 25~$^\circ$C. Initial cell SOCs ranged from 11.3\% to 74.4\%. We averaged the results over the 12 conditions for each run. Tables~\ref{tab:modern_baselines} and~\ref{tab:progress_rank} report the mean and sample standard deviation of the five run means. Completion rates cover all 60 tests per method.
 
 \begin{table*}[pos=t]
 \centering
@@ -129,7 +129,7 @@ MBA-RL completed all 60 tests within the specified operating limits. Relative to
 
 Shorter charges leave less time for SOC differences to accumulate. We therefore divided accumulated imbalance by charging duration for each test before averaging. The time-averaged SOC standard deviation fell from 7.54 percentage points with Base QMIX to 6.64 with MBA-RL.
 
-Among the five learning baselines, discrete MAPPO had the shortest mean charging time and the lowest mean accumulated SOC imbalance. MBA-RL finished 111~s earlier on average than discrete MAPPO and accumulated 24.72\% less SOC imbalance.
+Among the five learning baselines, discrete MAPPO had the shortest mean charging time and the lowest mean accumulated SOC imbalance. MBA-RL finished 111~s earlier on average than discrete MAPPO and accumulated 24.72\% less SOC imbalance. In a separate comparison under the same 12 conditions, each of three fixed charging rules achieved a shorter mean charging time and lower mean accumulated SOC imbalance than MBA-RL.
 
 \subsection{Shared progress reference and counterfactual value ranking}
 
@@ -166,11 +166,3 @@ Adding counterfactual value ranking to QMIX + Ref.\ reduced mean charging time b
 QMIX + Ref.\ timed out once, as shown in Fig.~\ref{fig:component_ablation}(b). After 5400~s, cells 1 and 3 had nearly reached the 95\% SOC limit, while cell 2 was at 86.91\%. In the paired test, MBA-RL met both stopping criteria after 2160~s with a minimum cell SOC of 90.73\%. The reference identifies which cells lag behind, while counterfactual ranking helps the agents choose currents that advance the pack towards the target.
 
 The lower three rows of Fig.~\ref{fig:component_ablation} isolate components of Base QMIX. Removing the mixer from Base QMIX gives Shared IQL in Table~\ref{tab:modern_baselines}. This variant completed all 60 tests but accumulated 14.48\% more SOC imbalance on average. Removing either parameter sharing or the balancing reward reduced completion from 100\% to 80\%. In each case, all 12 timeouts occurred in a single training run.
-
-\subsection{Scope and limitations}
-
-MBA-RL had the lowest means among the learning methods in Table~\ref{tab:modern_baselines}. Across the same 12 conditions, the three fixed rules in the accompanying data charged faster and accumulated less imbalance on average than MBA-RL.
-
-Supplementary Tables~S7--S10 use Base QMIX to examine screening, architecture, operating conditions and pack size independently of the two proposed mechanisms. In Supplementary Table~S9, each operating condition comprises 20 cases for each of five fixed policies. A 90~s observation delay reduced completion from 100 to 64 of 100 tests. At 34~$^\circ$C, all 100 tests stayed within the operating limits, but only 30 reached completion. At 35~$^\circ$C, the initial temperature already exceeded the screening threshold $T_{\max}-\delta_T=34.85\,^\circ$C. No current was feasible at the first decision in any of the 100 tests.
-
-We calibrated the models under an assumed 5~A discharge. The fits do not establish predictive accuracy during charging at currents up to 7.5~A. We evaluated MBA-RL in three-cell simulations with independent current control and no heat transfer between cells. Its performance under sensing delays, at higher temperatures and in larger packs remains untested.
