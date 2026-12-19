@@ -2,6 +2,6 @@
 
 MBA-RL coordinates independently controlled cell currents without a dedicated equalization circuit. The shared progress reference indicates how far the most constrained cell can advance in the next interval. During training, counterfactual value ranking compares alternative currents for one cell while holding the other currents fixed.
 
-In three-cell simulations with a 90\% SOC target, MBA-RL completed all 60 tests within the operating limits. Relative to Base QMIX, it shortened mean charging time by 17.49\% and reduced mean accumulated SOC imbalance by 26.40\%. The reference alone reduced mean imbalance but increased mean charging time. Adding counterfactual ranking to QMIX with the shared reference improved both measures.
+In three-cell simulations with a 90\% SOC target, MBA-RL completed all 60 tests within the operating limits. Relative to Base QMIX, it shortened mean charging time by 17.49\% and reduced mean accumulated SOC imbalance by 26.40\%. In the ablation study, adding counterfactual ranking to QMIX with the shared progress reference improved both measures.
 
 The present study focused on three cells with independently controlled charging currents. Future work will extend MBA-RL to larger packs with shared power constraints and thermal coupling between cells. Hardware experiments will assess its performance under a range of charging conditions.

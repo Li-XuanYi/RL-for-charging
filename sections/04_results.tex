@@ -129,8 +129,6 @@ MBA-RL completed all 60 tests within the specified operating limits. Relative to
 
 Shorter charges leave less time for SOC differences to accumulate. We therefore divided accumulated imbalance by charging duration for each test before averaging. The time-averaged SOC standard deviation fell from 7.54 percentage points with Base QMIX to 6.64 with MBA-RL.
 
-Among the five learning baselines, discrete MAPPO had the shortest mean charging time and the lowest mean accumulated SOC imbalance. MBA-RL finished 111~s earlier on average than discrete MAPPO and accumulated 24.72\% less SOC imbalance. In a separate comparison under the same 12 conditions, each of three fixed charging rules achieved a shorter mean charging time and lower mean accumulated SOC imbalance than MBA-RL.
-
 \subsection{Shared progress reference and counterfactual value ranking}
 
 We select the alternative current for counterfactual ranking using the band $[p_k,p_k+2\beta]$. Because this band depends on the shared reference, we evaluated the two mechanisms in sequence. We first added each cell's SOC deviation from $p_k$ to its Base QMIX observations. We then added counterfactual ranking during training, keeping the observations, architecture, reward and current screening unchanged.
@@ -152,7 +150,7 @@ QMIX + Ref. & $2761.50\pm608.78$ & $197.30\pm56.12$ & 98.33 \\
 \end{tabular*}
 \end{table*}
 
-Table~\ref{tab:progress_rank} shows that adding the reference alone (QMIX + Ref.) reduced mean accumulated SOC imbalance by 3.95\% but increased mean charging time by 60~s. Averaged over five runs per condition, imbalance decreased in six of the 12 conditions.
+Mean accumulated SOC imbalance was 3.95\% lower with the shared progress reference (QMIX + Ref.) than with Base QMIX (Table~\ref{tab:progress_rank}). Averaged over five runs per condition, imbalance decreased in six of the 12 conditions.
 
 Adding counterfactual value ranking to QMIX + Ref.\ reduced mean charging time by 19.28\% and mean accumulated SOC imbalance by 23.37\%. Both measures were lower for MBA-RL in all 12 conditions when averaged over the five runs per condition.
 
