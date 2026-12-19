@@ -58,9 +58,10 @@ Differences in initial SOC and cell aging make it difficult for conventional bal
 Multi-agent reinforcement learning (MARL) offers a promising approach to cooperative cell-level charging control.
 However, partial observability and individual credit assignment remain key challenges to effective cooperation among agents.
 To address these challenges, we propose multi-balancing-agent reinforcement learning (MBA-RL) to coordinate independently controlled cell currents without a dedicated equalization circuit.
-A shared progress reference derived from an electrochemical--thermal model dynamically coordinates charging across cells.
-Furthermore, a counterfactual value-ranking mechanism improves individual credit assignment during cooperative learning.
-Extensive experiments show that MBA-RL reduces mean charging time by 24.25\% and accumulated SOC imbalance by 28.67\% relative to Base QMIX. In all 60 test episodes with three simulated cells, MBA-RL satisfied every operating constraint.
+An electrochemical--thermal model predicts how far each cell can advance and provides a shared progress reference for local current selection.
+A counterfactual value-ranking loss guides each agent by comparing how alternative currents for its cell affect the pack.
+In extensive three-cell simulations, MBA-RL met the 90\% SOC target and the balancing criterion within the operating limits in all 60 tests.
+Compared with Base QMIX, MBA-RL reduced mean charging time by 17.49\% and mean accumulated SOC imbalance by 26.40\%.
 \end{abstract}
 
 \begin{keywords}
@@ -94,7 +95,7 @@ This research did not receive any specific grant from funding agencies in the pu
 
 \section*{Data availability}
 % Insert the verified data repository citation and persistent link before submission.
-The supplementary material provides the cell parameters, initial states and results by training seed. The accompanying research data package includes the cell measurements, model inputs and episode-level simulation results.
+The Supplementary Material describes the cell parameters, initial conditions and evaluation procedure. The accompanying data include discharge measurements, MBA-RL charging trajectories for the two illustrative cases and results for each test condition.
 
 \section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
 The authors used OpenAI Codex to edit the English, clarify the method and results, and prepare the manuscript and supplementary material. The authors reviewed and edited the text and take full responsibility for the content of the article.

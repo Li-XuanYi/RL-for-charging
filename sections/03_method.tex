@@ -9,16 +9,16 @@ As shown in Fig.~\ref{fig:MARL_Schematic}, each agent requests a charging curren
 \begin{figure}[pos=tbp]
     \centering
     \includegraphics[width=\linewidth]{marl_control_framework.png}
-    \caption{Cell-level charging control. Each agent regulates one current, and all agents share the pack charging and balancing objectives.}
+    \caption{Cooperative charging with one current request per cell.}
     \label{fig:MARL_Schematic}
 \end{figure}
 
-The architecture in Fig.~\ref{fig:schematic_method} combines centralized training with decentralized execution. During charging, each agent uses a shared recurrent network to select a current based on local measurements and the shared progress reference. The controller screens each request against the cell's operating limits. During training, a mixing network combines local action values into a joint value. Counterfactual comparisons guide each agent's ranking of its current requests.
+Fig.~\ref{fig:schematic_method} shows how MBA-RL combines centralized training with decentralized current selection. During charging, each agent uses a shared recurrent network to select a current based on local measurements and the shared progress reference. The controller screens each request against the cell's operating limits. During training, a mixing network combines local action values into a joint value. Counterfactual comparisons guide each agent's ranking of its current requests. Base QMIX uses the same current screening but omits both the shared progress reference and the ranking loss.
 
 \begin{figure*}[pos=t]
     \centering
     \includegraphics[width=0.96\textwidth,height=0.72\textheight,keepaspectratio]{MBA_RL_Fig2.pdf}
-    \caption{MBA-RL architecture. The shared reference $p_t$ links local current requests to the predicted charging progress of the pack. During centralized training, varying one cell's current yields a second team target for ranking that agent's actions.}
+    \caption{MBA-RL architecture for centralized training and decentralized current selection.}
     \label{fig:schematic_method}
 \end{figure*}
 
@@ -39,7 +39,7 @@ Table~\ref{tab:experimental_settings} gives the operating limits and safety marg
 
 \begin{table}[pos=tbp]
 \centering
-\caption{Operating conditions for the 80\% SOC benchmark.}
+\caption{Operating conditions for the 90\% SOC benchmark.}
 \label{tab:experimental_settings}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -48,9 +48,9 @@ Table~\ref{tab:experimental_settings} gives the operating limits and safety marg
 Setting & Value \\
 \midrule
 Cell model & SPMe with lumped thermal model \\
-Current range & 0--7.5~A in 0.5~A increments \\
+Discrete currents & 0--7.5~A in 0.5~A increments \\
 Decision interval & 90~s \\
-Stopping criteria & $SOC_i\geq0.80$ for all $i$, $\sigma\leq0.02$ \\
+Stopping criteria & $SOC_i\geq0.90$ for all $i$, $\sigma\leq0.02$ \\
 Time limit & 5400~s \\
 Zero-current hold & 270~s after charging \\
 Operating limits & $V\leq4.2$~V, $T\leq309$~K, $SOC\leq0.95$ \\
@@ -138,7 +138,7 @@ The first term updates both networks. The second acts directly on the shared age
 \toprule
 Parameter & Value \\
 \midrule
-Training steps & 2500 \\
+Joint decisions per training run & 2500 \\
 Learning rate & $2\times10^{-4}$ \\
 Discount factor $\gamma$ & 0.99 \\
 Batch size & Up to 32 episodes \\
@@ -158,9 +158,9 @@ Ranking loss weight $\lambda_{\mathrm{rank}}$ & 0.10 \\
         \REQUIRE Cell models, charging target and operating limits
         \ENSURE Trained cell-level charging policy
         \STATE Initialize the networks and replay buffer
-        \WHILE{training steps remain}
+        \WHILE{joint decisions remain}
             \STATE Reset the cells and agents
-            \WHILE{the episode is active and steps remain}
+            \WHILE{the episode is active and decisions remain}
                 \STATE Predict feasible currents and broadcast $p_t$
                 \STATE Select requests and apply screened currents
                 \STATE Record the transition and sample an alternative with probability $\rho_{\mathrm{cf}}$ after warm-up
@@ -171,4 +171,4 @@ Ranking loss weight $\lambda_{\mathrm{rank}}$ & 0.10 \\
     \end{algorithmic}
 \end{algorithm}
 
-At execution time, each agent chooses the highest-valued available request given its local history and the shared reference. The controller retains the model-based safety check. The mixing network and counterfactual simulations are needed only during training.
+At execution time, each agent chooses the highest-valued available request given its local history and the shared reference. The controller retains the model-based safety check. Only training requires the mixing network and counterfactual simulations.

@@ -96,7 +96,7 @@ Here, $\overline{SOC}(t_b)$ is the mean SOC across cells. The threshold $\beta$ 
     t\in[t_0,t_b],
     \end{gathered}
 \end{equation}
-where the charging current ranges from $I_{\min}=0$ to $I_{\max}=7.5$~A. The upper limits on temperature, terminal voltage and SOC are $T_{\max}$, $V_{\max}$ and $SOC_{\max}=0.95$, respectively. In the main benchmark, $SOC_{\mathrm{ref}}=0.80$ and $\beta=0.02$. Thus, a cell can continue charging above the target while the pack approaches balance, provided it remains within the operating limits.
+where the charging current ranges from $I_{\min}=0$ to $I_{\max}=7.5$~A. The upper limits on temperature, terminal voltage and SOC are $T_{\max}$, $V_{\max}$ and $SOC_{\max}=0.95$, respectively. We set $SOC_{\mathrm{ref}}=0.90$ and $\beta=0.02$. A cell may therefore charge beyond 90\% SOC while the other cells catch up, provided it remains within all operating limits.
 
 The controller holds each current $I_i(t)$ constant for 90~s after safety screening. Charging stops at the first decision point $t_b$ at which both \eqref{eq:terminal_balance} and \eqref{eq:terminal_soc} hold. A subsequent 270~s hold at zero current verifies that the terminal conditions and operating limits remain satisfied. This hold is excluded from the charging time.
 
