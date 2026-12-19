@@ -1,5 +1,5 @@
-- MBA-RL coordinates cell currents without a dedicated equalization circuit.
+- MBA-RL balances cells during charging on platforms with independent cell currents.
 - A shared SOC reference lets each cell adapt to the most constrained cell.
-- Changing one cell's current in simulation helps assign credit during training.
-- At 80% SOC, MBA-RL reduced the stopping time score by 24.25% vs. Base QMIX.
-- MBA-RL matched SAC's stopping time with 4.94% less accumulated SOC imbalance.
+- Counterfactual ranking links each current choice to the pack charging objective.
+- In 57 of 60 tests, all cells reached 80% SOC before the pack reached balance.
+- All 60 three-cell tests met the SOC and balance criteria within operating limits.

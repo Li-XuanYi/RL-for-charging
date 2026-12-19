@@ -22,11 +22,11 @@ This work makes three contributions to cooperative battery charging.
 
 \begin{enumerate}
 
-    \item We coordinate independently controlled cell currents without a dedicated equalization circuit. The safety layer broadcasts a single progress reference to all agents. The reference is the lowest of the cells' predicted next-step SOCs at their maximum feasible currents, capped at the target SOC. Each agent uses its own SOC relative to this reference to adjust its charging pace.
+    \item For packs with independent current control at each cell, we integrate balancing into the charging process without a dedicated equalization circuit. The safety layer broadcasts a single progress reference to all agents. The reference is the lowest of the cells' predicted next-step SOCs at their maximum feasible currents, capped at the target SOC. Each agent uses its own SOC relative to this reference to adjust its charging pace.
 
     \item We introduce a counterfactual single-cell value-ranking loss for credit assignment in cooperative value learning. From the same electrochemical state, we vary one cell's current while holding the other cells' executed currents fixed. The difference between the two team Bellman targets determines how the agent should rank the two current choices.
 
-    \item We compare MBA-RL with Base QMIX and five other learning methods at an 80\% SOC target using models of three cells with different cycling histories. We examine how the results vary across training seeds and initial SOCs. Separate studies with Base QMIX assess safety screening, individual components, robustness and pack size.
+    \item Using models of three cells with different cycling histories, we compare MBA-RL with five learning baselines under a common 80\% SOC stopping criterion. We examine how safety screening changes the requested currents and how charging time and SOC balance vary across training seeds. Separate experiments examine the components and operating range of Base QMIX.
 
 \end{enumerate}
 

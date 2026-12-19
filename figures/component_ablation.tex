@@ -1,0 +1,44 @@
+% Standalone vector figure. Compile with pdflatex.
+% See experiments/component80/{summary,seeds}.csv. Only the policies trained
+% at a 90% SOC target are included in this Base QMIX component comparison.
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{helvet}
+\definecolor{ink}{HTML}{183B50}
+\definecolor{teal}{HTML}{00766F}
+\definecolor{blue}{HTML}{346B9A}
+\definecolor{rust}{HTML}{A64410}
+\definecolor{gridgray}{HTML}{D5E0E6}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=1pt,font=\sffamily\fontsize{7.5}{8.5}\selectfont,text=ink]
+
+\node[anchor=west,inner sep=0pt,font=\sffamily\bfseries\fontsize{8}{9}\selectfont] at (-57,94) {a\ \ Accumulated imbalance (SOC$\cdot$s)};
+\node[anchor=west,inner sep=0pt,font=\sffamily\bfseries\fontsize{8}{9}\selectfont] at (122,94) {b\ \ Completed tests};
+\foreach \v in {0,100,200,300,400}{
+  \draw[gridgray,line width=.35pt] ({.223*\v},0)--++(0,81);
+  \node[below,inner sep=2pt] at ({.223*\v},0) {\v};
+}
+\draw[ink!75,line width=.5pt] (0,81)--(0,0)--(89.2,0);
+\foreach \n [count=\i from 0] in {7,17,27,37,47}{
+  \node[below,inner sep=2pt] at ({129+\i*16},0) {\n};
+}
+\node at (161,-18) {Training seed};
+\newcommand{\variant}[5]{%
+  \node[anchor=east,align=right,inner sep=0pt] at (-4,#1) {#2};
+  \fill[#3] (0,{#1-5}) rectangle ({.223*#4},{#1+5});
+  \node[right,inner sep=1.4pt,fill=white] at ({.223*#4+1.1},#1) {#4};
+  \foreach \n [count=\i from 0] in {#5}{
+    \ifnum\n=12
+      \fill[blue!12] ({122+16*\i},{#1-7}) rectangle ++(14,14);
+      \node at ({129+16*\i},#1) {\n};
+    \else
+      \fill[rust] ({122+16*\i},{#1-7}) rectangle ++(14,14);
+      \node[white] at ({129+16*\i},#1) {\textbf{\n}};
+    \fi
+  }
+}
+\variant{71}{\textbf{Base QMIX}}{teal}{204.67}{12,12,12,12,12}
+\variant{51}{No mixer}{blue}{234.60}{12,12,12,12,12}
+\variant{31}{No parameter\\sharing}{blue}{366.41}{12,12,12,12,1}
+\variant{11}{No balancing\\reward}{blue}{325.95}{0,12,12,12,12}
+\end{tikzpicture}
+\end{document}
