@@ -17,19 +17,13 @@ Discharge duration and temperature rise differed among the three cells in Fig.~\
 
 \begin{figure}[pos=tbp]
 \centering
-\begin{minipage}[t]{0.48\columnwidth}
-\centering
-\includegraphics[width=\linewidth]{aging_voltage.png}
-\end{minipage}
-\begin{minipage}[t]{0.48\columnwidth}
-\centering
-\includegraphics[width=\linewidth]{aging_temperature.png}
-\end{minipage}
+\subfloat[Voltage]{\includegraphics[width=0.48\columnwidth]{aging_voltage.png}}\hfill
+\subfloat[Temperature]{\includegraphics[width=0.48\columnwidth]{aging_temperature.png}}
 \caption{Discharge voltage and temperature of the three cells.}
 \label{fig:three_aging}
 \end{figure}
 
-Fig.~\ref{fig:cell_validation} illustrates the measured discharge profiles alongside archived simulations. For the cell models used in the charging experiments, Table~\ref{tab:cell_rmse} reports root mean square errors on the discharge samples used for calibration.
+Fig.~\ref{fig:cell_validation} compares measurements with simulated discharge profiles from the calibrated models. Table~\ref{tab:cell_rmse} reports the root mean square errors over the same calibration samples.
 
 \begin{figure}[pos=tbp]
 \centering
@@ -92,37 +86,15 @@ Cell & Samples & Voltage (V) & Temperature ($^\circ$C) \\
 
 \subsection{SOC balance and charge completion}
 
-Fig.~\ref{fig:overall_figure} compares the minimum cell SOC at first balance under MBA-RL, deep Q-learning (DQL) and CC--CV. The three cells started at 10\%, 20\% and 30\% SOC in set A and at 30\%, 50\% and 70\% in set B. We used the MBA-RL policy from the first training run for both sets.
+A balanced pack can still be well below the charging target. We illustrate this distinction with the MBA-RL policy from the first training run. The initial cell SOCs were 10\%, 20\% and 30\% in set A and 30\%, 50\% and 70\% in set B. The SOC standard deviation first fell to 0.02 or below after 1673~s in set A and 1577~s in set B. At those times, the minimum cell SOCs were 81.50\% and 86.26\%, respectively. The cells met both the 90\% target and the balance criterion at 2250~s in set A and 1890~s in set B.
 
-\begin{figure}[pos=tbp]
-\centering
-\includegraphics[width=\columnwidth]{first_balance_90.pdf}
-\caption{Minimum cell SOC at first balance in sets A and B. The dashed line marks the 90\% target.}
-\label{fig:overall_figure}
-\end{figure}
+We used the same stopping rule for all methods across 12 separate test conditions. At the first 90~s decision point $t_b$ satisfying \eqref{eq:terminal_balance} and \eqref{eq:terminal_soc}, the controller set all currents to zero. Completion required both criteria and the operating limits to hold for a further 270~s. Unsuccessful tests received a charging time of 5400~s.
 
-Under MBA-RL, the cells first reached balance after 1673~s in set A and 1577~s in set B. The minimum cell SOC at those times was 81.50\% and 86.26\%, respectively. All three cells reached at least 90\% SOC and met the balance criterion at 2250~s in set A and 1890~s in set B.
-
-\begin{table}[pos=tbp]
-\centering
-\caption{Cell SOCs at the end of each recorded trajectory.}
-\label{tab:soc_vectors}
-\footnotesize
-\setlength{\tabcolsep}{2pt}
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcc@{}}
-\toprule
-Method & Set A SOC (\%) & Set B SOC (\%) \\
-\midrule
-\textbf{MBA-RL} & \textbf{90.45, 92.16, 91.55} & \textbf{90.48, 93.23, 92.80} \\
-DQL & 24.72, 26.81, 28.05 & 66.50, 69.18, 70.00 \\
-CC--CV & 52.41, 55.42, 56.97 & 76.74, 79.21, 81.38 \\
-\bottomrule
-\end{tabular*}
-\end{table}
-
-Table~\ref{tab:soc_vectors} reports the final recorded SOC of each cell. The DQL and CC--CV records end at first balance, whereas the MBA-RL records extend to charge completion. To compare charging times under a common stopping rule, we evaluated the policies on 12 separate initial conditions.
-
-Charging stopped at the first 90~s decision point when all cell SOCs were at least 90\% and their standard deviation was at most 0.02. Both criteria and the operating limits had to hold for 270~s at zero current. Unsuccessful tests received the maximum charging time of 5400~s. We integrated the SOC standard deviation sampled at 1~Hz to quantify accumulated imbalance. Both measures excluded the 270~s hold after charging ended.
+We calculated accumulated SOC imbalance as
+\[
+    \int_{t_0}^{t_b}\sigma(t)\,\mathrm{d}t .
+\]
+We sampled $\sigma(t)$ at 1~Hz using dimensionless SOC fractions in $[0,1]$. The integral has units of SOC$\cdot$s and includes periods below the balance threshold. Both metrics exclude the 270~s hold.
 
 \subsection{Charging time and SOC balance at a 90\% target}
 
@@ -157,13 +129,11 @@ MBA-RL completed all 60 tests within the specified operating limits. Relative to
 
 Shorter charges leave less time for SOC differences to accumulate. We therefore divided accumulated imbalance by charging duration for each test before averaging. The time-averaged SOC standard deviation fell from 7.54 percentage points with Base QMIX to 6.64 with MBA-RL.
 
-Among baselines using the same current increments, discrete MAPPO had the shortest mean charging time and the lowest mean accumulated SOC imbalance. MBA-RL finished 111~s earlier on average than discrete MAPPO and accumulated 24.72\% less SOC imbalance.
-
-All three fixed rules in Supplementary Table~S7 charged faster and accumulated less imbalance on average than MBA-RL across the same 12 conditions. Discrete CC--CV was fastest at 1912.5~s, whereas the SOC rule yielded the least accumulated imbalance at 104.36 SOC$\cdot$s.
+Among the five learning baselines, discrete MAPPO had the shortest mean charging time and the lowest mean accumulated SOC imbalance. MBA-RL finished 111~s earlier on average than discrete MAPPO and accumulated 24.72\% less SOC imbalance.
 
 \subsection{Shared progress reference and counterfactual value ranking}
 
-We first added the difference between each cell's SOC and the shared progress reference to the corresponding Base QMIX agent's observations. We then introduced counterfactual value ranking during training, keeping the observations, network architecture, reward and current screening unchanged.
+We select the alternative current for counterfactual ranking using the band $[p_k,p_k+2\beta]$. Because this band depends on the shared reference, we evaluated the two mechanisms in sequence. We first added each cell's SOC deviation from $p_k$ to its Base QMIX observations. We then added counterfactual ranking during training, keeping the observations, architecture, reward and current screening unchanged.
 
 \begin{table*}[pos=t]
 \centering
@@ -176,15 +146,15 @@ We first added the difference between each cell's SOC and the shared progress re
 Method & Charging time (s) $\downarrow$ & Accumulated imbalance (SOC$\cdot$s) $\downarrow$ & Completion (\%) $\uparrow$ \\
 \midrule
 Base QMIX & $2701.50\pm919.80$ & $205.42\pm57.03$ & 100 \\
-QMIX + Progress Reference & $2761.50\pm608.78$ & $197.30\pm56.12$ & 98.33 \\
+QMIX + Ref. & $2761.50\pm608.78$ & $197.30\pm56.12$ & 98.33 \\
 \textbf{MBA-RL} & $\bm{2229.00\pm222.01}$ & $\bm{151.19\pm22.28}$ & \textbf{100} \\
 \bottomrule
 \end{tabular*}
 \end{table*}
 
-Table~\ref{tab:progress_rank} shows that the shared reference alone reduced mean accumulated SOC imbalance by 3.95\% but increased mean charging time by 60~s. Averaged over five runs per condition, imbalance decreased in six of the 12 conditions.
+Table~\ref{tab:progress_rank} shows that adding the reference alone (QMIX + Ref.) reduced mean accumulated SOC imbalance by 3.95\% but increased mean charging time by 60~s. Averaged over five runs per condition, imbalance decreased in six of the 12 conditions.
 
-Adding counterfactual value ranking reduced mean charging time by 19.28\% and mean accumulated SOC imbalance by 23.37\% relative to the reference-only policy. Both measures were lower for MBA-RL in all 12 conditions when averaged over the five runs per condition.
+Adding counterfactual value ranking to QMIX + Ref.\ reduced mean charging time by 19.28\% and mean accumulated SOC imbalance by 23.37\%. Both measures were lower for MBA-RL in all 12 conditions when averaged over the five runs per condition.
 
 \begin{figure}[pos=tbp]
 \centering
@@ -193,12 +163,14 @@ Adding counterfactual value ranking reduced mean charging time by 19.28\% and me
 \label{fig:component_ablation}
 \end{figure}
 
-The reference-only policy timed out once, as shown in Fig.~\ref{fig:component_ablation}b. After 5400~s, cells 1 and 3 had nearly reached the 95\% SOC limit, while cell 2 was at 86.91\%. In the paired test, MBA-RL met both stopping criteria after 2160~s with a minimum cell SOC of 90.73\%. The reference identifies which cells lag behind, while counterfactual ranking helps the agents choose currents that advance the pack towards the target.
+QMIX + Ref.\ timed out once, as shown in Fig.~\ref{fig:component_ablation}(b). After 5400~s, cells 1 and 3 had nearly reached the 95\% SOC limit, while cell 2 was at 86.91\%. In the paired test, MBA-RL met both stopping criteria after 2160~s with a minimum cell SOC of 90.73\%. The reference identifies which cells lag behind, while counterfactual ranking helps the agents choose currents that advance the pack towards the target.
 
-The lower three rows of Fig.~\ref{fig:component_ablation} show separate tests of the Base QMIX architecture and reward. Without the mixer, Base QMIX completed all 60 tests but accumulated 14.48\% more SOC imbalance on average. Removing either parameter sharing or the balancing reward reduced completion from 100\% to 80\%. In each case, all 12 timeouts occurred in a single training run.
+The lower three rows of Fig.~\ref{fig:component_ablation} isolate components of Base QMIX. Removing the mixer from Base QMIX gives Shared IQL in Table~\ref{tab:modern_baselines}. This variant completed all 60 tests but accumulated 14.48\% more SOC imbalance on average. Removing either parameter sharing or the balancing reward reduced completion from 100\% to 80\%. In each case, all 12 timeouts occurred in a single training run.
 
 \subsection{Scope and limitations}
 
-Supplementary Tables~S8--S11 examine current screening, network components, operating conditions and pack size for Base QMIX. Delaying observations by 90~s reduced completion from 100\% to 64\%. At 34~$^\circ$C, all 100 tests stayed within operating limits, but only 30 completed charging. At 35~$^\circ$C, Base QMIX failed to complete any of the 100 tests.
+MBA-RL had the lowest means among the learning methods in Table~\ref{tab:modern_baselines}. Across the same 12 conditions, the three fixed rules in the accompanying data charged faster and accumulated less imbalance on average than MBA-RL.
 
-We evaluated full MBA-RL in simulations of three cells with independently controlled currents and no heat transfer between cells. Its performance under sensing delays, at higher temperatures and in larger packs remains untested.
+Supplementary Tables~S7--S10 use Base QMIX to examine screening, architecture, operating conditions and pack size independently of the two proposed mechanisms. In Supplementary Table~S9, each operating condition comprises 20 cases for each of five fixed policies. A 90~s observation delay reduced completion from 100 to 64 of 100 tests. At 34~$^\circ$C, all 100 tests stayed within the operating limits, but only 30 reached completion. At 35~$^\circ$C, the initial temperature already exceeded the screening threshold $T_{\max}-\delta_T=34.85\,^\circ$C. No current was feasible at the first decision in any of the 100 tests.
+
+We calibrated the models under an assumed 5~A discharge. The fits do not establish predictive accuracy during charging at currents up to 7.5~A. We evaluated MBA-RL in three-cell simulations with independent current control and no heat transfer between cells. Its performance under sensing delays, at higher temperatures and in larger packs remains untested.

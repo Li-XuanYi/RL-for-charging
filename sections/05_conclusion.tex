@@ -1,7 +1,7 @@
 \section{Conclusion}\label{sec:conclusion}
 
-MBA-RL coordinates independently controlled cell currents without a dedicated equalization circuit. The shared progress reference indicates how far each cell can advance relative to the most constrained cell. During training, counterfactual value ranking compares alternative currents for one cell while holding the other currents fixed.
+MBA-RL coordinates independently controlled cell currents without a dedicated equalization circuit. The shared progress reference indicates how far the most constrained cell can advance in the next interval. During training, counterfactual value ranking compares alternative currents for one cell while holding the other currents fixed.
 
-In three-cell simulations with a 90\% SOC target, MBA-RL completed all 60 tests within the operating limits. Relative to Base QMIX, it shortened mean charging time by 17.49\% and reduced mean accumulated SOC imbalance by 26.40\%. The reference alone reduced mean imbalance but increased mean charging time. Adding counterfactual ranking improved both measures relative to the reference-only policy.
+In three-cell simulations with a 90\% SOC target, MBA-RL completed all 60 tests within the operating limits. Relative to Base QMIX, it shortened mean charging time by 17.49\% and reduced mean accumulated SOC imbalance by 26.40\%. The reference alone reduced mean imbalance but increased mean charging time. Adding counterfactual ranking to QMIX with the shared reference improved both measures.
 
-The fixed charging rules achieved shorter mean charging times and lower mean accumulated imbalance than MBA-RL under the nominal conditions tested. Hardware experiments should examine how sensing delays and errors in SOC estimation affect current selection. Larger packs will also require the controller to account for shared power limits and heat transfer between cells.
+Hardware experiments should examine how sensing delays and errors in SOC estimation affect current selection. Larger packs will also require the controller to account for shared power limits and heat transfer between cells.

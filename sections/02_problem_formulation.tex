@@ -1,6 +1,6 @@
 \section{Problem Formulation}\label{sec:problem}
 
-We consider a pack of $n$ cells with independently controlled charging currents. Differences in initial SOC and aging affect how soon each cell approaches its voltage or temperature limit. A cell with a low SOC may therefore have little room to increase its current. The controller must choose the currents jointly to minimize charging time while meeting the operating limits of each cell and the balancing requirement of the pack.
+We consider a pack of $N$ cells with independently controlled charging currents. Differences in initial SOC and aging affect how soon each cell approaches its voltage or temperature limit. A cell with a low SOC may therefore have little room to increase its current. The controller must choose the currents jointly to minimize charging time while meeting the operating limits of each cell and the balancing requirement of the pack.
 
 \subsection{Electrochemical--Thermal Model}
 
@@ -13,29 +13,29 @@ We use the single particle model with electrolyte (SPMe)~\cite{23,25} implemente
 \begin{equation}\label{eq:voltage}
     V_{\mathrm{eq}}(t)
     =
-    U^{ref}_{p}
+    U^{ref}_{+}
     \left(
-    \frac{c_{s,\mathrm{surf},p}(r,t)}
-    {c_{s,\mathrm{max},p}}
+    \frac{c_{s,\mathrm{surf},+}(t)}
+    {c_{s,\mathrm{max},+}}
     \right)
     -
-    U^{ref}_{n}
+    U^{ref}_{-}
     \left(
-    \frac{c_{s,\mathrm{surf},n}(r,t)}
-    {c_{s,\mathrm{max},n}}
+    \frac{c_{s,\mathrm{surf},-}(t)}
+    {c_{s,\mathrm{max},-}}
     \right),
 \end{equation}
-where $r$ is the radial coordinate and $t$ denotes physical time. The subscripts $p$ and $n$ refer to the positive and negative electrodes, respectively. Each equilibrium potential $U^{ref}$ depends on the ratio of surface lithium concentration $c_{s,\mathrm{surf}}$ to maximum solid-phase concentration $c_{s,\mathrm{max}}$. Polarization also contributes to the terminal voltage during charging. We therefore check the voltage limit against the terminal voltage $V(t)$ predicted by the SPMe.
+where $t$ denotes physical time and the surface concentrations are evaluated at the respective particle radii. The subscripts $+$ and $-$ refer to the positive and negative electrodes, respectively. Each equilibrium potential $U^{ref}$ depends on the ratio of surface lithium concentration $c_{s,\mathrm{surf}}$ to maximum solid-phase concentration $c_{s,\mathrm{max}}$. Polarization also contributes to the terminal voltage during charging. We therefore check the voltage limit against the terminal voltage $V(t)$ predicted by the SPMe.
 
-We calculate SOC from the volume-averaged lithium concentration $\bar{c}_{s,n}(t)$ in the negative electrode,
+We calculate SOC from the volume-averaged lithium concentration $\bar{c}_{s,-}(t)$ in the negative electrode,
 
 \begin{equation}\label{eq:soc}
     SOC(t)
     =
-    \frac{\bar{c}_{s,n}(t)-C_{n,\min}}
-    {C_{n,\max}-C_{n,\min}},
+    \frac{\bar{c}_{s,-}(t)-C_{-,\min}}
+    {C_{-,\max}-C_{-,\min}},
 \end{equation}
-where $C_{n,\min}$ and $C_{n,\max}$ are the concentrations corresponding to 0\% and 100\% SOC, respectively.
+where $C_{-,\min}$ and $C_{-,\max}$ are the concentrations corresponding to 0\% and 100\% SOC, respectively.
 
 \subsubsection{Thermal Model}
 
@@ -54,7 +54,7 @@ where $m$ and $c_p$ are the cell mass and specific heat capacity, respectively. 
 
 Increasing the current of a cell that is already ahead can widen the SOC gap without reducing the time the last cell needs to reach the target. Conversely, the cells can be closely balanced while all remain below the target. We therefore require both a minimum SOC for every cell and a bound on the SOC standard deviation across the pack.
 
-Let $\mathbf{I}(t)=[I_1(t),\ldots,I_n(t)]^{\mathrm{T}}$ denote the currents applied to the cells, with positive values denoting charging. The objective is to minimize the time from the start of charging $t_0$ to the common stopping time $t_b$,
+Let $\mathbf{I}(t)=[I_1(t),\ldots,I_N(t)]^{\mathrm{T}}$ denote the currents applied to the cells, with positive values denoting charging. The objective is to minimize the time from the start of charging $t_0$ to the common stopping time $t_b$,
 
 \begin{equation}\label{eq:balancing_objective}
     \min_{\mathbf{I}(t)} \quad \left(t_b-t_0\right),
@@ -65,8 +65,8 @@ subject to the terminal balancing condition
     \sigma(t_b)
     =
     \sqrt{
-        \frac{1}{n}
-        \sum_{i=1}^{n}
+        \frac{1}{N}
+        \sum_{i=1}^{N}
         \left(
             SOC_i(t_b)-\overline{SOC}(t_b)
         \right)^2
@@ -77,7 +77,7 @@ and the minimum SOC required for each cell,
 
 \begin{equation}\label{eq:terminal_soc}
     SOC_i(t_b)\geq SOC_{\mathrm{ref}},
-    \quad i=1,2,\ldots,n.
+    \quad i=1,2,\ldots,N.
 \end{equation}
 
 Here, $\overline{SOC}(t_b)$ is the mean SOC across cells. The threshold $\beta$ limits the population standard deviation $\sigma(t_b)$, and $SOC_{\mathrm{ref}}$ is the minimum terminal SOC. Each cell must also satisfy the following operating constraints throughout charging,
@@ -87,16 +87,16 @@ Here, $\overline{SOC}(t_b)$ is the mean SOC across cells. The threshold $\beta$ 
     \left\{
     \begin{aligned}
     &I_{\min} \leq I_i(t) \leq I_{\max},\\
-    &T_i(t) \leq T_{\max},\\ 
+    &T_i(t) \leq T_{\max},\\
     &V_i(t) \leq V_{\max},\\
     &SOC_i(t) \leq SOC_{\max},
     \end{aligned}
     \right.\\[4pt]
-    i=1,2,\ldots,n,\;
+    i=1,2,\ldots,N,\;
     t\in[t_0,t_b],
     \end{gathered}
 \end{equation}
-where the charging current ranges from $I_{\min}=0$ to $I_{\max}=7.5$~A. The upper limits on temperature, terminal voltage and SOC are $T_{\max}$, $V_{\max}$ and $SOC_{\max}=0.95$, respectively. We set $SOC_{\mathrm{ref}}=0.90$ and $\beta=0.02$. A cell may therefore charge beyond 90\% SOC while the other cells catch up, provided it remains within all operating limits.
+Table~\ref{tab:experimental_settings} lists the limits in \eqref{eq:safety_constraints} and the terminal thresholds. The 90\% target is a lower bound. A cell may reach 95\% SOC while the others catch up.
 
 The controller holds each current $I_i(t)$ constant for 90~s after safety screening. Charging stops at the first decision point $t_b$ at which both \eqref{eq:terminal_balance} and \eqref{eq:terminal_soc} hold. A subsequent 270~s hold at zero current verifies that the terminal conditions and operating limits remain satisfied. This hold is excluded from the charging time.
 

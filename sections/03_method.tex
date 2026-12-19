@@ -26,16 +26,18 @@ Fig.~\ref{fig:schematic_method} shows how MBA-RL combines centralized training w
 
 The cell with the lowest SOC need not be the one that limits progress. A warmer cell may start ahead but accept less current and fall behind in the next interval. We therefore base the shared reference on the SOC each cell can reach at the next decision point.
 
-At decision step $t$, the controller evaluates each candidate current $u\in A_{i,t}$ available to cell $i$. It predicts the cell response over 90~s of charging followed by 90~s at zero current to detect delayed violations. Only the first interval is executed. The feasible set $F_{i,t}$ contains the currents whose predicted peaks over both intervals satisfy
+At decision step $k$, physical time is $t_k=k\Delta t$, with $t_0=0$ and $\Delta t=90$~s. The fixed set $A=\{0,0.5,\ldots,7.5\}$~A defines the current levels. The cell state restricts the available requests to $A_{i,k}\subseteq A$. For a candidate $u\in A_{i,k}$, the controller predicts the response over one charging interval and a further 90~s at zero current. The rest period screens for delayed violations during early relaxation. Only the charging interval is applied. At termination, a separate 270~s hold checks that the operating limits and stopping criteria remain satisfied.
+
+The feasible set $F_{i,k}$ contains the available currents whose predicted peaks over both intervals satisfy
 \begin{equation}
 \label{eq:safety_candidates}
 \begin{aligned}
-\widehat V_{i,t}^{\mathrm{pk}}(u)+b_{V,i,t} &\leq V_{\max}-\delta_V,\\
-\widehat T_{i,t}^{\mathrm{pk}}(u)+b_{T,i,t} &\leq T_{\max}-\delta_T,\\
-\widehat{SOC}_{i,t}^{\mathrm{pk}}(u)+b_{SOC,i,t} &\leq SOC_{\max}.
+\widehat V_{i,k}^{\mathrm{pk}}(u) &\leq V_{\max}-\delta_V,\\
+\widehat T_{i,k}^{\mathrm{pk}}(u) &\leq T_{\max}-\delta_T,\\
+\widehat{SOC}_{i,k}^{\mathrm{pk}}(u) &\leq SOC_{\max}.
 \end{aligned}
 \end{equation}
-Table~\ref{tab:experimental_settings} gives the operating limits and safety margins $\delta_V$ and $\delta_T$. The corrections $b_{V,i,t}$, $b_{T,i,t}$ and $b_{SOC,i,t}$ account for discrepancies between observations and model predictions. All three are zero in the nominal simulations.
+Table~\ref{tab:experimental_settings} gives the operating limits and safety margins $\delta_V$ and $\delta_T$. An implementation with online estimates of model bias could add these estimates to the predicted peaks in \eqref{eq:safety_candidates}.
 
 \begin{table}[pos=tbp]
 \centering
@@ -53,26 +55,26 @@ Decision interval & 90~s \\
 Stopping criteria & $SOC_i\geq0.90$ for all $i$, $\sigma\leq0.02$ \\
 Time limit & 5400~s \\
 Zero-current hold & 270~s after charging \\
-Operating limits & $V\leq4.2$~V, $T\leq309$~K, $SOC\leq0.95$ \\
-Safety margins & 0.03~V and 1~K \\
-Ambient temperature & 298.15~K \\
+Operating limits & $V\leq4.2$~V, $T\leq35.85\,^\circ$C, $SOC\leq0.95$ \\
+Safety margins & 0.03~V and 1~$^\circ$C \\
+Ambient temperature & 25~$^\circ$C \\
 \bottomrule
 \end{tabular*}
 \end{table}
 
-For each cell, we predict the next SOC at its largest feasible current $u_{i,t}^{\max}=\max F_{i,t}$. We take the lowest of these predictions and cap it at the target SOC to obtain the shared progress reference
+For each cell, we predict the next SOC at its largest feasible current $u_{i,k}^{\max}=\max F_{i,k}$. We take the lowest of these predictions and cap it at the target SOC to obtain the shared progress reference
 \begin{equation}
 \label{eq:progress_reference}
-p_t=\min\!\left\{SOC_{\mathrm{ref}},\
-\min_{1\leq i\leq n}\widehat{SOC}_{i,t+1}(u_{i,t}^{\max})\right\}.
+p_k=\min\!\left\{SOC_{\mathrm{ref}},\,
+\min_{1\leq i\leq N}\widehat{SOC}_{i,k+1}(u_{i,k}^{\max})\right\}.
 \end{equation}
-Taking the minimum keeps the reference within the predicted upper bound of every cell. The controller broadcasts $p_t$ to all agents. Agent $i$ combines its normalized SOC, voltage and temperature $\mathbf{x}_t^i$ with its deviation from the reference,
+Taking the minimum keeps the reference within the predicted upper bound of every cell. The controller broadcasts $p_k$ to all agents. Agent $i$ combines its normalized SOC, voltage and temperature $\mathbf{x}_k^i$ with its deviation from the reference,
 \begin{equation}
 \label{eq:local_obs}
-\mathbf{o}_t^i =
-\left[(\mathbf{x}_t^i)^{\mathrm{T}},\ SOC_i(t)-p_t\right]^{\mathrm{T}}.
+\mathbf{o}_k^i =
+\left[(\mathbf{x}_k^i)^{\mathrm{T}},\ SOC_i(t_k)-p_k\right]^{\mathrm{T}}.
 \end{equation}
-The gap tells the agent how far its cell is ahead of or behind the reference. The agent requests $a_t^i\in A_{i,t}$, and the controller applies the largest feasible current $\tilde a_t^i$ that does not exceed the request. If any cell has no such current, the episode ends before the states advance.
+The recurrent network takes $\tau_k^i=(\mathbf{o}_k^i,\tilde a_{k-1}^i,\mathrm{id}_i)$ as input, where $\tilde a_{k-1}^i$ is the previous applied current and $\mathrm{id}_i$ identifies the cell. Its hidden state retains the history. The agent requests $a_k^i\in A_{i,k}$. The controller applies the largest feasible current $\tilde a_k^i$ no greater than the request. If any cell lacks such a current, the simulator aborts before recording a transition. It assigns neither a reward nor a terminal flag for that step.
 
 \subsection{Counterfactual Value Ranking for Credit Assignment}\label{sec:ranking}
 
@@ -82,42 +84,42 @@ The reward penalizes elapsed time, SOC dispersion above $\beta$, and voltage and
 \begin{equation}
 \label{eq:reward}
 \begin{aligned}
-r_t={}&-\lambda_{\mathrm{time}}
--\lambda_{\mathrm{bal}}\big\langle[\sigma-\beta]_+\big\rangle_t\\
-&-\sum_{i=1}^{n}\Big\langle
-\lambda_v[V_i-V_{\max}]_+
-+\lambda_T[T_i-T_{\max}]_+
-\Big\rangle_t .
+r_k={}&-\lambda_{\mathrm{time}}
+-\lambda_{\mathrm{bal}}\big\langle[\sigma-\beta]_+\big\rangle_k\\
+&-\sum_{i=1}^{N}\!\big\langle
+\lambda_V[V_i\!-\!V_{\max}]_+
++\lambda_T[T_i\!-\!T_{\max}]_+
+\big\rangle_k .
 \end{aligned}
 \end{equation}
-Here, $[x]_+=\max(x,0)$ and $\langle\cdot\rangle_t$ denotes the average over the decision interval. For evaluation, we integrate the full SOC standard deviation over the charge, including periods when $\sigma\leq\beta$.
+Here, $[x]_+=\max(x,0)$ and $\langle\cdot\rangle_k$ denotes the average over the decision interval. For evaluation, we integrate the full SOC standard deviation over the charge, including periods when $\sigma\leq\beta$.
 
-QMIX combines the local values $Q_i(\tau_t^i,a_t^i)$ into a joint value $Q_{\mathrm{tot}}$ that is monotonic in each input. For joint history $\boldsymbol{\tau}_t$ and request $\mathbf{a}_t$, the team Bellman target is
+QMIX combines the local values $Q_i(\tau_k^i,a_k^i)$ into a joint value $Q_{\mathrm{tot}}$ that is monotonic in each input. The mixing network uses the global state $\mathbf{s}_k$ formed by concatenating the normalized cell measurements $\mathbf{x}_k^i$. The joint request $\mathbf{a}_k$ specifies which local values enter the mixer. The screened currents $\tilde{\mathbf{a}}_k$ determine the reward and next state. For the joint input $\boldsymbol{\tau}_k$, the team Bellman target is
 \begin{equation}
 \label{eq:team_target}
-y_t^{\mathrm{tot}} =
-r_t+\gamma(1-d_t)
-\max_{\mathbf{a}'\in A_{t+1}}
-Q_{\mathrm{tot}}^{-}(\boldsymbol{\tau}_{t+1},\mathbf{a}').
+y_k^{\mathrm{tot}} =
+r_k+\gamma(1-d_k)
+\max_{\mathbf{a}'\in A^{\mathrm{joint}}_{k+1}}
+Q_{\mathrm{tot}}^{-}(\boldsymbol{\tau}_{k+1},\mathbf{a}').
 \end{equation}
-The superscript $-$ denotes the target networks, $\gamma$ is the discount factor, $A_{t+1}$ is the set of available joint requests and $d_t$ indicates whether both stopping conditions hold.
+The superscript $-$ denotes the target networks, $\gamma$ is the discount factor, $A^{\mathrm{joint}}_{k+1}$ is the set of available joint requests and $d_k=1$ only when both stopping conditions hold at the end of the interval. A time or training cutoff alone leaves $d_k=0$.
 
-The shared progress reference $p_t$ also guides the choice of a counterfactual current. At a sampled step, we select one cell $i$ and choose a feasible alternative $a_t^{i,\mathrm{cf}}$ whose predicted SOC is closest to $[p_t,p_t+2\beta]$. If all cells lie in this band, their SOC standard deviation cannot exceed $\beta$. We use the band only to sample alternatives during training.
+The shared progress reference $p_k$ also guides the choice of a counterfactual current. At a sampled step, we select one cell $i$ and choose a feasible alternative $a_k^{i,\mathrm{cf}}$ whose predicted SOC is closest to $[p_k,p_k+2\beta]$. If all cells lie in this band, their SOC standard deviation cannot exceed $\beta$. We break ties by proximity to $p_k$ and skip the comparison if no alternative is feasible.
 
-Because the cell states evolve independently for given currents, we need only recompute the selected cell's trajectory from the same initial state. We then recompute the shared reward, stopping decision, progress reference and next observations. Applying \eqref{eq:team_target} to this alternative transition yields the team Bellman target $y_{t,\mathrm{alt}}^{\mathrm{tot}}$. We compute the difference between the original and alternative targets as
+Because the cell states evolve independently for given currents, we need only recompute the selected cell's trajectory from the same initial state. We then recompute the shared reward, stopping decision, progress reference and next observations. Applying \eqref{eq:team_target} to this alternative transition yields the team Bellman target $y_{k,\mathrm{alt}}^{\mathrm{tot}}$. We compute the difference between the original and alternative targets as
 \begin{equation}
 \label{eq:cf_delta}
-\Delta_t=\operatorname{sg}\!\left(y_t^{\mathrm{tot}}-y_{t,\mathrm{alt}}^{\mathrm{tot}}\right),
+\Delta_k=\operatorname{sg}\!\left(y_k^{\mathrm{tot}}-y_{k,\mathrm{alt}}^{\mathrm{tot}}\right),
 \end{equation}
-where $\operatorname{sg}$ stops gradient propagation. A positive difference favors the original request, and a negative difference favors the alternative. To encourage the local value difference $g_t=Q_i(\tau_t^i,a_t^i)-Q_i(\tau_t^i,a_t^{i,\mathrm{cf}})$ to have the same sign as $\Delta_t$, we use the ranking loss
+where $\operatorname{sg}$ stops gradient propagation. A positive difference favors the original request, and a negative difference favors the alternative. To encourage the local value difference $g_k=Q_i(\tau_k^i,a_k^i)-Q_i(\tau_k^i,a_k^{i,\mathrm{cf}})$ to have the same sign as $\Delta_k$, we use the ranking loss
 \begin{equation}
 \label{eq:rank_loss}
 L_{\mathrm{rank}} =
-\frac{\displaystyle\sum_{t\in B_{\mathrm{cf}}}
- w_t\log\!\left(1+\exp[-\operatorname{sgn}(\Delta_t)g_t]\right)}
-{\displaystyle\max\!\left(\sum_{t\in B_{\mathrm{cf}}}w_t,\,10^{-6}\right)}.
+\frac{\displaystyle\sum_{k\in B_{\mathrm{cf}}}
+ w_k\log\!\left(1+\exp[-\operatorname{sgn}(\Delta_k)g_k]\right)}
+{\displaystyle\max\!\left(\sum_{k\in B_{\mathrm{cf}}}w_k,\,10^{-6}\right)}.
 \end{equation}
-The set $B_{\mathrm{cf}}$ contains pairs with $|\Delta_t|>10^{-4}$. The weight $w_t=\min(|\Delta_t|,10)$ gives more influence to pairs with a clear preference.
+The set $B_{\mathrm{cf}}$ contains pairs with $|\Delta_k|>10^{-4}$. The weight $w_k=\min(|\Delta_k|,10)$ gives more influence to pairs with a clear preference.
 
 \subsection{Joint Training and Execution}
 
@@ -126,7 +128,7 @@ We combine the mean squared temporal-difference error $L_{\mathrm{TD}}$ for the 
 \label{eq:total_loss}
 L=L_{\mathrm{TD}}+\lambda_{\mathrm{rank}}L_{\mathrm{rank}}.
 \end{equation}
-The first term updates both networks. The second acts directly on the shared agent network. We minimize \eqref{eq:total_loss} using RMSProp~\cite{zou2019sufficient} on batches of complete episodes. Table~\ref{tab:training_settings} and Algorithm~\ref{alg:QMIX} summarize training.
+The first term updates both the shared agent network and the mixing network. The ranking loss updates only the shared agent network. We minimize \eqref{eq:total_loss} using RMSProp~\cite{zou2019sufficient} on batches of complete episodes. Table~\ref{tab:training_settings} and Algorithm~\ref{alg:QMIX} summarize training.
 
 \begin{table}[pos=tbp]
 \centering
@@ -142,6 +144,11 @@ Joint decisions per training run & 2500 \\
 Learning rate & $2\times10^{-4}$ \\
 Discount factor $\gamma$ & 0.99 \\
 Batch size & Up to 32 episodes \\
+Reward weights $\lambda_{\mathrm{time}},\lambda_{\mathrm{bal}},\lambda_V,\lambda_T$ & $0.75,\ 50,\ 20,\ 2$ \\
+Start of learning & After 5 episodes \\
+Update interval & 50 joint decisions \\
+Target network update interval & 50 episodes \\
+Counterfactual warm-up & 250 joint decisions \\
 Counterfactual sampling probability $\rho_{\mathrm{cf}}$ & 0.10 \\
 Ranking loss weight $\lambda_{\mathrm{rank}}$ & 0.10 \\
 \bottomrule
@@ -161,12 +168,13 @@ Ranking loss weight $\lambda_{\mathrm{rank}}$ & 0.10 \\
         \WHILE{joint decisions remain}
             \STATE Reset the cells and agents
             \WHILE{the episode is active and decisions remain}
-                \STATE Predict feasible currents and broadcast $p_t$
-                \STATE Select requests and apply screened currents
-                \STATE Record the transition and sample an alternative with probability $\rho_{\mathrm{cf}}$ after warm-up
+                \STATE Predict feasible currents and broadcast $p_k$
+                \STATE Select and screen requests. Abort if infeasible
+                \STATE Apply screened currents and record the transition
+                \STATE Sample an alternative with probability $\rho_{\mathrm{cf}}$ after warm-up
             \ENDWHILE
-            \STATE Store the episode and sample a batch
-            \STATE Minimize \eqref{eq:total_loss} and periodically update target networks
+            \STATE Store the episode and sample batches when due
+            \STATE Update with \eqref{eq:total_loss} and copy weights on schedule
         \ENDWHILE
     \end{algorithmic}
 \end{algorithm}
