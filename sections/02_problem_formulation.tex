@@ -1,12 +1,14 @@
 \section{Problem Formulation}\label{sec:problem}
 
-We model each cell separately to predict how a candidate current affects its voltage, temperature and SOC. The charging objective links the cells through a common stopping time and a limit on the spread of their SOCs.
+We consider a pack of $n$ cells with independently controlled charging currents. Differences in initial SOC and aging affect how soon each cell approaches its voltage or temperature limit. A cell with a low SOC may therefore have little room to increase its current. The controller must choose the currents jointly to minimize charging time while meeting the operating limits of each cell and the balancing requirement of the pack.
 
-\subsection{Electrochemical-Thermal Model}
+\subsection{Electrochemical--Thermal Model}
+
+For each cell, we couple an electrochemical model to a lumped thermal model. The current and cell state determine the heat generation rate, and temperature affects the electrochemical response. Each cell exchanges heat with the environment. We neglect heat transfer between cells, so their states evolve independently once the currents are specified. The cells nevertheless share a stopping time that depends on the SOC distribution across the pack.
 
 \subsubsection{Electrochemical Model}
 
-We use the single particle model with electrolyte (SPMe) implemented in PyBaMM \cite{23,25}. The model represents each electrode by one particle and accounts for lithium transport in the electrolyte. The equilibrium potential difference between the electrodes is
+We use the single particle model with electrolyte (SPMe)~\cite{23,25} implemented in Python Battery Mathematical Modelling (PyBaMM)~\cite{29}. The SPMe represents each electrode by one particle and accounts for lithium transport in the electrolyte. We omit the cell index in the model equations. The surface lithium concentrations determine the difference between the equilibrium potentials of the electrodes,
 
 \begin{equation}\label{eq:voltage}
     V_{\mathrm{eq}}(t)
@@ -23,11 +25,9 @@ We use the single particle model with electrolyte (SPMe) implemented in PyBaMM \
     {c_{s,\mathrm{max},n}}
     \right),
 \end{equation}
-where $t$ and $r$ denote time and the radial coordinate, respectively.
-$U^{ref}_{p}$ and $U^{ref}_{n}$ are the equilibrium-potential functions of the positive and negative electrodes.
-The terms $c_{s,\mathrm{surf},p}$ and $c_{s,\mathrm{surf},n}$ denote the corresponding surface lithium concentrations, while $c_{s,\mathrm{max},p}$ and $c_{s,\mathrm{max},n}$ are the maximum lithium concentrations in the solid phase.
+where $r$ is the radial coordinate and $t$ denotes physical time. The subscripts $p$ and $n$ refer to the positive and negative electrodes, respectively. Each equilibrium potential $U^{ref}$ depends on the ratio of surface lithium concentration $c_{s,\mathrm{surf}}$ to maximum solid-phase concentration $c_{s,\mathrm{max}}$. Polarization also contributes to the terminal voltage during charging. We therefore check the voltage limit against the terminal voltage $V(t)$ predicted by the SPMe.
 
-The SOC is calculated from the volume-averaged lithium concentration in the negative electrode as
+We calculate SOC from the volume-averaged lithium concentration $\bar{c}_{s,n}(t)$ in the negative electrode,
 
 \begin{equation}\label{eq:soc}
     SOC(t)
@@ -35,11 +35,11 @@ The SOC is calculated from the volume-averaged lithium concentration in the nega
     \frac{\bar{c}_{s,n}(t)-C_{n,\min}}
     {C_{n,\max}-C_{n,\min}},
 \end{equation}
-where $\bar{c}_{s,n}(t)$ is the volume-averaged lithium concentration in the negative-electrode particles, and $C_{n,\min}$ and $C_{n,\max}$ are the corresponding concentrations at 0\% and 100\% SOC, respectively. The terminal voltage used for control is obtained directly from the SPMe output.
+where $C_{n,\min}$ and $C_{n,\max}$ are the concentrations corresponding to 0\% and 100\% SOC, respectively.
 
 \subsubsection{Thermal Model}
 
-The lumped thermal model in PyBaMM assigns each cell a spatially averaged temperature. Heat generation within the cell and heat transfer to the surroundings determine its rate of change according to
+Heat can accumulate even when the terminal voltage remains below its limit. The lumped thermal model describes the spatially averaged cell temperature $T$ through the energy balance
 
 \begin{equation}\label{eq:thermal}
     m c_p \frac{\mathrm{d}T}{\mathrm{d}t}
@@ -48,12 +48,13 @@ The lumped thermal model in PyBaMM assigns each cell a spatially averaged temper
     -
     hA_s\left(T-T_{\mathrm{amb}}\right),
 \end{equation}
-where $m$ and $c_p$ denote the cell mass and specific heat capacity, respectively.
-$\dot{Q}_{\mathrm{gen}}$ is the heat-generation rate obtained from the electrochemical model, $hA_s(T-T_{\mathrm{amb}})$ represents heat transfer to the ambient environment, and $T_{\mathrm{amb}}$ is the ambient temperature.
+where $m$ and $c_p$ are the cell mass and specific heat capacity, respectively. The electrochemical model supplies the heat generation rate $\dot{Q}_{\mathrm{gen}}$. The heat transfer coefficient $h$, surface area $A_s$ and ambient temperature $T_{\mathrm{amb}}$ determine heat dissipation. For each candidate current, the coupled model predicts the SOC gain and the peak voltage and temperature.
 
 \subsection{Charging Control Problem}
 
-We seek the shortest time in which all cells can reach the target SOC and satisfy the balancing condition. The objective is
+Increasing the current of a cell that is already ahead can widen the SOC gap without reducing the time the last cell needs to reach the target. Conversely, the cells can be closely balanced while all remain below the target. We therefore require both a minimum SOC for every cell and a bound on the SOC standard deviation across the pack.
+
+Let $\mathbf{I}(t)=[I_1(t),\ldots,I_n(t)]^{\mathrm{T}}$ denote the currents applied to the cells, with positive values denoting charging. The objective is to minimize the time from the start of charging $t_0$ to the common stopping time $t_b$,
 
 \begin{equation}\label{eq:balancing_objective}
     \min_{\mathbf{I}(t)} \quad \left(t_b-t_0\right),
@@ -72,32 +73,21 @@ subject to the terminal balancing condition
     }
     \leq \beta,
 \end{equation}
-and the terminal SOC condition
+and the minimum SOC required for each cell,
 
 \begin{equation}\label{eq:terminal_soc}
     SOC_i(t_b)\geq SOC_{\mathrm{ref}},
     \quad i=1,2,\ldots,n.
 \end{equation}
 
-Here,
-$   \mathbf{I}(t)
-    =
-    \left[
-    I_1(t),\ldots,I_n(t)
-    \right]^{\mathrm{T}}
-    \in \mathbb{R}^{n}$
-is the charging-current vector for the $n$ cells. A positive value of $I_i(t)$ denotes charging current in the control formulation.
-$t_0$ and $t_b$ denote the initial and terminal times, respectively.
-$\overline{SOC}(t_b)$ denotes the mean SOC at the end of charging. The threshold $\beta$ limits the standard deviation $\sigma$ across cells, and $SOC_{\mathrm{ref}}$ sets the minimum acceptable SOC for each cell. The two conditions distinguish a pack with uniformly low SOC from one that has reached the charging target.
-
-During charging, each cell must also satisfy the operating constraints
+Here, $\overline{SOC}(t_b)$ is the mean SOC across cells. The threshold $\beta$ limits the population standard deviation $\sigma(t_b)$, and $SOC_{\mathrm{ref}}$ is the minimum terminal SOC. Each cell must also satisfy the following operating constraints throughout charging,
 
 \begin{equation}\label{eq:safety_constraints}
     \begin{gathered}
     \left\{
     \begin{aligned}
     &I_{\min} \leq I_i(t) \leq I_{\max},\\
-    &T_i(t) \leq T_{\max},\\ 
+    &T_i(t) \leq T_{\max},\\
     &V_i(t) \leq V_{\max},\\
     &SOC_i(t) \leq SOC_{\max},
     \end{aligned}
@@ -106,7 +96,8 @@ During charging, each cell must also satisfy the operating constraints
     t\in[t_0,t_b],
     \end{gathered}
 \end{equation}
-where $I_{\min}=0$ and $I_{\max}=7.5$ A define the allowable charging-current range.
-$T_{\max}$, $V_{\max}$, and $SOC_{\max}=0.95$ denote the upper limits on cell temperature, voltage, and SOC, respectively. In the main fast-charging benchmark evaluated in Section~\ref{sec:results}, the minimum terminal SOC threshold and balancing threshold are set to $SOC_{\mathrm{ref}}=0.80$ and $\beta=0.02$, respectively.
+where the charging current ranges from $I_{\min}=0$ to $I_{\max}=7.5$~A. The upper limits on temperature, terminal voltage and SOC are $T_{\max}$, $V_{\max}$ and $SOC_{\max}=0.95$, respectively. In the main benchmark, $SOC_{\mathrm{ref}}=0.90$ and $\beta=0.02$. Thus, a cell can continue charging above the target while the pack approaches balance, provided it remains within the operating limits.
 
-The formulation permits any current within the bounds in \eqref{eq:safety_constraints}. The controller in Section~\ref{sec:method} selects from a discrete set of currents within this range.
+The controller holds each current $I_i(t)$ constant for 90~s after safety screening. Charging stops at the first decision point $t_b$ at which both \eqref{eq:terminal_balance} and \eqref{eq:terminal_soc} hold. A subsequent 270~s hold at zero current verifies that the terminal conditions and operating limits remain satisfied. This hold is excluded from the charging time.
+
+Two trajectories can meet the same terminal conditions yet differ in how long the cells remain imbalanced. The controller must therefore coordinate current requests throughout charging. During training, it must also distinguish how a change in one request would affect the shared objective.

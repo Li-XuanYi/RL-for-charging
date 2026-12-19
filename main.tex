@@ -53,7 +53,14 @@
 \fntext[1]{Xuanyi Li and Zihao Zheng contributed equally to this work.}
 
 \begin{abstract}
-Maintaining state-of-charge (SOC) balance during fast charging helps preserve the usable capacity of lithium-ion battery packs. Differences in initial SOC and aging cause cells to approach their voltage and temperature limits at different rates. A controller must therefore coordinate charging rates across cells while respecting each cell's operating limits. We propose multi-balancing-agent reinforcement learning (MBA-RL) to coordinate independently regulated cell currents without a dedicated equalization circuit. Each agent requests a current using local measurements and a shared progress reference. An electrochemical-thermal model sets this reference from the predicted progress of the most constrained cell and screens the agents' requests. During training, the same model compares two current choices for one cell while holding the other currents fixed. A counterfactual ranking loss uses the resulting change in the team objective to guide credit assignment. We evaluated MBA-RL in three-cell simulations using five training seeds and 12 unseen initial SOC combinations. MBA-RL was trained for an 80\% SOC target. We applied the same stopping criterion to recorded currents from five baselines trained for a 90\% target. MBA-RL completed all 60 tests within the operating limits. Mean stopping time and accumulated SOC imbalance were 24.25\% and 28.67\% lower, respectively, than in the Base QMIX replays.
+Lithium-ion batteries are widely used in electric vehicles and energy storage systems, where maintaining state-of-charge (SOC) balance among cells during charging is essential for maximizing usable pack capacity.
+Differences in initial SOC and cell aging make it difficult for conventional balancing methods that rely on limited state information and predefined rules to achieve both fast charging and effective balancing.
+Multi-agent reinforcement learning (MARL) offers a promising approach to cooperative cell-level charging control.
+However, partial observability and individual credit assignment remain key challenges to effective cooperation among agents.
+To address these challenges, we propose multi-balancing-agent reinforcement learning (MBA-RL) to coordinate independently controlled cell currents without a dedicated equalization circuit.
+A shared progress reference derived from an electrochemical--thermal model dynamically coordinates charging across cells.
+During training, counterfactual value ranking links each agent's current request to its effect on the pack by varying one cell's current at a time.
+We evaluated the controllers in three-cell simulations with a common 90\% SOC target, five training seeds and 12 unseen initial SOC combinations. MBA-RL completed all 60 tests within the operating limits. Compared with Base QMIX, it reduced mean charging time by 17.49\% and accumulated SOC imbalance by 26.40\%. Adding counterfactual ranking to the policy with the shared reference reduced accumulated imbalance by 23.37\%.
 \end{abstract}
 
 \begin{keywords}
@@ -87,7 +94,7 @@ This research did not receive any specific grant from funding agencies in the pu
 
 \section*{Data availability}
 % Insert the verified data repository citation and persistent link before submission.
-The supplementary material provides the cell parameters, initial states and results by training seed. The accompanying research data package includes the cell measurements, model inputs and episode-level simulation results.
+The \href{https://github.com/Li-XuanYi/RL-for-charging/tree/0456b9be7a4686b70dc4b6b49d3e9b1ae47051fa/experiments/charging90}{90\% SOC experiment archive} provides the training and evaluation scripts, test results by seed and initial condition, and replay checks. The accompanying research data include the cell measurements, model parameters and additional Base QMIX tests.
 
 \section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
 The authors used OpenAI Codex to edit the English, clarify the method and results, and prepare the manuscript and supplementary material. The authors reviewed and edited the text and take full responsibility for the content of the article.

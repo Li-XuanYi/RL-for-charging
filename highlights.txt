@@ -1,5 +1,5 @@
-- MBA-RL balances cells during charging on platforms with independent cell currents.
-- A shared SOC reference lets each cell adapt to the most constrained cell.
-- Counterfactual ranking links each current choice to the pack charging objective.
-- In 57 of 60 tests, all cells reached 80% SOC before the pack reached balance.
-- All 60 three-cell tests met the SOC and balance criteria within operating limits.
+- MBA-RL coordinates fast charging and SOC balancing through cell current control.
+- A shared SOC reference reflects how far the most constrained cell can charge.
+- Counterfactual ranking links each current choice to the pack objective.
+- At 90% SOC, MBA-RL cut mean charging time by 17.49% relative to Base QMIX.
+- Accumulated SOC imbalance fell by 26.40% relative to Base QMIX.

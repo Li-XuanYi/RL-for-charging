@@ -1,6 +1,5 @@
-% Standalone vector figure. Compile with pdflatex.
-% See experiments/component80/{summary,seeds}.csv. Only the policies trained
-% at a 90% SOC target are included in this Base QMIX component comparison.
+% Compile using pdflatex. Data from Li-XuanYi/RL-for-charging at 0456b9be7a4686b70dc4b6b49d3e9b1ae47051fa.
+% experiments/charging90/summary/cases.csv and experiments/charging90/archive/components_cases.csv
 \documentclass[tikz,border=2pt]{standalone}
 \usepackage{helvet}
 \definecolor{ink}{HTML}{183B50}
@@ -11,13 +10,13 @@
 \begin{document}
 \begin{tikzpicture}[x=1pt,y=1pt,font=\sffamily\fontsize{7.5}{8.5}\selectfont,text=ink]
 
-\node[anchor=west,inner sep=0pt,font=\sffamily\bfseries\fontsize{8}{9}\selectfont] at (-57,94) {a\ \ Accumulated imbalance (SOC$\cdot$s)};
-\node[anchor=west,inner sep=0pt,font=\sffamily\bfseries\fontsize{8}{9}\selectfont] at (122,94) {b\ \ Completed tests};
+\node[anchor=west,inner sep=0pt,font=\sffamily\bfseries\fontsize{8}{9}\selectfont] at (-57,138) {a\ \ Accumulated imbalance (SOC$\cdot$s)};
+\node[anchor=west,inner sep=0pt,font=\sffamily\bfseries\fontsize{8}{9}\selectfont] at (122,138) {b\ \ Completed tests};
 \foreach \v in {0,100,200,300,400}{
-  \draw[gridgray,line width=.35pt] ({.223*\v},0)--++(0,81);
+  \draw[gridgray,line width=.35pt] ({.223*\v},0)--++(0,123);
   \node[below,inner sep=2pt] at ({.223*\v},0) {\v};
 }
-\draw[ink!75,line width=.5pt] (0,81)--(0,0)--(89.2,0);
+\draw[ink!75,line width=.5pt] (0,123)--(0,0)--(89.2,0);
 \foreach \n [count=\i from 0] in {7,17,27,37,47}{
   \node[below,inner sep=2pt] at ({129+\i*16},0) {\n};
 }
@@ -36,9 +35,12 @@
     \fi
   }
 }
-\variant{71}{\textbf{Base QMIX}}{teal}{204.67}{12,12,12,12,12}
-\variant{51}{No mixer}{blue}{234.60}{12,12,12,12,12}
-\variant{31}{No parameter\\sharing}{blue}{366.41}{12,12,12,12,1}
-\variant{11}{No balancing\\reward}{blue}{325.95}{0,12,12,12,12}
+\draw[gridgray,line width=.5pt] (-60,61)--(201,61);
+\variant{111}{Base QMIX}{blue}{205.42}{12,12,12,12,12}
+\variant{91}{Reference only}{blue!68}{197.30}{11,12,12,12,12}
+\variant{71}{\textbf{MBA-RL}}{teal}{151.19}{12,12,12,12,12}
+\variant{51}{No mixer}{blue}{235.17}{12,12,12,12,12}
+\variant{31}{No parameter\\sharing}{blue}{370.71}{12,12,12,12,0}
+\variant{11}{No balancing\\reward}{blue}{326.76}{0,12,12,12,12}
 \end{tikzpicture}
 \end{document}

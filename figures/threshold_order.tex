@@ -1,6 +1,6 @@
-% Compile with pdflatex. Source data in Energy_Submission_80/03_Research_Data/
-% Research_Data.zip, 02_Benchmark_80/episodes.csv, fields t80_s and first_balance_s.
-% Each point corresponds to one test. Both axes show elapsed seconds at 1 Hz.
+% Compile using pdflatex. Data from Li-XuanYi/RL-for-charging at 0456b9be7a4686b70dc4b6b49d3e9b1ae47051fa.
+% experiments/charging90/summary/cases.csv
+% Order by minimum initial SOC of E3_test_000 through E3_test_011 (see ref/test_cases.json).
 \documentclass[tikz,border=2pt]{standalone}
 \usepackage{helvet}
 \definecolor{ink}{HTML}{183B50}
@@ -11,37 +11,37 @@
 \begin{document}
 \begin{tikzpicture}[x=1pt,y=1pt,font=\sffamily\fontsize{7.5}{8.5}\selectfont,text=ink]
 
-\foreach \t in {1000,2000,3000,4000}{
-  \draw[gridgray,line width=.35pt] ({(\t-600)/16},0)--++(0,116);
-  \node[below,inner sep=2pt] at ({(\t-600)/16},0) {\t};
+\tikzset{title/.style={font=\sffamily\bfseries\fontsize{8}{9}\selectfont,inner sep=0pt}}
+\node[title] at (52,148) {a\ \ Charging time (s)};
+\node[title] at (180,148) {b\ \ Imbalance (SOC$\cdot$s)};
+\node[align=center,inner sep=0pt] at (-24,145) {Min. SOC\\at start (\%)};
+\foreach \a/\b in {0/1500,33/2100,66/2700,99/3300,130/0,163/100,196/200,229/300}{
+ \draw[gridgray,line width=.42pt] (\a,0)--(\a,132);
+ \node[below,inner sep=2pt] at (\a,0) {\b};
 }
-\foreach \t in {1000,2000,3000,4000,5000}{
-  \draw[gridgray,line width=.35pt] (0,{(\t-450)/42})--++(213,0);
-  \node[left,inner sep=2pt] at (0,{(\t-450)/42}) {\t};
-}
-\draw[ink,line width=.5pt] (0,116)--(0,0)--(213,0);
-\draw[ink!80,dash pattern=on 2.4pt off 2pt,line width=.65pt] (0,{150/42})--(213,{3558/42});
-\node[rotate=90] at (-30,58) {Time to first balance (s)};
-\node at (106.5,-18.5) {Time for all cells to reach 80\% SOC (s)};
-\fill[teal] (42,125) circle[radius=2pt];
-\node[right] at (45,125) {MBA-RL};
-\draw[blue,line width=.9pt] (108,123.2) rectangle ++(3.6,3.6);
-\node[right] at (113,125) {Base QMIX replay};
-\newcommand{\basepoints}[1]{\foreach \a/\b in {#1}{
- \draw[blue,draw opacity=.85,line width=.72pt] ({(\a-600)/16-1.7},{(\b-450)/42-1.7}) rectangle ++(3.4,3.4);
-}}
-\newcommand{\mbapoints}[1]{\foreach \a/\b in {#1}{
- \fill[teal,fill opacity=.74] ({(\a-600)/16},{(\b-450)/42}) circle[radius=1.63pt];
-}}
-\basepoints{1455/2027,1441/2081,1442/2104,1222/1757,1797/2556,1482/2124,2038/2667,1415/1962,1461/2160,1612/2175,1761/2418,1222/1976} % seed 7
-\basepoints{3052/696,3691/5042,1772/3127,3616/4969,3204/4393,3732/4910,3180/4422,3684/4922,2100/3360,3593/4837,2772/4227,1706/2230} % seed 17
-\basepoints{1348/2009,1567/2268,1262/1924,1312/2018,1617/2436,1626/2348,1903/2532,1541/2258,1281/1913,1576/2248,1536/2301,1096/1976} % seed 27
-\basepoints{1385/1867,1747/2471,1562/2257,1456/2187,1580/2313,1824/2570,2218/2891,1721/2462,1566/2296,1756/2345,1896/2556,1114/1776} % seed 37
-\basepoints{1445/2002,1495/2048,1637/2343,1276/1747,1347/1904,1608/2328,2068/2755,1523/2179,1641/2356,1523/1471,1806/2492,973/1569} % seed 47
-\mbapoints{1023/908,1297/1886,1112/1960,1132/1690,1167/1695,1356/2078,1588/2281,1289/1955,1131/1839,1324/1814,1343/2102,883/1420} % seed 7
-\mbapoints{1063/976,1351/2039,1172/1860,1168/1821,1242/1820,1410/2113,1678/2344,1361/2091,1176/1839,1396/1900,1401/2059,916/1448} % seed 17
-\mbapoints{1185/1420,1585/2279,1367/2050,1312/2005,1437/2108,1662/2390,1993/2657,1577/2312,1371/2086,1612/2164,1656/2305,1006/1598} % seed 27
-\mbapoints{1185/1102,1621/2432,1142/1985,1384/2201,1400/2071,1734/2540,1606/2305,1631/2432,1161/2040,1666/2459,1356/2196,988/1650} % seed 37
-\mbapoints{1168/1439,1369/2050,1187/1850,1186/1832,1317/1887,1428/2121,1678/2336,1344/1913,1191/1839,1378/1809,1416/2085,916/1464} % seed 47
+\draw[ink!65,line width=.45pt] (0,0)--(99,0) (130,0)--(229,0);
+\newcommand{\basepoint}[2]{\draw[blue,line width=.95pt,fill=white] (#1,#2) ++(-2.05,-2.05) rectangle ++(4.1,4.1);}
+\newcommand{\mbapoint}[2]{\fill[teal] (#1,#2) circle (2.5pt);}
+\newcommand{\pairline}[3]{%
+ \draw[ink!57,line width=1pt] (#1,#3)--(#2,#3);
+ \mbapoint{#1}{#3}\basepoint{#2}{#3}}
+\newcommand{\condition}[6]{%
+ \node[anchor=east,inner sep=0pt] at (-16,#1) {#2};
+ \pairline{#3}{#4}{#1}
+ \pairline{#5}{#6}{#1}}
+\condition{126.5}{11.3}{62.040}{88.770}{206.883}{226.911} % E3_test_006
+\condition{115.5}{20.3}{55.110}{76.890}{202.815}{222.397} % E3_test_005
+\condition{104.5}{22.2}{48.180}{73.920}{171.655}{189.377} % E3_test_009
+\condition{93.5}{23.0}{47.190}{74.910}{186.025}{204.130} % E3_test_001
+\condition{82.5}{23.8}{49.170}{72.930}{202.401}{225.089} % E3_test_010
+\condition{71.5}{24.1}{47.190}{73.920}{185.407}{203.098} % E3_test_007
+\condition{60.5}{30.9}{33.330}{70.950}{172.623}{197.733} % E3_test_004
+\condition{49.5}{33.5}{33.330}{64.020}{170.655}{187.501} % E3_test_003
+\condition{38.5}{34.1}{33.330}{53.130}{177.511}{187.283} % E3_test_008
+\condition{27.5}{34.8}{32.340}{50.160}{179.562}{194.707} % E3_test_002
+\condition{16.5}{39.6}{27.390}{61.050}{148.336}{169.138} % E3_test_000
+\condition{5.5}{47.1}{12.540}{32.340}{154.829}{166.102} % E3_test_011
+\mbapoint{50}{-20}\node[anchor=west] at (54,-20) {MBA-RL};
+\basepoint{111}{-20}\node[anchor=west] at (115,-20) {Base QMIX};
 \end{tikzpicture}
 \end{document}
