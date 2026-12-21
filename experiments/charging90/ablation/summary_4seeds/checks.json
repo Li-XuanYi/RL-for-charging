@@ -1,0 +1,64 @@
+{
+  "seeds": [
+    7,
+    17,
+    27,
+    37
+  ],
+  "arms": [
+    "base",
+    "a",
+    "b",
+    "full"
+  ],
+  "target_soc": 0.9,
+  "training_runs": 16,
+  "validation_candidates": 48,
+  "unique_test_checkpoints": 29,
+  "distinct_replayed_cases": 348,
+  "solver_errors": 0,
+  "versions": {
+    "numpy": "1.26.4",
+    "torch": "2.6.0+cu124",
+    "casadi": "3.6.7",
+    "pybamm": "25.4.2",
+    "pybammsolvers": "0.3.3"
+  },
+  "source_sha256": {
+    "train90.py": "a7e81a3e698d27c8b2ddb45702a4bc7fc4a14a8297eace7cd15b1cd7bea89de3",
+    "ablation/experiment.py": "b2966b6fdba371d6f9fbec7febf87ddccbe385d8142dd555853e427793d6c250",
+    "ablation/ablate90.py": "b4f74d45ade641db321c87c0d5315d10bbd0e2ffd7a898eb51d511851014809d",
+    "ablation/paired.py": "05130581e9e2a93d3514064e27d30710a7a993babbc66467df6bd00212d235f9",
+    "ablation/seeds.csv": "70bbdb7251f50f1308880c1da46859e5df28c2bd7f6e6366256707a96e760904"
+  },
+  "records": {
+    "training.csv": 16,
+    "validation.csv": 48,
+    "source_hashes.csv": 29,
+    "selected/cases.csv": 192,
+    "selected/runs.csv": 16,
+    "selected/summary.csv": 4,
+    "selected/effects.csv": 24,
+    "selected/contrasts.csv": 30,
+    "last/cases.csv": 192,
+    "last/runs.csv": 16,
+    "last/summary.csv": 4,
+    "last/effects.csv": 24,
+    "last/contrasts.csv": 30
+  },
+  "sha256": {
+    "training.csv": "56e6ed9f5e319ac1096d95fd6bd736ab86adb0c9e409185dd5967a840fb44a86",
+    "validation.csv": "c03b6221166dd03fe3e359bbb96d24d13c56b98227e2522fa1279c907887cfb8",
+    "source_hashes.csv": "1b1ea92a0331a2ac74fe570ad5c2f06d1a2a38e90c121e1a6140f5e483e3337c",
+    "selected/cases.csv": "54f104378c3ba4be291bc90ae0e57f1ccb0738af3d379cb52f05f8f641155198",
+    "selected/runs.csv": "6ce28653c0d6e3b58d09c542aaa0407f3fffffc723cb691eb02d42f483bdb352",
+    "selected/summary.csv": "cdc9dc99a213abb7d93cbeed241ebd107ac221f67b659e644e8e563cc15ac366",
+    "selected/effects.csv": "341a1896da3ac74aaed83dd3c9da7c4324cfa8782195c0ca8f746be57816aeb6",
+    "selected/contrasts.csv": "383f4f0817f1ada1ed38fe848c99f67dbe877b3add62e26e857b6123cd2fc7dd",
+    "last/cases.csv": "f6273d16043ce6bda0bf9dac510c7a1c82c54a11eea98e9202ead5e5aba8d017",
+    "last/runs.csv": "4709370469a5cba05bcdd1022a2f2a9fd777d6206dcd1311c7444bbd2092c3f5",
+    "last/summary.csv": "8bae07dee241f748c452313a599cf2b9509976c2db1fe5d7ce6cfc3d31e8bdf9",
+    "last/effects.csv": "bc317b01c143db28e4c64356e51004de1e91dbf84f9624cf12f0eb7eb165f5ba",
+    "last/contrasts.csv": "3205f753044c0cb5023e1c2a028546bce96a06b84efcc281e3d834977c4d167e"
+  }
+}
