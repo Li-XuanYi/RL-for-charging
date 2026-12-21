@@ -98,6 +98,8 @@ Here, $\overline{SOC}(t_b)$ is the mean SOC across cells. The threshold $\beta$ 
 \end{equation}
 Table~\ref{tab:experimental_settings} lists the limits in \eqref{eq:safety_constraints} and the terminal thresholds. The 90\% SOC target is a lower bound for each cell. A cell may reach 95\% SOC while the others catch up.
 
+Consider an interval in which each cell gains the same number of SOC percentage points. The minimum and mean SOC both rise by that amount. Each deviation from the mean remains unchanged, so the standard deviation in \eqref{eq:terminal_balance} stays constant. If the pack starts outside the balance tolerance, equal SOC gains alone cannot bring it within that tolerance.
+
 The controller holds each current $I_i(t)$ constant for 90~s after safety screening. Charging stops at the first decision point $t_b$ at which both \eqref{eq:terminal_balance} and \eqref{eq:terminal_soc} hold. A subsequent 270~s hold at zero current verifies that the terminal conditions and operating limits remain satisfied. This hold is excluded from the charging time.
 
 Two trajectories can meet the same terminal conditions yet differ in how long the cells remain imbalanced. The controller must therefore coordinate current requests throughout charging. During training, it must also distinguish how a change in one request would affect the shared objective.

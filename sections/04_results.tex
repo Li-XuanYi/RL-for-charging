@@ -15,6 +15,10 @@ We measured discharge voltage and temperature for three 4~Ah Samsung 40T 21700 c
 
 Discharge duration and temperature rise differed among the three cells in Fig.~\ref{fig:three_aging}. We therefore fitted a separate SPMe to each cell using particle swarm optimization~\cite{28}. Calibration assumed a discharge current of 5~A and a sampling interval of 1~s.
 
+We paired measured voltage and temperature values with model predictions by sample index. Only matched samples entered the error calculations in Table~\ref{tab:cell_rmse}. Predictions were available for 2981 of the 2982 samples from cell~1 and for every sample from cells~2 and~3 (Supplementary Material, Table~S1).
+
+We held the positive and negative particle radii fixed across the three fits. For each cell, we estimated the diffusivity and active material volume fraction of each electrode, the heat transfer coefficient and a heat capacity multiplier. Table~S2 gives the parameter set used for each cell in the charging simulations.
+
 \begin{figure}[pos=tbp]
 \centering
 \subfloat[Voltage]{\includegraphics[width=0.48\columnwidth]{aging_voltage.png}}\hfill
@@ -90,6 +94,8 @@ A balanced pack can still be well below the charging target. We illustrate this 
 
 We used the same stopping rule for all methods across 12 separate test conditions. At the first 90~s decision point $t_b$ satisfying \eqref{eq:terminal_balance} and \eqref{eq:terminal_soc}, the controller set all currents to zero. Completion required both criteria and the operating limits to hold for a further 270~s. Unsuccessful tests received a charging time of 5400~s.
 
+The two illustrative cases A and B are separate from the 12 test conditions in Table~S3. The columns of initial SOCs follow the cell order in Table~S2. For example, cell~2 starts with the lowest SOC in the first test case and cell~3 in the second. We kept these assignments fixed across methods so that each controller faced the same combination of initial SOC and cycling history.
+
 We calculated accumulated SOC imbalance as
 \[
     \int_{t_0}^{t_b}\sigma(t)\,\mathrm{d}t .
@@ -101,6 +107,8 @@ Table~\ref{tab:modern_baselines} compares six learning methods trained in PyBaMM
 We compared MBA-RL with Base QMIX, shared independent Q-learning (IQL), a centralized deep Q-network (DQN)~\cite{mnih2015dqn} and multi-agent proximal policy optimization (MAPPO)~\cite{yu2022mappo}. We tested MAPPO with both discrete and continuous action spaces.
 
 For each method, we evaluated five independently trained policies on the same 12 unseen initial SOC combinations at 25~$^\circ$C. Initial cell SOCs ranged from 11.3\% to 74.4\%. We averaged the results over the 12 conditions for each run. Tables~\ref{tab:modern_baselines} and~\ref{tab:progress_rank} report the mean and sample standard deviation of the five run means. Completion rates cover all 60 tests per method.
+
+Tables~S5 and~S6 report the mean time score and accumulated SOC imbalance for each training seed (7, 17, 27, 37 and 47). Table~S7 groups the same tests by initial condition for Base QMIX and MBA-RL. Each row compares the two methods for one fixed set of initial SOCs, with both metrics averaged across the five seeds.
 
 \begin{table*}[pos=t]
 \centering
@@ -130,6 +138,10 @@ Shorter charges leave less time for SOC differences to accumulate. We therefore 
 \subsection{Ablation study}
 
 We select the alternative current for counterfactual ranking using the band $[p_k,p_k+2\beta]$. Because this band depends on the shared reference, we evaluated the two mechanisms in sequence. We first added each cell's SOC deviation from $p_k$ to its Base QMIX observations. We then added counterfactual ranking during training, keeping the observations, architecture, reward and current screening unchanged.
+
+For QMIX + Ref.\ and MBA-RL, we evaluated three checkpoints per training run on four validation cases distinct from the 12 test conditions. We ranked the checkpoints first by the number of completed cases and then by the number of cases within the operating limits. If both counts were equal, we chose the checkpoint with the lowest mean time score. Table~S4 lists the selected checkpoints. The counterfactual transition counts in that table cover all 2500 joint decisions in each MBA-RL run, including any decisions after the selected checkpoint.
+
+Independent simulations replayed the currents from both variants to verify the outcomes of all 120 tests. Tables~\ref{tab:modern_baselines} and~\ref{tab:progress_rank} draw on the same runs for Base QMIX and MBA-RL.
 
 \begin{table*}[pos=t]
 \centering
