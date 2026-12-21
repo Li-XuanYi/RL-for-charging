@@ -4,7 +4,7 @@
 
 ## 投稿前由作者办理
 
-1. 全体作者已确认无需要披露的利益冲突。英文声明已单独整理为 Word 附件。请通讯作者用自己的邮箱登录 [Elsevier 声明工具](https://declarations.elsevier.com/)，选择 “I have nothing to declare”，保存并上传系统生成的 Word 文件。当前附件是英文稿，尚未通过该系统签发。
+1. 全体作者已确认无需要披露的利益冲突。[英文声明核对稿](../02_Submission/Declaration_of_Competing_Interests.docx) 供作者留存核对。请通讯作者用邮箱一次性验证码登录 [Elsevier 声明工具](https://declarations.elsevier.com/)，选择 “I have nothing to declare” 并下载工具生成的 Word 文件。投稿时在 Attach/Upload Files 步骤上传该导出件（.doc 或 .docx），无需签名。
 2. 正文第 8 页的数据声明已链接至 [GitHub 公开数据集](https://github.com/kfckkkvivo648/MBA-RL-Battery-Charging-Data)，本次核对使用[固定版本](https://github.com/kfckkkvivo648/MBA-RL-Battery-Charging-Data/tree/b44e6b7882b99afe058dbe299d38b21bacd217a1)。投稿系统中请填写数据集链接。补充表的额外实验记录见[研究数据包](../03_Research_Data/Research_Data.zip)。若后续取得 DOI，请同步更新正文和投稿系统。
 3. 通讯作者为 Bing-Chuan Wang，Xuanyi Li 和 Zihao Zheng 共同第一。请确认投稿系统中的姓名、单位、作者顺序、邮箱和 CRediT 分工与正式稿一致。已确认未获专项资助、原创、未发表、没有同时在他刊审理且全体作者同意投稿。
 4. 正文已披露 OpenAI Codex 用于英文编辑、方法和结果表述、稿件与补充材料准备。请全体作者审阅最终内容，确认工具及使用范围与实际情况一致。
