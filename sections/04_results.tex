@@ -92,7 +92,7 @@ Cell & Samples & Voltage (V) & Temperature ($^\circ$C) \\
 
 A balanced pack can still be well below the charging target. We illustrate this distinction with the MBA-RL policy from the first training run. The initial cell SOCs were 10\%, 20\% and 30\% in set A and 30\%, 50\% and 70\% in set B. The SOC standard deviation first fell to 0.02 or below after 1673~s in set A and 1577~s in set B. At those times, the minimum cell SOCs were 81.50\% and 86.26\%, respectively. The first decision points at which the cells met both the SOC target and the balance criterion were 2250~s in set A and 1890~s in set B.
 
-We used the same stopping rule for all methods across 12 separate test conditions. At the first 90~s decision point $t_b$ satisfying \eqref{eq:terminal_balance} and \eqref{eq:terminal_soc}, the controller set all currents to zero. Completion required both criteria and the operating limits to hold for a further 270~s. Unsuccessful tests received a charging time of 5400~s.
+We randomly sampled four initial SOC combinations for validation and 12 for testing. All methods used the same validation and test sets. At the first 90~s decision point $t_b$ satisfying \eqref{eq:terminal_balance} and \eqref{eq:terminal_soc}, the controller set all currents to zero. Completion required both criteria and the operating limits to hold for a further 270~s. Unsuccessful tests received a charging time of 5400~s.
 
 The two illustrative cases A and B are separate from the 12 test conditions in Table~S3. The columns of initial SOCs follow the cell order in Table~S2. For example, cell~2 starts with the lowest SOC in the first test case and cell~3 in the second. We kept these assignments fixed across methods so that each controller faced the same combination of initial SOC and cycling history.
 
@@ -139,7 +139,7 @@ Shorter charges leave less time for SOC differences to accumulate. We therefore 
 
 We select the alternative current for counterfactual ranking using the band $[p_k,p_k+2\beta]$. Because this band depends on the shared reference, we evaluated the two mechanisms in sequence. We first added each cell's SOC deviation from $p_k$ to its Base QMIX observations. We then added counterfactual ranking during training, keeping the observations, architecture, reward and current screening unchanged.
 
-For QMIX + Ref.\ and MBA-RL, we evaluated three checkpoints per training run on four validation cases distinct from the 12 test conditions. We ranked the checkpoints first by the number of completed cases and then by the number of cases within the operating limits. If both counts were equal, we chose the checkpoint with the lowest mean time score. Table~S4 lists the selected checkpoints. The counterfactual transition counts in that table cover all 2500 joint decisions in each MBA-RL run, including any decisions after the selected checkpoint.
+For all methods in Tables~\ref{tab:modern_baselines} and~\ref{tab:progress_rank}, we used the same four validation cases and selection criteria (Section~S2) to choose one of three checkpoints per run. Table~S4 lists the selected checkpoints for QMIX + Ref.\ and MBA-RL, along with the number of counterfactual transitions generated during each full MBA-RL run.
 
 Independent simulations replayed the currents from both variants to verify the outcomes of all 120 tests. Tables~\ref{tab:modern_baselines} and~\ref{tab:progress_rank} draw on the same runs for Base QMIX and MBA-RL.
 

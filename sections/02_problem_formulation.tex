@@ -57,9 +57,9 @@ Increasing the current of a cell that is already ahead can widen the SOC gap wit
 Let $\mathbf{I}(t)=[I_1(t),\ldots,I_N(t)]^{\mathrm{T}}$ denote the currents applied to the cells, with positive values denoting charging. The objective is to minimize the time from the start of charging $t_0$ to the common stopping time $t_b$,
 
 \begin{equation}\label{eq:balancing_objective}
-    \min_{\mathbf{I}(t)} \quad \left(t_b-t_0\right),
+    \min_{\mathbf{I}(\cdot)} \left(t_b - t_0\right).
 \end{equation}
-subject to the terminal balancing condition
+Let $\overline{SOC}(t)$ and $\sigma(t)$ denote the mean and population standard deviation of the cell SOCs. At $t_b$, the standard deviation must lie within the balance tolerance $\beta$,
 
 \begin{equation}\label{eq:terminal_balance}
     \sigma(t_b)
@@ -71,16 +71,16 @@ subject to the terminal balancing condition
             SOC_i(t_b)-\overline{SOC}(t_b)
         \right)^2
     }
-    \leq \beta,
+    \leq \beta.
 \end{equation}
-and the minimum SOC required for each cell,
+Each cell must also reach the target $SOC_{\mathrm{ref}}$,
 
 \begin{equation}\label{eq:terminal_soc}
     SOC_i(t_b)\geq SOC_{\mathrm{ref}},
     \quad i=1,2,\ldots,N.
 \end{equation}
 
-Here, $\overline{SOC}(t_b)$ is the mean SOC across cells. The threshold $\beta$ limits the population standard deviation $\sigma(t_b)$, and $SOC_{\mathrm{ref}}$ is the minimum terminal SOC. Each cell must also satisfy the following operating constraints throughout charging,
+Each cell must satisfy the following operating constraints throughout charging,
 
 \begin{equation}\label{eq:safety_constraints}
     \begin{gathered}
@@ -93,7 +93,7 @@ Here, $\overline{SOC}(t_b)$ is the mean SOC across cells. The threshold $\beta$ 
     \end{aligned}
     \right.\\[4pt]
     i=1,2,\ldots,N,\;
-    t\in[t_0,t_b],
+    t\in[t_0,t_b].
     \end{gathered}
 \end{equation}
 Table~\ref{tab:experimental_settings} lists the limits in \eqref{eq:safety_constraints} and the terminal thresholds. The 90\% SOC target is a lower bound for each cell. A cell may reach 95\% SOC while the others catch up.
