@@ -173,4 +173,4 @@ Adding counterfactual value ranking to QMIX + Ref.\ reduced mean charging time b
 
 QMIX + Ref.\ timed out once, as shown in Fig.~\ref{fig:component_ablation}(b). After 5400~s, cells 1 and 3 had nearly reached the 95\% SOC limit, while cell 2 was at 86.91\%. In the paired test, MBA-RL met both stopping criteria after 2160~s with a minimum cell SOC of 90.73\%. The reference identifies which cells lag behind, while counterfactual ranking helps the agents choose currents that advance the pack towards the target.
 
-The lower three rows of Fig.~\ref{fig:component_ablation} isolate components of Base QMIX. Removing the mixer from Base QMIX gives Shared IQL in Table~\ref{tab:modern_baselines}. This variant completed all 60 tests but accumulated 14.48\% more SOC imbalance on average. Removing either parameter sharing or the balancing reward reduced completion from 100\% to 80\%. In each case, all 12 timeouts occurred in a single training run.
+The lower three rows of Fig.~\ref{fig:component_ablation} isolate components of Base QMIX. Removing the mixer from Base QMIX gives Shared IQL in Table~\ref{tab:modern_baselines}.
