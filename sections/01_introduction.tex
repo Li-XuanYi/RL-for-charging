@@ -10,16 +10,16 @@ Deep reinforcement learning reduces reliance on expert demonstrations by learnin
 
 Tavakol-Moghaddam and Boroushaki~\cite{tavakol2025marl} used MARL to coordinate energy transfers among cells through a shared low-voltage bus. In our setting, each agent requests a charging current for one cell. Two challenges arise when agents coordinate their requests. First, local measurements alone cannot tell an agent what SOC the other cells can reach in the next interval without exceeding their operating limits. Second, although value decomposition methods such as QMIX support decentralized action selection~\cite{26}, individual credit assignment remains difficult during training~\cite{chen2023credit}. The shared reward alone cannot reveal whether changing one current request would have improved pack performance. Counterfactual methods assess this effect by varying one agent's action while holding the others fixed~\cite{foerster2018coma}.
 
-To address these challenges, we make three contributions to cooperative charging control.
+We propose multi-balancing-agent reinforcement learning (MBA-RL) for chargers that can regulate the current of each cell independently.
 
 \begin{enumerate}
-    \item We propose a multi-balancing-agent reinforcement learning (MBA-RL) framework that coordinates independently controlled cell currents without a dedicated equalization circuit.
+    \item Each agent requests a current for one cell. The agents learn to balance the cells during charging without a dedicated equalization circuit.
 
-    \item We use an electrochemical--thermal model to predict the SOC each cell can reach and derive a shared progress reference that guides local current selection.
+    \item An electrochemical--thermal model predicts the highest SOC each cell can reach in the next interval. The lowest prediction, capped at the target SOC, sets a shared progress reference.
 
-    \item We introduce a counterfactual value-ranking loss that favors the current request with the higher team Bellman target when the other cells' currents are held fixed.
+    \item A counterfactual value-ranking loss favors the current request with the higher team Bellman target when the other cells' currents are held fixed.
 \end{enumerate}
 
-The shared progress reference links current selection to credit assignment. Agents use it to select currents during charging, and MBA-RL uses it to choose alternatives for counterfactual comparisons during training.
+During charging, each agent observes its cell's SOC relative to the shared reference. During training, we use the same reference to select the alternative current for the counterfactual comparison.
 
 Section~\ref{sec:problem} presents the electrochemical--thermal model and defines the operating constraints and stopping criteria. Section~\ref{sec:method} explains how MBA-RL uses this model to derive the shared progress reference and compare current requests. Section~\ref{sec:results} compares six learning methods and examines how the two mechanisms affect charging time and SOC balance. Section~\ref{sec:conclusion} summarizes the findings.

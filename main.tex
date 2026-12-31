@@ -53,14 +53,14 @@
 \fntext[1]{Xuanyi Li and Zihao Zheng contributed equally to this work.}
 
 \begin{abstract}
-Lithium-ion batteries are widely used in electric vehicles and energy storage systems, where maintaining state-of-charge (SOC) balance among cells during charging is essential for maximizing usable pack capacity.
+In a lithium-ion battery pack, a cell that starts at a higher state of charge (SOC) can fall behind as it approaches its temperature limit.
 Differences in initial SOC and aging affect how much current each cell can accept, so the same SOC gap can call for different charging currents.
-Multi-agent reinforcement learning (MARL) offers a promising approach to cooperative cell-level charging control.
-However, partial observability and individual credit assignment remain key challenges to effective cooperation among agents.
-To address these challenges, we propose multi-balancing-agent reinforcement learning (MBA-RL) to coordinate independently controlled cell currents without a dedicated equalization circuit.
+An agent controlling one cell cannot tell from local measurements how far the other cells can charge in the next interval.
+During training, a reward based on pack performance gives little indication of which current request to change.
+We propose multi-balancing-agent reinforcement learning (MBA-RL) to coordinate independently controlled cell currents without a dedicated equalization circuit.
 An electrochemical--thermal model predicts how far each cell can advance and provides a shared progress reference for local current selection.
 A counterfactual value-ranking loss guides each agent by comparing how alternative currents for its cell affect the pack.
-In extensive three-cell simulations, MBA-RL met the 90\% SOC target and the balancing criterion within the operating limits in all 60 tests.
+MBA-RL met the 90\% SOC target and the balancing criterion within the operating limits in all 60 three-cell simulations.
 Compared with Base QMIX, MBA-RL reduced mean charging time by 17.49\% and mean accumulated SOC imbalance by 26.40\%.
 \end{abstract}
 
