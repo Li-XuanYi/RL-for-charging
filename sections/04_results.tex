@@ -6,18 +6,11 @@ We fitted models to discharge measurements from three cells with different cycli
 
 We measured discharge voltage and temperature for three 4~Ah Samsung 40T 21700 cells on the NEWARE CT-4008-5V20A-A platform shown in Fig.~\ref{fig:experiment_Schematic}. Cell 1 served as the reference, and cells 2 and 3 had undergone 140 and 260 cycles, respectively.
 
-\begin{figure}[pos=tbp]
-\centering
-\includegraphics[width=0.95\columnwidth]{experimental_platform.png}
-\caption{Test platform for cell characterization.}
-\label{fig:experiment_Schematic}
-\end{figure}
-
 Discharge duration and temperature rise differed among the three cells in Fig.~\ref{fig:three_aging}. We therefore fitted a separate SPMe to each cell using particle swarm optimization~\cite{28}. Calibration assumed a discharge current of 5~A and a sampling interval of 1~s.
 
-We paired measured voltage and temperature values with model predictions by sample index. Only matched samples entered the error calculations in Table~\ref{tab:cell_rmse}. Predictions were available for 2981 of the 2982 samples from cell~1 and for every sample from cells~2 and~3 (Supplementary Material, Table~S1).
+We paired measured voltage and temperature values with model predictions by sample index. Only matched samples entered the error calculations in Table~\ref{tab:cell_rmse}. Predictions were available for 2981 of the 2982 samples from cell~1 and for every sample from cells~2 and~3 (Table~\ref{tab:samples}).
 
-We held the positive and negative particle radii fixed across the three fits. For each cell, we estimated the diffusivity and active material volume fraction of each electrode, the heat transfer coefficient and a heat capacity multiplier. Table~S2 gives the parameter set used for each cell in the charging simulations.
+We held the positive and negative particle radii fixed across the three fits. For each cell, we estimated the diffusivity and active material volume fraction of each electrode, the heat transfer coefficient and a heat capacity multiplier. Table~\ref{tab:cell_parameters} gives the parameter set used for each cell in the charging simulations.
 
 \begin{figure}[pos=tbp]
 \centering
@@ -94,7 +87,7 @@ A balanced pack can still be well below the charging target. We illustrate this 
 
 We randomly sampled four initial SOC combinations for validation and 12 for testing. All methods used the same validation and test sets. At the first 90~s decision point $t_b$ satisfying \eqref{eq:terminal_balance} and \eqref{eq:terminal_soc}, the controller set all currents to zero. Completion required both criteria and the operating limits to hold for a further 270~s. Unsuccessful tests received a charging time of 5400~s.
 
-The two illustrative cases A and B are separate from the 12 test conditions in Table~S3. The columns of initial SOCs follow the cell order in Table~S2. For example, cell~2 starts with the lowest SOC in the first test case and cell~3 in the second. We kept these assignments fixed across methods so that each controller faced the same combination of initial SOC and cycling history.
+The two illustrative cases A and B are separate from the 12 test conditions in Table~\ref{tab:test_cases}. The columns of initial SOCs follow the cell order in Table~\ref{tab:cell_parameters}. For example, cell~2 starts with the lowest SOC in the first test case and cell~3 in the second. We kept these assignments fixed across methods so that each controller faced the same combination of initial SOC and cycling history.
 
 We calculated accumulated SOC imbalance as
 \[
@@ -104,11 +97,11 @@ We sampled $\sigma(t)$ at 1~Hz using dimensionless SOC fractions in $[0,1]$. The
 
 Table~\ref{tab:modern_baselines} compares six learning methods trained in PyBaMM~\cite{29} with the same SOC target and 2500 joint current decisions per run. All methods used the same current range of 0--7.5~A. Discrete policies selected currents in 0.5~A increments.
 
-We compared MBA-RL with Base QMIX, shared independent Q-learning (IQL), a centralized deep Q-network (DQN)~\cite{mnih2015dqn} and multi-agent proximal policy optimization (MAPPO)~\cite{yu2022mappo}. We tested MAPPO with both discrete and continuous action spaces.
+We compared MBA-RL with Base QMIX, shared independent Q-learning (IQL), a centralized deep Q-network (DQN)~\cite{mnih2015dqn} and multi-agent proximal policy optimization (MAPPO)~\cite{yu2022mappo}. We tested MAPPO with both discrete and continuous action spaces. Appendices~\ref{app:components} and~\ref{app:robustness} report additional tests of Base QMIX across screening schedules, operating conditions and pack sizes.
 
 For each method, we evaluated five independently trained policies on the same 12 unseen initial SOC combinations at 25~$^\circ$C. Initial cell SOCs ranged from 11.3\% to 74.4\%. We averaged the results over the 12 conditions for each run. Tables~\ref{tab:modern_baselines} and~\ref{tab:progress_rank} report the mean and sample standard deviation of the five run means. Completion rates cover all 60 tests per method.
 
-Tables~S5 and~S6 report the mean time score and accumulated SOC imbalance for each training seed (7, 17, 27, 37 and 47). Table~S7 groups the same tests by initial condition for Base QMIX and MBA-RL. Each row compares the two methods for one fixed set of initial SOCs, with both metrics averaged across the five seeds.
+Tables~\ref{tab:seed_time} and~\ref{tab:seed_balance} report the mean time score and accumulated SOC imbalance for each training seed (7, 17, 27, 37 and 47). Table~\ref{tab:case_pairs} groups the same tests by initial condition for Base QMIX and MBA-RL. Each row compares the two methods for one fixed set of initial SOCs, with both metrics averaged across the five seeds.
 
 \begin{table*}[pos=t]
 \centering
@@ -139,7 +132,7 @@ Shorter charges leave less time for SOC differences to accumulate. We therefore 
 
 We select the alternative current for counterfactual ranking using the band $[p_k,p_k+2\beta]$. Because this band depends on the shared reference, we evaluated the two mechanisms in sequence. We first added each cell's SOC deviation from $p_k$ to its Base QMIX observations. We then added counterfactual ranking during training, keeping the observations, architecture, reward and current screening unchanged.
 
-For all methods in Tables~\ref{tab:modern_baselines} and~\ref{tab:progress_rank}, we used the same four validation cases and selection criteria (Section~S2) to choose one of three checkpoints per run. Table~S4 lists the selected checkpoints for QMIX + Ref.\ and MBA-RL, along with the number of counterfactual transitions generated during each full MBA-RL run.
+For all methods in Tables~\ref{tab:modern_baselines} and~\ref{tab:progress_rank}, we used the same four validation cases and selection criteria (Appendix~\ref{app:protocol}) to choose one of three checkpoints per run. Table~\ref{tab:checkpoints} lists the selected checkpoints for QMIX + Ref.\ and MBA-RL, along with the number of counterfactual transitions generated during each full MBA-RL run.
 
 Independent simulations replayed the currents from both variants to verify the outcomes of all 120 tests. Tables~\ref{tab:modern_baselines} and~\ref{tab:progress_rank} draw on the same runs for Base QMIX and MBA-RL.
 

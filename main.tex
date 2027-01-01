@@ -1,4 +1,4 @@
-% Elsevier CAS double-column manuscript format for Energy.
+% Elsevier CAS double-column manuscript format for Journal of Energy Storage.
 \documentclass[a4paper,fleqn]{cas-dc}
 
 \usepackage[numbers,sort&compress]{natbib}
@@ -14,6 +14,18 @@
 \setlength{\abovedisplayshortskip}{5pt plus 2pt minus 2pt}
 \setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}
 \newcommand{\newrev}[1]{#1}
+
+% Keep the CAS running foot and page count, with the target journal named.
+\renewcommand{\ttdefault}{cmtt}
+\ExplSyntaxOn
+\cs_set:Npn \__first_footerline:
+  {
+    \group_begin:
+    \small \sffamily \__short_authors: \quad
+    \rmfamily \itshape Manuscript~for~Journal~of~Energy~Storage
+    \group_end:
+  }
+\ExplSyntaxOff
 
 \begin{document}
 \let\WriteBookmarks\relax
@@ -53,11 +65,11 @@
 \fntext[1]{Xuanyi Li and Zihao Zheng contributed equally to this work.}
 
 \begin{abstract}
-In a lithium-ion battery pack, a cell that starts at a higher state of charge (SOC) can fall behind as it approaches its temperature limit.
+Lithium-ion batteries are widely used in electric vehicles and energy storage systems, where maintaining state-of-charge (SOC) balance among cells during charging is essential for maximizing usable pack capacity.
 Differences in initial SOC and aging affect how much current each cell can accept, so the same SOC gap can call for different charging currents.
-An agent controlling one cell cannot tell from local measurements how far the other cells can charge in the next interval.
-During training, a reward based on pack performance gives little indication of which current request to change.
-We propose multi-balancing-agent reinforcement learning (MBA-RL) to coordinate independently controlled cell currents without a dedicated equalization circuit.
+Multi-agent reinforcement learning (MARL) offers a promising approach to cooperative cell-level charging control.
+However, partial observability and individual credit assignment remain key challenges to effective cooperation among agents.
+To address these challenges, we propose multi-balancing-agent reinforcement learning (MBA-RL) to coordinate independently controlled cell currents without a dedicated equalization circuit.
 An electrochemical--thermal model predicts how far each cell can advance and provides a shared progress reference for local current selection.
 A counterfactual value-ranking loss guides each agent by comparing how alternative currents for its cell affect the pack.
 MBA-RL met the 90\% SOC target and the balancing criterion within the operating limits in all 60 three-cell simulations.
@@ -71,7 +83,7 @@ Charging control \sep Lithium-ion batteries \sep Multi-agent reinforcement learn
 \maketitle
 \hypersetup{
   pdfauthor={Xuanyi Li, Zihao Zheng, Tao Kuang, Bing-Chuan Wang, Biao Luo, Zhongmei Li},
-  pdfsubject={Manuscript submitted to Energy},
+  pdfsubject={Full Length Research Article for Journal of Energy Storage},
   pdfkeywords={Charging control, lithium-ion batteries, multi-agent reinforcement learning, SOC balancing}
 }
 
@@ -98,6 +110,8 @@ The discharge measurements, fitted cell parameters and simulation results report
 
 \section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
 The authors used OpenAI Codex to edit the English, clarify the method and results, and prepare the manuscript. The authors reviewed and edited the text and take full responsibility for the content of the article.
+
+\input{sections/06_appendices}
 
 \bibliographystyle{elsarticle-num}
 \bibliography{references}
