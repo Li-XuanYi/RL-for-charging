@@ -14,7 +14,7 @@
 
 - 摘要共 177 词，关键词 4 个。单独的 [Highlights](../02_Submission/Highlights.docx) 有 5 条。期刊鼓励提供图文摘要，本目录未另附图文摘要。
 - 正文有 5 幅图和 5 张表。附录 A、B 有 1 幅图和 6 张表，已嵌入主稿，原来的独立补充表无需另传。
-- 以 `texcount -inc -total main.tex` 统计，文本 4,266 词、标题 86 词、题注等 183 词。该工具的计数不等于把所有表格单元、公式或图内字符逐项相加的结果。
+- 以 `texcount -inc -total main.tex` 统计，文本 4,270 词、标题 86 词、题注等 183 词。该工具的计数不等于把所有表格单元、公式或图内字符逐项相加的结果。
 - [源码包](../01_Manuscript/Manuscript_Source.zip)含独立图件、主文件、分节文件和文献文件。将其解压到空目录，运行 `latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex`。应生成含第 10 页参考文献的主稿。
 - [数据包](../03_Research_Data/Research_Data.zip)解压后可在包内运行 `python -B verify.py`，核对文件校验值和已记录的统计量。脚本无需重新训练控制器。
 
