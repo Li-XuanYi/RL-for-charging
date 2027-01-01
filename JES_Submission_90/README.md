@@ -2,7 +2,7 @@
 
 **Multi-Balancing-Agent Reinforcement Learning for Charging Control of Lithium-ion Batteries**
 
-稿件类型为 Full Length Research Article。主稿为 11 页双栏 LaTeX 稿，含附录 A–E 和 29 条文献。论文的通讯作者为 Bing-Chuan Wang。
+稿件类型为 Full Length Research Article。主稿为 10 页双栏 LaTeX 稿，含附录 A、B 和 29 条文献。论文的通讯作者为 Bing-Chuan Wang。
 
 ## 投稿文件
 
@@ -15,17 +15,14 @@
 | 利益冲突 | [作者核对文本](02_Submission/Declaration_of_Competing_Interests.docx) | 由通讯作者在 [Elsevier 声明工具](https://declarations.elsevier.com/) 核实并导出正式 Word 文件，上传导出件。 |
 | 研究数据 | [公开数据集](https://github.com/kfckkkvivo648/MBA-RL-Battery-Charging-Data) · [研究数据包](03_Research_Data/Research_Data.zip) | 在投稿系统的数据栏提供数据仓库链接。研究数据包还含附录相关的实验记录及复核脚本。 |
 
-依据 [Journal of Energy Storage 作者指南](https://www.sciencedirect.com/journal/journal-of-energy-storage/publish/guide-for-authors)，实验复现细节和附加结果已随主稿排入附录。原独立补充文档的 11 张表都在主稿中，无需重复提交原 Word 补充文档。
+依据 [Journal of Energy Storage 作者指南](https://www.sciencedirect.com/journal/journal-of-energy-storage/publish/guide-for-authors)，实验复现细节和附加结果已随主稿排入附录。原补充材料的 11 张表已整理为 6 张附表和相应说明。逐项记录保留在研究数据包内，无需重复提交原 Word 补充文档。
 
 ## 附录索引
 
 | 主稿位置 | 内容 | 与原稿的对应关系 |
 | --- | --- | --- |
-| 附录 A · 第 8 页 | 测试平台、放电测量与电芯参数 | 图 A.1 对应原图 3，表 A.1–A.2 对应原表 S1–S2 |
-| 附录 B · 第 9 页 | 测试初始条件与训练检查点选择 | 表 B.1–B.2 对应原表 S3–S4 |
-| 附录 C · 第 9 页 | 分训练轮次与初始条件的结果 | 表 C.1–C.3 对应原表 S5–S7 |
-| 附录 D · 第 10 页 | 电流筛选和组件消融 | 表 D.1–D.2 对应原表 S8–S9 |
-| 附录 E · 第 10 页 | 运行条件变化和电池组规模试验 | 表 E.1–E.2 对应原表 S10–S11 |
+| 附录 A · 第 8 页 | 电芯测量、模型参数、初始 SOC、检查点选择与筛选设置 | 图 A.1 对应原图 3，表 A.1 合并原表 S1–S2，表 A.2(a)–(b) 对应原表 S3–S4 |
+| 附录 B · 第 9 页 | 分训练轮次和初始条件的结果、消融、电流筛选、工况与电池组规模试验 | 表 B.1–B.3 对应原表 S5–S7，表 B.4 汇总原表 S8、S10–S11，原表 S9 对应正文表 4–5、图 5 和附录 B 的消融结果 |
 
 主文的图 3、4、5 依次对应原图 4、5、6，主文的表 1–5 编号保持不变。主稿中所有图表均有交叉引用。
 

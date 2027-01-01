@@ -1,4 +1,3 @@
-% The journal places experimental details and additional results in appendices.
 \appendix
 \counterwithin{figure}{section}
 \counterwithin{table}{section}
@@ -19,7 +18,7 @@
     \cs_set_eq:NN \@makecaption \__make_tbl_caption:nn
     \centering\sffamily\footnotesize
     \setlength{\tabcolsep}{2pt}
-    \renewcommand{\arraystretch}{1.20}
+    \renewcommand{\arraystretch}{\appstretch}
   }
   {\end{minipage}\par\medskip}
 \newenvironment{appfigure}
@@ -36,39 +35,29 @@
 \makeatother
 \captionsetup{hypcap=false}
 
-\section{Cell measurements and model parameters}
+\newcommand{\appstretch}{1.03}
+\section{Battery model parameters and experimental settings}
 \label{app:cells}
-
-We measured the discharge voltage and temperature of the three 4~Ah Samsung 40T 21700 cells on the platform in Fig.~\ref{fig:experiment_Schematic}. Table~\ref{tab:samples} gives the sample counts for the discharge fits in Table~\ref{tab:cell_rmse}. Only measurements with a matching prediction entered the error calculation.
+\label{app:protocol}
+\label{app:components}
 
 \begin{appfigure}
-\includegraphics[width=0.95\linewidth]{experimental_platform.png}
+\includegraphics[width=0.79\linewidth]{experimental_platform.png}
 \caption{Test platform for cell characterization.}
 \label{fig:experiment_Schematic}
 \end{appfigure}
 
 \begin{apptable}
-\caption{Measured and paired samples for the discharge fits.}
+\caption{Discharge samples and SPMe parameters by cell.}
 \label{tab:samples}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
-\toprule
-Cell & Prior cycling & Measured samples & Paired samples \\
-\midrule
-1 & Reference & 2,982 & 2,981 \\
-2 & 140 cycles & 2,808 & 2,808 \\
-3 & 260 cycles & 2,677 & 2,677 \\
-\bottomrule
-\end{tabular*}
-\end{apptable}
-
-The fits assume a 5~A discharge and a 1~s sampling interval. We held the particle radii fixed. Table~\ref{tab:cell_parameters} gives the parameters used in the charging simulations. The active material fractions and heat capacity multiplier are dimensionless. The data archive provides full-precision values and scale factors.
-
-\begin{apptable}
-\caption{Parameters of the three SPMe models used for charging control.}
 \label{tab:cell_parameters}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
 \toprule
-Parameter & Cell 1 & Cell 2 & Cell 3 \\
+Cell characteristics & Cell 1 & Cell 2 & Cell 3 \\
+\midrule
+Prior cycles & Reference & 140 & 260 \\
+Measured samples & 2,982 & 2,808 & 2,677 \\
+Paired samples & 2,981 & 2,808 & 2,677 \\
 \midrule
 Positive diffusivity ($10^{-15}$ m$^2$/s) & 5.9448 & 6.0000 & 6.0000 \\
 Negative diffusivity ($10^{-14}$ m$^2$/s) & 4.2772 & 4.3368 & 4.2915 \\
@@ -81,45 +70,32 @@ Heat capacity multiplier & 1.2577 & 1.4577 & 1.7029 \\
 \bottomrule
 \end{tabular*}
 \end{apptable}
-Each model predicts the SOC its cell can reach in 90~s at the highest feasible current. We cap the lowest prediction at the target SOC. Each agent observes the difference between its own SOC and this reference.
 
-\newpage
-\section{Training and evaluation}
-\label{app:protocol}
-
-All controllers used the same four validation cases and 12 test cases at 298.15~K, with a target SOC of 90\%. Table~\ref{tab:test_cases} lists the test cases in the cell order of Table~\ref{tab:cell_parameters}.
+We selected the checkpoint with the most completed validation cases. We broke ties by the number of cases within limits, then by the shortest mean charging time for completed cases.
 
 \begin{apptable}
-\caption{Initial cell SOCs for the 12 test cases.}
+\caption{Test conditions and selected training checkpoints.}
 \label{tab:test_cases}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
-\toprule
-Case ID & Cell 1 (\%) & Cell 2 (\%) & Cell 3 (\%) \\
-\midrule
-\texttt{E3\_test\_000} & 42.03 & 39.62 & 52.80 \\
-\texttt{E3\_test\_001} & 54.76 & 51.45 & 22.99 \\
-\texttt{E3\_test\_002} & 34.76 & 54.61 & 74.37 \\
-\texttt{E3\_test\_003} & 57.37 & 62.49 & 33.46 \\
-\texttt{E3\_test\_004} & 59.38 & 30.93 & 49.39 \\
-\texttt{E3\_test\_005} & 64.29 & 54.59 & 20.29 \\
-\texttt{E3\_test\_006} & 11.34 & 31.99 & 49.84 \\
-\texttt{E3\_test\_007} & 55.21 & 54.35 & 24.12 \\
-\texttt{E3\_test\_008} & 34.09 & 65.39 & 61.87 \\
-\texttt{E3\_test\_009} & 47.72 & 35.38 & 22.18 \\
-\texttt{E3\_test\_010} & 23.81 & 34.03 & 71.44 \\
-\texttt{E3\_test\_011} & 68.79 & 47.08 & 67.39 \\
-\bottomrule
-\end{tabular*}
-\end{apptable}
-
-For each method in Tables~\ref{tab:modern_baselines} and~\ref{tab:progress_rank}, we evaluated three checkpoints per training run on the four validation cases. We ranked checkpoints first by the number of completed cases, then by the number within operating limits, and finally by the shortest mean charging time over completed cases. Table~\ref{tab:checkpoints} lists the selected checkpoints and the number of counterfactual transitions generated over each full MBA-RL run.
-
-\begin{apptable}
-\caption{Selected checkpoints (joint decisions) and counterfactual transitions per full MBA-RL run.}
 \label{tab:checkpoints}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{\hspace{12pt}}lrrr@{}}
 \toprule
-Seed & \shortstack[r]{QMIX +\\Ref.} & MBA-RL & \shortstack[r]{Counterfactual\\transitions} \\
+\multicolumn{8}{@{}l}{\textbf{(a)} Initial cell SOC (\%)} \\
+\midrule
+Case & Cell 1 & Cell 2 & Cell 3 & Case & Cell 1 & Cell 2 & Cell 3 \\
+\midrule
+000 & 42.03 & 39.62 & 52.80 & 006 & 11.34 & 31.99 & 49.84 \\
+001 & 54.76 & 51.45 & 22.99 & 007 & 55.21 & 54.35 & 24.12 \\
+002 & 34.76 & 54.61 & 74.37 & 008 & 34.09 & 65.39 & 61.87 \\
+003 & 57.37 & 62.49 & 33.46 & 009 & 47.72 & 35.38 & 22.18 \\
+004 & 59.38 & 30.93 & 49.39 & 010 & 23.81 & 34.03 & 71.44 \\
+005 & 64.29 & 54.59 & 20.29 & 011 & 68.79 & 47.08 & 67.39 \\
+\midrule
+\multicolumn{8}{@{}l}{\makebox[0pt][l]{\textbf{(b)} Checkpoints (joint decisions) and full-run counts}} \\
+\end{tabular*}
+\par\nointerlineskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\midrule
+Seed & QMIX + Ref. & MBA-RL & MBA-RL counterfactuals \\
 \midrule
 7 & 2011 & 1009 & 207 \\
 17 & 2000 & 2500 & 225 \\
@@ -130,13 +106,15 @@ Seed & \shortstack[r]{QMIX +\\Ref.} & MBA-RL & \shortstack[r]{Counterfactual\\tr
 \end{tabular*}
 \end{apptable}
 
-At a 90~s decision boundary, every cell had to reach at least 90\% SOC and the population standard deviation of the three SOC fractions had to be at most 0.02. Both criteria and all operating limits had to hold for another 270~s at zero current. Independent simulations replayed the currents and verified all 120 tests of QMIX + Ref.\ and MBA-RL.
+For each screening schedule in Table~\ref{tab:base_tests}, we tested Base QMIX on 26 cases per seed (7 and 17). The first two schedules used the same trained policy.
 
 \newpage
-\section{Performance by training run and initial condition}
+\renewcommand{\appstretch}{1.20}
+\section{Additional experimental results}
 \label{app:performance}
+\label{app:robustness}
 
-Tables~\ref{tab:seed_time} and~\ref{tab:seed_balance} give the averages over the 12 test cases for each training seed. Table~\ref{tab:modern_baselines} reports the means and sample standard deviations across the five runs.
+Each entry in Tables~\ref{tab:seed_time} and~\ref{tab:seed_balance} is the mean of 12 test cases. A failed charge received a time score of 5400~s. We integrated the SOC standard deviation at 1~Hz during charging, excluding the 270~s hold.
 
 \begin{apptable}
 \caption{Mean time score (s) by training seed.}
@@ -156,8 +134,6 @@ Continuous MAPPO & 2917.5 & 2730.0 & 2722.5 & 2535.0 & 2565.0 \\
 \end{tabular*}
 \end{apptable}
 
-Continuous MAPPO received a time score of 5400~s for its failed test \texttt{E3\_test\_008} with seed~27.
-
 \begin{apptable}
 \caption{Mean accumulated SOC imbalance (SOC$\cdot$s) by training seed.}
 \label{tab:seed_balance}
@@ -176,9 +152,7 @@ Continuous MAPPO & 281.69 & 254.92 & 214.67 & 223.57 & 226.95 \\
 \end{tabular*}
 \end{apptable}
 
-We integrated the SOC standard deviation using 1~Hz samples. Both metrics exclude the 270~s hold.
-
-Table~\ref{tab:case_pairs} orders the cases in Table~\ref{tab:test_cases} by minimum initial SOC. Each entry averages five runs. Base denotes Base QMIX and Full denotes MBA-RL. Both controllers completed every test.
+Table~\ref{tab:case_pairs} lists the cases in Table~\ref{tab:test_cases}(a) by minimum initial SOC. The scores for each method are averages over five runs.
 
 \begin{apptable}
 \caption{Charging time and accumulated SOC imbalance by test case.}
@@ -186,118 +160,69 @@ Table~\ref{tab:case_pairs} orders the cases in Table~\ref{tab:test_cases} by min
 \setlength{\tabcolsep}{1.35pt}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule
-Test case & \shortstack[r]{Min. SOC\\(\%)} & \shortstack[r]{Base\\(s)} & \shortstack[r]{Full\\(s)} & \shortstack[r]{Base\\(SOC$\cdot$s)} & \shortstack[r]{Full\\(SOC$\cdot$s)} \\
+ & & \multicolumn{2}{c}{Charging time (s)} & \multicolumn{2}{c@{}}{Imbalance (SOC$\cdot$s)} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Case & Min. SOC (\%) & Base QMIX & MBA-RL & Base QMIX & MBA-RL \\
 \midrule
-\texttt{E3\_test\_006} & 11.3 & 3114 & 2628 & 293.67 & 232.98 \\
-\texttt{E3\_test\_005} & 20.3 & 2898 & 2502 & 279.99 & 220.65 \\
-\texttt{E3\_test\_009} & 22.2 & 2844 & 2376 & 179.93 & 126.23 \\
-\texttt{E3\_test\_001} & 23.0 & 2862 & 2358 & 224.64 & 169.77 \\
-\texttt{E3\_test\_010} & 23.8 & 2826 & 2394 & 288.15 & 219.40 \\
-\texttt{E3\_test\_007} & 24.1 & 2844 & 2358 & 221.51 & 167.90 \\
-\texttt{E3\_test\_004} & 30.9 & 2790 & 2106 & 205.25 & 129.16 \\
-\texttt{E3\_test\_003} & 33.5 & 2664 & 2106 & 174.24 & 123.20 \\
-\texttt{E3\_test\_008} & 34.1 & 2466 & 2106 & 173.59 & 143.97 \\
-\texttt{E3\_test\_002} & 34.8 & 2412 & 2088 & 196.08 & 150.19 \\
-\texttt{E3\_test\_000} & 39.6 & 2610 & 1998 & 118.60 & 55.56 \\
-\texttt{E3\_test\_011} & 47.1 & 2088 & 1728 & 109.40 & 75.24 \\
+006 & 11.3 & 3114 & 2628 & 293.67 & 232.98 \\
+005 & 20.3 & 2898 & 2502 & 279.99 & 220.65 \\
+009 & 22.2 & 2844 & 2376 & 179.93 & 126.23 \\
+001 & 23.0 & 2862 & 2358 & 224.64 & 169.77 \\
+010 & 23.8 & 2826 & 2394 & 288.15 & 219.40 \\
+007 & 24.1 & 2844 & 2358 & 221.51 & 167.90 \\
+004 & 30.9 & 2790 & 2106 & 205.25 & 129.16 \\
+003 & 33.5 & 2664 & 2106 & 174.24 & 123.20 \\
+008 & 34.1 & 2466 & 2106 & 173.59 & 143.97 \\
+002 & 34.8 & 2412 & 2088 & 196.08 & 150.19 \\
+000 & 39.6 & 2610 & 1998 & 118.60 & 55.56 \\
+011 & 47.1 & 2088 & 1728 & 109.40 & 75.24 \\
 \bottomrule
 \end{tabular*}
 \end{apptable}
 
 \newpage
-\section{Screening and ablation tests}
-\label{app:components}
+\noindent\textbf{Component tests.}
+Tables~\ref{tab:modern_baselines} and~\ref{tab:progress_rank} give the results for four of the six variants in Fig.~\ref{fig:component_ablation}, including Shared IQL (no mixer). Removing parameter sharing from Base QMIX gave a time score of $3321.00\pm1313.97$~s and an accumulated imbalance of $370.71\pm332.36$~SOC$\cdot$s. Removing the balancing reward gave $3115.50\pm1318.34$~s and $326.76\pm274.44$~SOC$\cdot$s. Both variants completed 48 of 60 tests. All six variants stayed within operating limits. Values are means $\pm$ sample standard deviations across five runs.
 
-We evaluated each Base QMIX screening schedule in Table~\ref{tab:screening} on 26 cases for each of two seeds (7 and 17). The first two rows use the same trained policy. In the third row, the controller also encountered the safety screen during training.
-
-\begin{apptable}
-\caption{Safety and completion for Base QMIX under three screening schedules.}
-\label{tab:screening}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
-\toprule
-Screening & \shortstack[r]{Within\\limits} & Completed & \shortstack[r]{Imbalance\\(SOC$\cdot$s)} \\
-\midrule
-No screening & 3/52 & 1/52 & 478.37 \\
-Execution only & 52/52 & 35/52 & 469.97 \\
-Training and execution & 52/52 & 52/52 & 197.34 \\
-\bottomrule
-\end{tabular*}
-\end{apptable}
-
-Counts refer to episodes. Imbalance is the mean integral of the SOC standard deviation during charging. Screening at execution kept all 52 episodes within the operating limits, but 17 did not meet both stopping criteria. With screening during training and execution, the controller completed all 52 episodes.
-
-Table~\ref{tab:components} reports the six variants in Fig.~\ref{fig:component_ablation}. Each used the 12 initial conditions in Table~\ref{tab:test_cases} and five training seeds. The reference-only variant omits the ranking loss. The last three rows each remove one component of Base QMIX.
+\medskip
+\noindent\textbf{Screening and operating conditions.}
+Mean accumulated SOC imbalance was 478.37, 469.97 and 197.34~SOC$\cdot$s in the order of the three screening schedules in Table~\ref{tab:base_tests}. For the operating-condition tests, we held the Base QMIX weights fixed and varied one condition at a time (20 cases per seed, five seeds).
 
 \begin{apptable}
-\caption{Completion, time score and accumulated imbalance for the six variants.}
-\label{tab:components}
-\fontsize{7.65}{9.4}\selectfont
-\setlength{\tabcolsep}{1.35pt}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
-\toprule
-Variant & Completed & \shortstack[r]{Time score\\(s)} & \shortstack[r]{Imbalance\\(SOC$\cdot$s)} \\
-\midrule
-Base QMIX & 60/60 & 2701.50$\pm$919.80 & 205.42$\pm$57.03 \\
-Reference only & 59/60 & 2761.50$\pm$608.78 & 197.30$\pm$56.12 \\
-MBA-RL & 60/60 & 2229.00$\pm$222.01 & 151.19$\pm$22.28 \\
-No mixer & 60/60 & 2641.50$\pm$439.42 & 235.17$\pm$69.76 \\
-No parameter sharing & 48/60 & 3321.00$\pm$1313.97 & 370.71$\pm$332.36 \\
-No balancing reward & 48/60 & 3115.50$\pm$1318.34 & 326.76$\pm$274.44 \\
-\bottomrule
-\end{tabular*}
-\end{apptable}
-
-Values are means $\pm$ sample standard deviations across five run means. All 60 tests per variant stayed within the operating limits. The reference-only policy failed to complete case \texttt{E3\_test\_001} with seed~7. Removing parameter sharing led to 12 failures with seed~47. Removing the balancing reward led to 12 failures with seed~7.
-
-\newpage
-\section{Robustness and pack size}
-\label{app:robustness}
-
-For Table~\ref{tab:perturbations}, we froze the Base QMIX weights and varied one operating condition at a time. Each condition covers 20 cases per seed for five seeds. A delay of one decision corresponds to 90~s.
-
-\begin{apptable}
-\caption{Frozen-policy tests for Base QMIX.}
-\label{tab:perturbations}
+\caption{Base QMIX tests by screening schedule, operating condition and pack size. Counts refer to episodes.}
+\label{tab:base_tests}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
 \toprule
-Operating condition & Completed & Within limits \\
+\textbf{Screening schedule} & Within limits & Completed \\
 \midrule
-Nominal conditions & 100/100 & 100/100 \\
-Model parameters reduced by 10\% & 100/100 & 100/100 \\
-Model parameters reduced by 5\% & 100/100 & 100/100 \\
-Model parameters increased by 5\% & 100/100 & 100/100 \\
-Model parameters increased by 10\% & 100/100 & 100/100 \\
+No screening & 3/52 & 1/52 \\
+Execution only & 52/52 & 35/52 \\
+Training and execution & 52/52 & 52/52 \\
+\midrule
+\textbf{Operating condition} & Within limits & Completed \\
+\midrule
+Nominal & 100/100 & 100/100 \\
+Model parameters ($\pm5\%$, $\pm10\%$), each & 100/100 & 100/100 \\
 Fixed sensor bias & 100/100 & 100/100 \\
 Lower sensor noise & 52/100 & 52/100 \\
 Higher sensor noise & 35/100 & 35/100 \\
-Observation delayed by one decision & 64/100 & 64/100 \\
-Ambient temperature of 15 $^\circ$C & 100/100 & 100/100 \\
-Ambient temperature of 34 $^\circ$C & 30/100 & 100/100 \\
-Ambient temperature of 35 $^\circ$C & 0/100 & 0/100 \\
+Observation delay of 90~s & 64/100 & 64/100 \\
+Ambient temperature of 15~$^\circ$C & 100/100 & 100/100 \\
+Ambient temperature of 34~$^\circ$C & 100/100 & 30/100 \\
+Ambient temperature of 35~$^\circ$C & 0/100 & 0/100 \\
 Available current reduced by 30\% & 100/100 & 100/100 \\
-\bottomrule
-\end{tabular*}
-\end{apptable}
-
-Completion requires charging, balancing and the zero-current check. A policy can stay within the operating limits without completing the charge.
-
-We trained Base QMIX separately for each pack size in Table~\ref{tab:pack_size}. The six- and twelve-cell packs repeat the three fitted cell models. The first three rows include only seeds with all 12 cases available.
-
-\begin{apptable}
-\caption{Base QMIX completion and time spent screening currents.}
-\label{tab:pack_size}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
-\toprule
-Cells & Coverage & Completed & Rate & \shortstack[r]{Screening\\time (s)} \\
 \midrule
-3 & Complete seeds & 59/60 & 98.3\% & 2.51 \\
-6 & Complete seeds & 54/60 & 90.0\% & 6.00 \\
-12 & Complete seeds & 29/36 & 80.6\% & 10.14 \\
-12 & All observations & 34/47 & 72.3\% & 10.81 \\
+\textbf{Pack size} & Screening (s) & Completed \\
+\midrule
+3 cells & 2.51 & 59/60 \\
+6 cells & 6.00 & 54/60 \\
+12 cells, complete runs & 10.14 & 29/36 \\
+12 cells, all available tests & 10.81 & 34/47 \\
 \bottomrule
 \end{tabular*}
 \end{apptable}
 
-Screening time is the largest episode mean per decision. The last row adds the 11 available cases for seed~47 to the three complete seeds. No twelve-cell results were recorded for seed~7. The two twelve-cell rows overlap.
+\noindent\textbf{Pack size.}
+We repeated the three fitted cell models to form larger packs and trained Base QMIX separately for each size. For each episode, we averaged the screening time per decision. Table~\ref{tab:base_tests} reports the largest of these means for each pack size. For twelve cells, the last row combines the 36 tests from three complete runs with 11 tests from one partial run.
 
 \clearpage

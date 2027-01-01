@@ -2,7 +2,7 @@
 
 The active manuscript on `kfc` is prepared for the **Journal of Energy Storage**. Open the [submission package](JES_Submission_90/README.md) for the manuscript, LaTeX archive, cover letter, highlights and supporting data. The [author checklist](JES_Submission_90/04_Author_Review/Author_Checks_zh.md) covers the submission forms and file checks.
 
-The article uses Elsevier's CAS double-column LaTeX template and numbered references. The editable source includes five appendices with experimental details and additional results. The earlier [Energy package](Energy_Submission_90/) is retained separately for reference.
+The article uses Elsevier's CAS double-column LaTeX template and numbered references. The editable source includes two appendices with experimental details and additional results. The earlier [Energy package](Energy_Submission_90/) is retained separately for reference.
 
 ## Build
 
